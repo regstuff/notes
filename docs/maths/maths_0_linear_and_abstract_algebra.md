@@ -649,7 +649,9 @@ The nullspace of the linear function $f(\mathbf{x}) = A_{m \times n}\mathbf{x}$ 
 
 If we include the range and nullspace of $A^*$ (over $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$), we end up with the four fundamental subspaces: $R(A)$, $N(A)$, $R(A^*)$, and $N(A^*)$. $R(A)$ is also called the column space of $A$ because it is the space spanned by the columns of $A$. Similarly, $R(A^T)$ is called the row space of $A$ (it is spanned by the rows of $A$, written as column vectors in $\mathbb{F}^n$). The nullspace of $A^T$ is called the left-hand nullspace because $A^T \mathbf{y} = \mathbf{0} \iff \mathbf{y}^T A = \mathbf{0}^T$ (left-hand homogeneous solutions).
 
-Note that for complex matrices, $R(A^*) = \overline{R(A^T)}$ (the bar on top means we take the complex conjugate of every element) and $N(A^*) = \overline{N(A^T)}$, so $R(A^T) = R(B^T)$ iff $R(A^*) = R(B^*)$, and similarly $N(A^T) = N(B^T)$ iff $N(A^*) = N(B^*)$. Under the standard Euclidean/Hermitian inner product, $R(A^*)$ is orthogonal to $N(A)$ (in fact, $R(A^*) = N(A)^\perp$) and $R(A)$ is orthogonal to $N(A^*)$ (in fact, $R(A) = N(A^*)^\perp$).
+Note that for complex matrices, $R(A^*) = \overline{R(A^T)}$ (the bar on top means we take the complex conjugate of every element) and $N(A^*) = \overline{N(A^T)}$, so $R(A^T) = R(B^T)$ iff $R(A^*) = R(B^*)$, and similarly $N(A^T) = N(B^T)$ iff $N(A^*) = N(B^*)$. Under the standard Euclidean/Hermitian inner product, $R(A^*)$ is orthogonal to $N(A)$ (in fact, $R(A^*) = N(A)^\perp$) and $R(A)$ is orthogonal to $N(A^*)$ (in fact, $R(A) = N(A^*)^\perp$). Since $R(A)$ is orthogonal to $N(A^*)$ and $R(A)$ and $N(A^*)$ together span the whole $n$-dimensional space, they are called complementary subspaces. 
+
+Considering this, and the fact that dim$(R(A))+$dim$(N(A))=n$, it is worth considering whether $R(A)$ and $N(A)$ are also complementary when $A$ is square. This is true for nonsingular matrices trivially, but may not hold for singular ones. However, even for singular matrices, there is always some $k$ such that $R(A^k)$ and $N(A^k)$ are complementary. The smallest positive integer $k$ for which this holds is called the index of $A$. For nonsingular matrices, it is set to $0$. In fact, $k$ is the smallest positive integer such that $R(A^k)=R(A^{k+1})$ and $N(A^k)=N(A^{k+1}).$ $k \lt m$ where $m$ is the number of $0$ eigenvalues or the algebraic multiplicity of eigenvalue $0$.
 
 #### Properties of Rank & Range in Matrices
 
@@ -744,7 +746,9 @@ $$P_{\mathbf{u}} = Q^T (\mathbf{e}_i \mathbf{e}_i^T) Q = (Q^T \mathbf{e}_i)(Q^T 
 
 (which reduces to $\mathbf{u}\mathbf{u}^T$ when $\Vert{}\mathbf{u}\Vert{}_2 = 1$).  
 
-Note that $P_{\mathbf{u}}$ is idempotent, so $P_{\mathbf{u}}^2 = P_{\mathbf{u}}$. This is only to be expected. Once you take a projection along $\mathbf{u}$, taking another projection along $\mathbf{u}$ of that projection doesn't change the vector. Also, it is symmetric:  $P_{\mathbf{u}}^T = P_{\mathbf{u}}$.  
+Note that $P_{\mathbf{u}}$ is idempotent, so $P_{\mathbf{u}}^2 = P_{\mathbf{u}}$. This is only to be expected. Once you take a projection along $\mathbf{u}$, taking another projection along $\mathbf{u}$ of that projection doesn't change the vector. In fact, we can say that $P$ is a projection if and only id it is idempotent. 
+
+Also, a projector is symmetric:  $P_{\mathbf{u}}^T = P_{\mathbf{u}}$ and its rank is equal to its trace. This is because every projector is similar to a diagonal matrix with elements that are either $1$ or $0$.  
 
 Applying this projection matrix to a vector $\mathbf{x}$ gives us $\frac{\mathbf{u}^T \mathbf{x}}{\mathbf{u}^T \mathbf{u}}\mathbf{u}$ as the projection or "component" of $\mathbf{x}$ along $\mathbf{u}$. We can therefore split $\mathbf{x}$ as 
 
@@ -2176,6 +2180,11 @@ The entrywise product of two matrices of the same shape multiplies them entry by
 $$\langle \mathbf{u} \otimes \mathbf{w},\, \mathbf{u}' \otimes \mathbf{w}' \rangle = \langle \mathbf{u}, \mathbf{u}' \rangle \langle \mathbf{w}, \mathbf{w}' \rangle,$$
 
 and a Gram matrix is positive semidefinite. For instance, $E_{-1} \circ E_{-1}$ has diagonal entries $4/9$ and off-diagonal entries $1/9$, so it equals $\tfrac13 I + \tfrac19 J$, with eigenvalues $\tfrac13 + \tfrac39 = \tfrac23$ once and $\tfrac13$ twice, both positive, as the theorem promises. For symmetric $B$ and $C$, the sum of all the entries of $B \circ C$ is $\operatorname{trace}(BC)$. For $E_{-1} \circ E_{-1}$ both sides equal $2$.
+
+### Bases & Change of Bases
+We do this section last of all because it kind of simplifies many of the things we have seen thus far, and provides a more intuitive picture, while also being rather important in the next section: tensors. 
+
+First, a couple of definitions. 
 
 ## Tensors
 A tensor (specifically a covariant or Cartesian tensor in a Euclidean vector space; more generally, a map taking both vectors and covectors, the dual vectors of [Linear Operators](#linear-operators)) is a multilinear function that takes a certain number of vectors as input and outputs a scalar; multilinear means linear in each input when the other inputs are held fixed. The number of input vectors is called the rank (or order) of a tensor (not to be confused with the [rank of a matrix](#matrix-rank)). Since a tensor is multilinear, it means we can break down the output of a tensor into components, i.e., as a sum of scaled versions of what the tensor does to the basis vectors of a vector space. For example, say we have a rank-2 tensor acting on the vectors:
