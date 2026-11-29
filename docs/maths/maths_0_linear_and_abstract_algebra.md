@@ -649,7 +649,7 @@ The nullspace of the linear function $f(\mathbf{x}) = A_{m \times n}\mathbf{x}$ 
 
 If we include the range and nullspace of $A^*$ (over $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$), we end up with the four fundamental subspaces: $R(A)$, $N(A)$, $R(A^*)$, and $N(A^*)$. $R(A)$ is also called the column space of $A$ because it is the space spanned by the columns of $A$. Similarly, $R(A^T)$ is called the row space of $A$ (it is spanned by the rows of $A$, written as column vectors in $\mathbb{F}^n$). The nullspace of $A^T$ is called the left-hand nullspace because $A^T \mathbf{y} = \mathbf{0} \iff \mathbf{y}^T A = \mathbf{0}^T$ (left-hand homogeneous solutions).
 
-Note that for complex matrices, $R(A^*) = \overline{R(A^T)}$ (the bar on top means we take the complex conjugate of every element) and $N(A^*) = \overline{N(A^T)}$, so $R(A^T) = R(B^T)$ iff $R(A^*) = R(B^*)$, and similarly $N(A^T) = N(B^T)$ iff $N(A^*) = N(B^*)$. Under the standard Euclidean/Hermitian inner product, $R(A^*)$ is orthogonal to $N(A)$ (in fact, $R(A^*) = N(A)^\perp$) and $R(A)$ is orthogonal to $N(A^*)$ (in fact, $R(A) = N(A^*)^\perp$). Since $R(A)$ is orthogonal to $N(A^*)$ and $R(A)$ and $N(A^*)$ together span the whole $n$-dimensional space, they are called complementary subspaces. 
+Note that for complex matrices, $R(A^*) = \overline{R(A^T)}$ (the bar on top means we take the complex conjugate of every element) and $N(A^*) = \overline{N(A^T)}$, so $R(A^T) = R(B^T)$ iff $R(A^*) = R(B^*)$, and similarly $N(A^T) = N(B^T)$ iff $N(A^*) = N(B^*)$. Under the standard Euclidean/Hermitian inner product, $R(A^*)$ is orthogonal to $N(A)$ (in fact, $R(A^*) = N(A)^\perp$) and $R(A)$ is orthogonal to $N(A^*)$ (in fact, $R(A) = N(A^*)^\perp$). Since $R(A)$ is orthogonal to $N(A^*)$ and together they span all of $\mathbb{F}^m$ (and likewise $R(A^*)$ and $N(A)$ span $\mathbb{F}^n$), they are called [complementary subspaces](#complementary-subspaces).
 
 Considering this, and the fact that dim$(R(A))+$dim$(N(A))=n$, it is worth considering whether $R(A)$ and $N(A)$ are also complementary when $A$ is square. This is true for nonsingular matrices trivially, but may not hold for singular ones. However, even for singular matrices, there is always some $k$ such that $R(A^k)$ and $N(A^k)$ are complementary. The smallest positive integer $k$ for which this holds is called the index of $A$. For nonsingular matrices, it is set to $0$. In fact, $k$ is the smallest positive integer such that $R(A^k)=R(A^{k+1})$ and $N(A^k)=N(A^{k+1}).$ $k \lt m$ where $m$ is the number of $0$ eigenvalues or the algebraic multiplicity of eigenvalue $0$.
 
@@ -736,305 +736,221 @@ where $\alpha = 1 + \mathbf{d}^* A^\dagger \mathbf{c}$ (in which $A^\dagger$ is 
 
 ### Projections
 
-Consider a unit vector $\mathbf{u} \in \mathbb{R}^n$ and another arbitrary vector $\mathbf{x} \in \mathbb{R}^n$. Let's say we want to find out how much of $\mathbf{x}$ lies in the direction of $\mathbf{u}$. Assume that $\mathbf{u}$ is one of the standard basis vectors, i.e., $\mathbf{e}_i$. Finding out how much of $\mathbf{x}$ lies along $\mathbf{u}$ is just the same as figuring out the $i$-th component of $\mathbf{x}$. We could extract the $i$-th component of $\mathbf{x}$ if we had a matrix that had a $1$ at the $i$-th diagonal element and $0$ everywhere else. We could then multiply this matrix by $\mathbf{x}$ to get a vector with just the $i$-th component (and zeros elsewhere). How do we construct this matrix? Well, look no further than $\mathbf{u}\mathbf{u}^T$! Denoting $\mathbf{u}\mathbf{u}^T$ by $P_i$, we call $P_i$ the projection matrix for the $i$-th component.  
+Consider a unit vector $\mathbf{u} \in \mathbb{R}^n$ and another arbitrary vector $\mathbf{x} \in \mathbb{R}^n$. Let's say we want to find out how much of $\mathbf{x}$ lies in the direction of $\mathbf{u}$. Assume that $\mathbf{u}$ is one of the standard basis vectors, i.e., $\mathbf{e}_i$. Finding out how much of $\mathbf{x}$ lies along $\mathbf{u}$ is just the same as figuring out the $i$-th component of $\mathbf{x}$. We could extract the $i$-th component of $\mathbf{x}$ if we had a matrix that had a $1$ at the $i$-th diagonal element and $0$ everywhere else. We could then multiply this matrix by $\mathbf{x}$ to get a vector with just the $i$-th component (and zeros elsewhere). How do we construct this matrix? Well, look no further than $\mathbf{u}\mathbf{u}^T$! Denoting $\mathbf{u}\mathbf{u}^T$ by $P_i$, we call $P_i$ the projection matrix for the $i$-th component.
 
-Even if we assume that $\mathbf{u}$ is not aligned with a coordinate axis (and is not necessarily a unit vector, as long as $\mathbf{u} \neq \mathbf{0}$), we now know that we can always bring in some orthogonal matrix to rotate the coordinates to align with $\mathbf{u}$. So whether $\mathbf{u}$ aligns with a coordinate axis or not is really a moot point. 
+Even if we assume that $\mathbf{u}$ is not aligned with a coordinate axis (and is not necessarily a unit vector, as long as $\mathbf{u} \neq \mathbf{0}$), we can always bring in some orthogonal matrix to rotate the coordinates to align with $\mathbf{u}$ (we will see such rotations in [Unitary Matrices](#unitary-matrices)). So whether $\mathbf{u}$ aligns with a coordinate axis or not is really a moot point.
 
-To prove this, let $\hat{\mathbf{u}} = \mathbf{u}/\Vert{}\mathbf{u}\Vert{}_2$, and let $Q$ be an [orthogonal matrix](#unitary-matrices) ($Q^TQ = I$) aligning $\hat{\mathbf{u}}$ with $\mathbf{e}_i$, so $Q\hat{\mathbf{u}} = \mathbf{e}_i$ (equivalently,  $Q^T \mathbf{e}_i = \hat{\mathbf{u}}$). Transforming to the rotated frame, applying $P_i = \mathbf{e}_i \mathbf{e}_i^T$, and rotating back yields   
+To prove this, let $\hat{\mathbf{u}} = \mathbf{u}/\Vert{}\mathbf{u}\Vert{}_2$, and let $Q$ be an [orthogonal matrix](#unitary-matrices) ($Q^TQ = I$) aligning $\hat{\mathbf{u}}$ with $\mathbf{e}_i$, so $Q\hat{\mathbf{u}} = \mathbf{e}_i$ (equivalently, $Q^T \mathbf{e}_i = \hat{\mathbf{u}}$). Transforming to the rotated frame, applying $P_i = \mathbf{e}_i \mathbf{e}_i^T$, and rotating back yields
 
 $$P_{\mathbf{u}} = Q^T (\mathbf{e}_i \mathbf{e}_i^T) Q = (Q^T \mathbf{e}_i)(Q^T \mathbf{e}_i)^T = \hat{\mathbf{u}}\hat{\mathbf{u}}^T = \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}.$$
 
-(which reduces to $\mathbf{u}\mathbf{u}^T$ when $\Vert{}\mathbf{u}\Vert{}_2 = 1$).  
+(which reduces to $\mathbf{u}\mathbf{u}^T$ when $\Vert{}\mathbf{u}\Vert{}_2 = 1$).
 
-Note that $P_{\mathbf{u}}$ is idempotent, so $P_{\mathbf{u}}^2 = P_{\mathbf{u}}$. This is only to be expected. Once you take a projection along $\mathbf{u}$, taking another projection along $\mathbf{u}$ of that projection doesn't change the vector. In fact, we can say that $P$ is a projection if and only id it is idempotent. 
+Note that $P_{\mathbf{u}}$ is idempotent, so $P_{\mathbf{u}}^2 = P_{\mathbf{u}}$. This is only to be expected. Once you take a projection along $\mathbf{u}$, taking another projection along $\mathbf{u}$ of that projection doesn't change the vector. In fact, a matrix is a projector exactly when it is idempotent; this is the definition we use below.
 
-Also, a projector is symmetric:  $P_{\mathbf{u}}^T = P_{\mathbf{u}}$ and its rank is equal to its trace. This is because every projector is similar to a diagonal matrix with elements that are either $1$ or $0$.  
+Also, $P_{\mathbf{u}}$ is symmetric, $P_{\mathbf{u}}^T = P_{\mathbf{u}}$. The rank of any projector equals its trace, because every projector is [similar](#similarity-diagonalization) to a diagonal matrix with diagonal entries $1$ or $0$.
 
-Applying this projection matrix to a vector $\mathbf{x}$ gives us $\frac{\mathbf{u}^T \mathbf{x}}{\mathbf{u}^T \mathbf{u}}\mathbf{u}$ as the projection or "component" of $\mathbf{x}$ along $\mathbf{u}$. We can therefore split $\mathbf{x}$ as 
+Applying this projection matrix to a vector $\mathbf{x}$ gives us $\frac{\mathbf{u}^T \mathbf{x}}{\mathbf{u}^T \mathbf{u}}\mathbf{u}$ as the projection or "component" of $\mathbf{x}$ along $\mathbf{u}$. We can therefore split $\mathbf{x}$ as
 
 $$\mathbf{x} = P_{\mathbf{u}} \mathbf{x} + (\mathbf{x} - P_{\mathbf{u}} \mathbf{x}),$$
 
-where $P_{\mathbf{u}} \mathbf{x}$ is the component along $\mathbf{u}$ and $\mathbf{x} - P_{\mathbf{u}} \mathbf{x}$ is the component orthogonal to $\mathbf{u}$.  
+where $P_{\mathbf{u}} \mathbf{x}$ is the component along $\mathbf{u}$ and $\mathbf{x} - P_{\mathbf{u}} \mathbf{x}$ is the component orthogonal to $\mathbf{u}$.
 
-We can see that $P_{\mathbf{u}} \mathbf{x} \perp (\mathbf{x} - P_{\mathbf{u}} \mathbf{x})$ by calculating the inner product $\langle P_{\mathbf{u}} \mathbf{x} \mid (I - P_{\mathbf{u}})\mathbf{x} \rangle$, which works out to $\mathbf{x}^T P_{\mathbf{u}}^T(I - P_{\mathbf{u}})\mathbf{x}$, and by applying the symmetry and idempotence of $P_{\mathbf{u}}$, we get $\mathbf{x}^T(P_{\mathbf{u}} - P_{\mathbf{u}}^2)\mathbf{x} = 0$. 
+We can see that $P_{\mathbf{u}} \mathbf{x} \perp (\mathbf{x} - P_{\mathbf{u}} \mathbf{x})$ by calculating the inner product $\langle P_{\mathbf{u}} \mathbf{x} \mid (I - P_{\mathbf{u}})\mathbf{x} \rangle$, which works out to $\mathbf{x}^T P_{\mathbf{u}}^T(I - P_{\mathbf{u}})\mathbf{x}$, and by applying the symmetry and idempotence of $P_{\mathbf{u}}$, we get $\mathbf{x}^T(P_{\mathbf{u}} - P_{\mathbf{u}}^2)\mathbf{x} = 0$.
 
-The length of this projection is  
+The length of this projection is
 
 $$\Vert{}P_{\mathbf{u}} \mathbf{x}\Vert{}_2 = \left\Vert{}\frac{\mathbf{u}^T \mathbf{x}}{\mathbf{u}^T \mathbf{u}}\mathbf{u}\right\Vert{}_2 = \frac{\vert{}\mathbf{u}^T \mathbf{x}\vert{}}{\Vert{}\mathbf{u}\Vert{}_2^2}\Vert{}\mathbf{u}\Vert{}_2 = \frac{\vert{}\mathbf{u}^T \mathbf{x}\vert{}}{\Vert{}\mathbf{u}\Vert{}_2} = \frac{\vert{}\langle \mathbf{u} \mid \mathbf{x} \rangle\vert{}}{\Vert{}\mathbf{u}\Vert{}_2},$$
 
 which, when $\mathbf{u}$ is a unit vector ($\Vert{}\mathbf{u}\Vert{}_2 = 1$), simplifies to $\Vert{}\mathbf{u}\mathbf{u}^T \mathbf{x}\Vert{}_2 = \vert{}\mathbf{u}^T \mathbf{x}\vert{}\,\Vert{}\mathbf{u}\Vert{}_2 = \vert{}\mathbf{u}^T \mathbf{x}\vert{} = \vert{}\langle \mathbf{u} \mid \mathbf{x} \rangle\vert{}$.
 
-The component orthogonal to the projection,  $\mathbf{x} - P_{\mathbf{u}} \mathbf{x}$, can be seen as the projection onto the hyperplane $\mathbf{u}^\perp$. The hyperplane $\mathbf{u}^\perp$ is called the orthogonal complement of $\mathbf{u}$, which is defined to be the set $\mathbf{u}^\perp = \{\mathbf{v} \in \mathbb{R}^n \mid \langle \mathbf{u} \mid \mathbf{v} \rangle = 0\}$ consisting of all vectors $\mathbf{v}$ that are orthogonal to $\mathbf{u}$.  
+The component orthogonal to the projection, $\mathbf{x} - P_{\mathbf{u}} \mathbf{x}$, can be seen as the projection onto the hyperplane $\mathbf{u}^\perp$. The hyperplane $\mathbf{u}^\perp$ is called the orthogonal complement of $\mathbf{u}$, which is defined to be the set $\mathbf{u}^\perp = \{\mathbf{v} \in \mathbb{R}^n \mid \langle \mathbf{u} \mid \mathbf{v} \rangle = 0\}$ consisting of all vectors $\mathbf{v}$ that are orthogonal to $\mathbf{u}$.
 
 Factoring $\mathbf{x}$ out of $\mathbf{x} - P_{\mathbf{u}} \mathbf{x} = (I - P_{\mathbf{u}})\mathbf{x}$, we can define the orthogonal projector onto the hyperplane $\mathbf{u}^\perp$, which is the orthogonal complement of $\mathbf{u}$, as $I - P_{\mathbf{u}} = I - \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}$ (or $I - \mathbf{u}\mathbf{u}^T$ when $\mathbf{u}$ is a unit vector).
 
 Note that if the projection matrix is only idempotent and not symmetric, it defines a general (possibly oblique) projector. In general, any square matrix with $P^2 = P$ is called a projector. It splits every $\mathbf{x}$ as $\mathbf{x} = P\mathbf{x} + (I - P)\mathbf{x}$, where $P\mathbf{x}$ lies in the range of $P$ (the set of all its outputs) and $(I - P)\mathbf{x}$ lies in its null space (the vectors it sends to $\mathbf{0}$), so $P$ projects onto its range along its null space. It is an orthogonal projector exactly when it is also symmetric ($P^T = P$), which makes the range and the null space perpendicular. Otherwise the "complementary" component $(I - P)\mathbf{x}$ is no longer orthogonal to the projection $P\mathbf{x}$. For example, $P = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ satisfies $P^2 = P$; its range is the $x$-axis and its null space is the line $y = -x$, at $45^\circ$ to it, so $P$ projects onto the $x$-axis along that line rather than perpendicularly.
 
-You should notice that if $P$ is a projector, $I — P$ is also a projector, called the complementary projector projecting onto the null space of $P$
-        
+You should notice that if $P$ is a projector, $I - P$ is also a projector ($(I - P)^2 = I - 2P + P^2 = I - P$), called the complementary projector, projecting onto the null space of $P$.
+
 Every nonzero orthogonal projector has induced $2$-norm $\Vert{}P\Vert{}_2 = 1$ (it never stretches any vector). Every genuinely oblique projector stretches some vectors: $\Vert{}P\Vert{}_2 = \frac{1}{\sin\theta} > 1$, where $\theta \in (0, \pi/2)$ is the smallest angle between its range and its null space. In the example, $\theta = 45^\circ$, so $\Vert{}P\Vert{}_2 = \sqrt{2}$: the unit vector $\mathbf{x} = (1/\sqrt{2}, 1/\sqrt{2})$ is sent to $P\mathbf{x} = (\sqrt{2}, 0)$. For this $\mathbf{x}$ the two pieces $P\mathbf{x}$ and $(I - P)\mathbf{x}$ meet at $135^\circ$, not $90^\circ$ ([Figure 5(c)](#figure-5)).
 
 Over $\mathbb{C}^n$, in the projection, we replace transpose with conjugate transpose and get the Hermitian rank-$1$ projector $P_{\mathbf{u}} = \frac{\mathbf{u}\mathbf{u}^*}{\mathbf{u}^* \mathbf{u}}$ (which in Dirac ket-bra notation is simply $\vert{}u\rangle\langle u\vert{}$ for normalized $\vert{}u\rangle$, with $I - \vert{}u\rangle\langle u\vert{}$ projecting onto the orthogonal complement).
-        
-To project orthogonally onto a $k$-dimensional subspace $W \subseteq \mathbb{F}^n$: if $\{\mathbf{q}_1, \dots, \mathbf{q}_k\}$ is an orthonormal basis of $W$ arranged as the columns of $Q \in \mathbb{F}^{n \times k}$, then $P_W = QQ^* = \sum_{j=1}^k \mathbf{q}_j \mathbf{q}_j^*$ is the sum of mutually orthogonal rank-$1$ projectors ($\mathbf{q}_i \mathbf{q}_i^* \mathbf{q}_j \mathbf{q}_j^* = 0$ for $i \neq j$). If instead $W = \operatorname{col}(A)$ for an arbitrary full-column-rank matrix $A \in \mathbb{F}^{n \times k}$, then $P_W = A(A^* A)^{-1}A^*$, which directly generalizes $\frac{\mathbf{u}\mathbf{u}^*}{\mathbf{u}^* \mathbf{u}}$.
-        
-If we combine what we have just seen about orthogonality and projections, given an orthonormal set $\{q_1, \dots, q_n\} \subset \mathbb{C}^m$ and an arbitrary vector $v \in \mathbb{C}^m$ decomposed as $v = r + \sum_{i=1}^n (q_i^* v)q_i$ (where $r = v - \sum_{i=1}^n (q_i^* v)q_i$ is the residual orthogonal to each $q_i$):If $\{q_i\}$ is a basis (hence an orthonormal basis) for $\mathbb{C}^m$, then $n$ must be equal to $m$ and $r$ must be the zero vector, so $v$ is completely decomposed into $m$ orthogonal components in the directions of the $q_i$:   
 
-$$v = \sum_{i=1}^m (q_i^* v)q_i = \sum_{i=1}^m (q_i q_i^*)v.$$
+To project orthogonally onto a $k$-dimensional subspace $W \subseteq \mathbb{F}^n$: if $\{\mathbf{q}_1, \dots, \mathbf{q}_k\}$ is an orthonormal basis of $W$ arranged as the columns of $Q \in \mathbb{F}^{n \times k}$, then $P_W = QQ^* = \sum_{j=1}^k \mathbf{q}_j \mathbf{q}_j^*$ is the sum of mutually orthogonal rank-$1$ projectors ($\mathbf{q}_i \mathbf{q}_i^* \mathbf{q}_j \mathbf{q}_j^* = 0$ for $i \neq j$). If instead $W = \operatorname{col}(A)$ for an arbitrary full-column-rank matrix $A \in \mathbb{F}^{n \times k}$, then $P_W = A(A^* A)^{-1}A^*$, which directly generalizes $\frac{\mathbf{u}\mathbf{u}^*}{\mathbf{u}^* \mathbf{u}}$.
+
+If we combine what we have just seen about orthogonality and projections, given an orthonormal set $\{\mathbf{q}_1, \dots, \mathbf{q}_n\} \subset \mathbb{C}^m$ and an arbitrary vector $\mathbf{v} \in \mathbb{C}^m$ decomposed as $\mathbf{v} = \mathbf{r} + \sum_{i=1}^n (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i$ (where $\mathbf{r} = \mathbf{v} - \sum_{i=1}^n (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i$ is the residual orthogonal to each $\mathbf{q}_i$): if $\{\mathbf{q}_i\}$ is a basis (hence an orthonormal basis) for $\mathbb{C}^m$, then $n$ must be equal to $m$ and $\mathbf{r}$ must be the zero vector, so $\mathbf{v}$ is completely decomposed into $m$ orthogonal components in the directions of the $\mathbf{q}_i$:
+
+$$\mathbf{v} = \sum_{i=1}^m (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i = \sum_{i=1}^m (\mathbf{q}_i \mathbf{q}_i^*)\mathbf{v}.$$
 
 #### Complementary Subspaces
-A projector $P \in \mathbb{C}^{m \times m}$ separates $\mathbb{C}^m$ into two complementary subspaces:  $\operatorname{range}(P)$ and $\operatorname{null}(P)$. Conversely, let $S_1$ and $S_2$ be two subspaces of $\mathbb{C}^m$ such that $S_1 \cap S_2 = \{0\}$ and $S_1 + S_2 = \mathbb{C}^m$, where $S_1 + S_2$ denotes the sum (span) of $S_1$ and $S_2$, that is, the set of vectors $s_1 + s_2$ with $s_1 \in S_1$ and $s_2 \in S_2$. (Such subspaces are said to be complementary subspaces.) Then there is a unique projector $P$ such that $\operatorname{range}(P) = S_1$ and $\operatorname{null}(P) = S_2$. We say that $P$ is the projector onto $S_1$ along $S_2$. This projector and its complement $I - P$ provide the unique solution to the following problem:
+A projector $P \in \mathbb{C}^{m \times m}$ separates $\mathbb{C}^m$ into two complementary subspaces: its range $R(P)$ and its null space $N(P)$. Conversely, let $S_1$ and $S_2$ be two subspaces of $\mathbb{C}^m$ such that $S_1 \cap S_2 = \{\mathbf{0}\}$ and $S_1 + S_2 = \mathbb{C}^m$, where $S_1 + S_2$ denotes the sum (span) of $S_1$ and $S_2$, that is, the set of vectors $\mathbf{s}_1 + \mathbf{s}_2$ with $\mathbf{s}_1 \in S_1$ and $\mathbf{s}_2 \in S_2$. (Such subspaces are said to be complementary subspaces.) Then there is a unique projector $P$ such that $R(P) = S_1$ and $N(P) = S_2$. We say that $P$ is the projector onto $S_1$ along $S_2$. This projector and its complement $I - P$ provide the unique solution to the following problem:
 
-  
+Given $\mathbf{v} \in \mathbb{C}^m$, find vectors $\mathbf{v}_1 \in S_1$ and $\mathbf{v}_2 \in S_2$ such that $\mathbf{v}_1 + \mathbf{v}_2 = \mathbf{v}$.
 
-Given $v \in \mathbb{C}^m$, find vectors $v_1 \in S_1$ and $v_2 \in S_2$ such that $v_1 + v_2 = v$.
+The projection $P\mathbf{v}$ gives $\mathbf{v}_1$, and the complementary projection $(I - P)\mathbf{v}$ gives $\mathbf{v}_2$. These vectors are unique because any other solution $(\mathbf{v}_1, \mathbf{v}_2)$ can be written (setting $\mathbf{v}_3 = \mathbf{v}_1 - P\mathbf{v}$) in the form
 
-  
+$$(P\mathbf{v} + \mathbf{v}_3) + \bigl((I - P)\mathbf{v} - \mathbf{v}_3\bigr) = \mathbf{v},$$
 
-The projection $Pv$ gives $v_1$, and the complementary projection $(I - P)v$ gives $v_2$. These vectors are unique because any other solution $(v_1, v_2)$ can be written (setting $v_3 = v_1 - Pv$) in the form
+where $\mathbf{v}_3 = \mathbf{v}_1 - P\mathbf{v} \in S_1$ and $\mathbf{v}_3 = (I - P)\mathbf{v} - \mathbf{v}_2 \in S_2$, so $\mathbf{v}_3 \in S_1 \cap S_2 = \{\mathbf{0}\}$, i.e., $\mathbf{v}_3 = \mathbf{0}$.
 
-  
-
-$$(Pv + v_3) + \bigl((I - P)v - v_3\bigr) = v,$$
-
-where $v_3 = v_1 - Pv \in S_1$ and $v_3 = (I - P)v - v_2 \in S_2$, so $v_3 \in S_1 \cap S_2 = \{0\}$, i.e.,  $v_3 = 0$.
-
-  
-
-If $M$ is a subspace of $\mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$, with the standard inner product), then $M + M^\perp = \mathbb{F}^n$ and $M \cap M^\perp = \{0\}$. This realization is denoted by writing
-
-  
+If $M$ is a subspace of $\mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$, with the standard inner product), then $M + M^\perp = \mathbb{F}^n$ and $M \cap M^\perp = \{\mathbf{0}\}$. This realization is denoted by writing
 
 $$\mathbb{F}^n = M \oplus M^\perp,$$
 
 in which case $\mathbb{F}^n$ is said to be the orthogonal direct sum of $M$ and $M^\perp$.
 
-  
+A projector $P$ onto $S_1$ along $S_2$ is an orthogonal projector (meaning $S_2 = S_1^\perp$) if and only if $P = P^*$ (i.e., $P$ is Hermitian). A unitary eigendecomposition of such a projector, which is simultaneously a full [SVD](#singular-value-decomposition), can be constructed as follows. Let $\{\mathbf{q}_1, \mathbf{q}_2, \dots, \mathbf{q}_m\}$ be an orthonormal basis for $\mathbb{C}^m$, where $\{\mathbf{q}_1, \dots, \mathbf{q}_n\}$ is an orthonormal basis for $S_1$ and $\{\mathbf{q}_{n+1}, \dots, \mathbf{q}_m\}$ is an orthonormal basis for $S_2 = S_1^\perp$. For $1 \le j \le n$, we have $P\mathbf{q}_j = \mathbf{q}_j$, and for $n < j \le m$, we have $P\mathbf{q}_j = \mathbf{0}$. Now let $Q$ be the $m \times m$ unitary matrix whose $j$-th column is $\mathbf{q}_j$. We then have
 
-A projector $P$ onto $S_1$ along $S_2$ is an orthogonal projector (meaning $S_2 = S_1^\perp$) if and only if $P = P^*$ (i.e.,  $P$ is Hermitian). A unitary eigendecomposition—which is simultaneously a full SVD—of such a projector can be constructed as follows. Let $\{q_1, q_2, \dots, q_m\}$ be an orthonormal basis for $\mathbb{C}^m$, where $\{q_1, \dots, q_n\}$ is an orthonormal basis for $S_1$ and $\{q_{n+1}, \dots, q_m\}$ is an orthonormal basis for $S_2 = S_1^\perp$. For $1 \le j \le n$, we have $Pq_j = q_j$, and for $n < j \le m$, we have $Pq_j = 0$. Now let $Q$ be the $m \times m$ unitary matrix whose $j$-th column is $q_j$. We then have
-
-  
-
-$$PQ = \begin{bmatrix} q_1 & \cdots & q_n & 0 & \cdots & 0 \end{bmatrix},$$
+$$PQ = \begin{bmatrix} \mathbf{q}_1 & \cdots & \mathbf{q}_n & \mathbf{0} & \cdots & \mathbf{0} \end{bmatrix},$$
 
 so that
-
-  
 
 $$Q^*PQ = \begin{pmatrix} I_n & 0 \\ 0 & 0 \end{pmatrix} = \Sigma,$$
 
 a diagonal matrix with ones in the first $n$ diagonal entries and zeros everywhere else (giving $P = Q\Sigma Q^*$).
 
-  
-
-Since an orthogonal projector has some singular values equal to zero (except in the trivial case $P = I_m$), it is natural to drop the last $m - n$ ("silent") columns of $Q$ and use the reduced rather than the full SVD. Letting $\hat{Q} = [q_1 \mid \cdots \mid q_n] \in \mathbb{C}^{m \times n}$ denote the matrix formed by the first $n$ orthonormal columns (for $n \ge 1$; if $n = 0$,  $P = 0$), we obtain as we saw
-
-  
+Since an orthogonal projector has some singular values equal to zero (except in the trivial case $P = I_m$), it is natural to drop the last $m - n$ ("silent") columns of $Q$ and use the reduced rather than the full SVD. Letting $\hat{Q} = [\mathbf{q}_1 \mid \cdots \mid \mathbf{q}_n] \in \mathbb{C}^{m \times n}$ denote the matrix formed by the first $n$ orthonormal columns (for $n \ge 1$; if $n = 0$, $P = 0$), we obtain, as we saw above,
 
 $$P = \hat{Q}\hat{Q}^*,$$
 
 where the columns of $\hat{Q}$ are orthonormal.
 
-  
-
-An orthogonal projector onto a nonzero subspace $S_1 \subseteq \mathbb{C}^m$ can also be constructed beginning with an arbitrary basis, not necessarily orthogonal. Let $A \in \mathbb{C}^{m \times n}$ be the matrix whose columns form a basis for $S_1$ (so the columns of $A$ are linearly independent and $A^*A$ is nonsingular). Then
-
-  
+An orthogonal projector onto a nonzero subspace $S_1 \subseteq \mathbb{C}^m$ can also be constructed beginning with an arbitrary basis, not necessarily orthogonal. Let $A \in \mathbb{C}^{m \times n}$ be the matrix whose columns form a basis for $S_1$ (so the columns of $A$ are linearly independent and $A^*A$ is nonsingular). Then, as we saw above,
 
 $$P = A(A^*A)^{-1}A^*$$
 
 is the orthogonal projector onto $S_1 = R(A)$.
 
-If $M$ is an $r$-dimensional subspace of $\mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$,  $r \ge 1$), and if the columns of $W_{n \times r}$ form an orthonormal basis for $M$, then the orthogonal projector $P_M = WW^*$ is unique (independent of the choice of orthonormal basis; for $r = 0$,  $P_{\{0\}} = 0$). Moreover, each $v \in \mathbb{F}^n$ has a unique resolution into orthogonal components $v = m + w$, where $m = P_M v \in M$ and $w = (I - P_M)v \in M^\perp$.
-
-  
+If $M$ is an $r$-dimensional subspace of $\mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$, $r \ge 1$), and if the columns of $W_{n \times r}$ form an orthonormal basis for $M$, then the orthogonal projector $P_M = WW^*$ is unique (independent of the choice of orthonormal basis; for $r = 0$, $P_{\{\mathbf{0}\}} = 0$). Moreover, each $\mathbf{v} \in \mathbb{F}^n$ has a unique resolution into orthogonal components $\mathbf{v} = \mathbf{m} + \mathbf{w}$, where $\mathbf{m} = P_M \mathbf{v} \in M$ and $\mathbf{w} = (I - P_M)\mathbf{v} \in M^\perp$.
 
 The following properties hold for subspaces $M, N \subseteq \mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$):
 
-  
-
 -   $\dim M^\perp = n - \dim M$,
-    
 -   $(M^\perp)^\perp = M$,
-    
 -   $M \subseteq N \implies N^\perp \subseteq M^\perp$,
-    
 -   $(M + N)^\perp = M^\perp \cap N^\perp$,
-    
 -   $(M \cap N)^\perp = M^\perp + N^\perp$.
-    
 
-The range of a matrix and the nullspace of its conjugate transpose offer a straightforward orthogonal decomposition. For every $A \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$),
-
-  
+The range of a matrix and the nullspace of its conjugate transpose offer a straightforward orthogonal decomposition. As we saw in [Rank, Nullity & Range](#rank-nullity-range), For every $A \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$),
 
 $$R(A)^\perp = N(A^*) \qquad \text{and} \qquad R(A^*)^\perp = N(A).$$
 
 By virtue of the orthogonal direct-sum decomposition $\mathbb{F}^k = M \oplus M^\perp$, this means that
-
-  
 
 $$\mathbb{F}^m = R(A) \oplus N(A^*) \qquad \text{and} \qquad \mathbb{F}^n = R(A^*) \oplus N(A).$$
 
 #### URV Factorization
 Vector space decompositions via direct sums of subspaces are generally tied to matrix factorizations. Let us see what happens for orthogonal decompositions.
 
-  
-
 Let $A \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$). If $\operatorname{rank}(A) = r$, and if
 
-  
+$$\begin{aligned} B_{R(A)} &= \{\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_r\}, & B_{N(A^*)} &= \{\mathbf{u}_{r+1}, \mathbf{u}_{r+2}, \dots, \mathbf{u}_m\}, \\ B_{R(A^*)} &= \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\}, & B_{N(A)} &= \{\mathbf{v}_{r+1}, \mathbf{v}_{r+2}, \dots, \mathbf{v}_n\} \end{aligned}$$
 
-$$\begin{aligned} B_{R(A)} &= \{u_1, u_2, \dots, u_r\}, & B_{N(A^*)} &= \{u_{r+1}, u_{r+2}, \dots, u_m\}, \\ B_{R(A^*)} &= \{v_1, v_2, \dots, v_r\}, & B_{N(A)} &= \{v_{r+1}, v_{r+2}, \dots, v_n\} \end{aligned}$$
+are respective orthonormal bases for $R(A)$, $N(A^*)$, $R(A^*)$, and $N(A)$, then
 
-are respective orthonormal bases for $R(A)$,  $N(A^*)$,  $R(A^*)$, and $N(A)$, then
-
-  
-
-$$B_M = B_{R(A)} \cup B_{N(A^*)} = \{u_1, u_2, \dots, u_m\}$$
+$$B_M = B_{R(A)} \cup B_{N(A^*)} = \{\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_m\}$$
 
 and
 
-  
-
-$$B_N = B_{R(A^*)} \cup B_{N(A)} = \{v_1, v_2, \dots, v_n\}$$
+$$B_N = B_{R(A^*)} \cup B_{N(A)} = \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\}$$
 
 are orthonormal bases for $\mathbb{F}^m$ and $\mathbb{F}^n$, respectively. Forming the unitary (or real orthogonal) matrices
 
-  
+$$U_{m \times m} = \begin{bmatrix} \mathbf{u}_1 & \mathbf{u}_2 & \cdots & \mathbf{u}_m \end{bmatrix} \qquad \text{and} \qquad V_{n \times n} = \begin{bmatrix} \mathbf{v}_1 & \mathbf{v}_2 & \cdots & \mathbf{v}_n \end{bmatrix},$$
 
-$$U_{m \times m} = \begin{bmatrix} u_1 & u_2 & \cdots & u_m \end{bmatrix} \qquad \text{and} \qquad V_{n \times n} = \begin{bmatrix} v_1 & v_2 & \cdots & v_n \end{bmatrix},$$
-
-we obtain (since $u_i^* A v_j = 0$ whenever $i > r$, as $u_i \in N(A^*) = R(A)^\perp$, or whenever $j > r$, as $v_j \in N(A)$):
-
-  
+we obtain (since $\mathbf{u}_i^* A \mathbf{v}_j = 0$ whenever $i > r$, as $\mathbf{u}_i \in N(A^*) = R(A)^\perp$, or whenever $j > r$, as $\mathbf{v}_j \in N(A)$):
 
 $$A = URV^* = U\begin{pmatrix} C_{r \times r} & 0 \\ 0 & 0 \end{pmatrix}V^*,$$
 
-where $c_{ij} = u_i^* A v_j$ for $1 \le i, j \le r$ (with the corresponding zero blocks absent if $r = m$ or $r = n$, and $A = 0$ if $r = 0$). Note that $C$ is nonsingular because it is $r \times r$ and
-
-  
+where $c_{ij} = \mathbf{u}_i^* A \mathbf{v}_j$ for $1 \le i, j \le r$ (with the corresponding zero blocks absent if $r = m$ or $r = n$, and $A = 0$ if $r = 0$). Note that $C$ is nonsingular because it is $r \times r$ and
 
 $$\operatorname{rank}(C) = \operatorname{rank}\begin{pmatrix} C & 0 \\ 0 & 0 \end{pmatrix} = \operatorname{rank}(U^*AV) = \operatorname{rank}(A) = r.$$
 
 This is called a URV factorization of $A$.
 
-  
-
 The first $r$ columns of $U$ are an orthonormal basis for $R(A)$. The last $m - r$ columns of $U$ are an orthonormal basis for $N(A^*)$. The first $r$ columns of $V$ are an orthonormal basis for $R(A^*)$. The last $n - r$ columns of $V$ are an orthonormal basis for $N(A)$.
-
-  
 
 Every collection of orthonormal bases for the four fundamental subspaces of $A$ produces a URV factorization. The singular value decomposition
 
-  
-
 $$A = U\begin{pmatrix} D_{r \times r} & 0 \\ 0 & 0 \end{pmatrix}V^*, \qquad \text{where } r = \operatorname{rank}(A),$$
 
-is a special URV factorization in which $C = D = \operatorname{diag}(\sigma_1, \dots, \sigma_r)$ is the diagonal matrix of nonzero singular values, and $U$ and $V$ are unitary matrices whose columns are singular vectors. Recall that the first $r$ left singular vectors $\{u_1, u_2, \dots, u_r\}$ form an orthonormal basis for $R(A)$, while $\{u_{r+1}, u_{r+2}, \dots, u_m\}$ form an orthonormal basis for $N(A^*)$. Similarly, the first $r$ right singular vectors $\{v_1, v_2, \dots, v_r\}$ form an orthonormal basis for $R(A^*)$, and $\{v_{r+1}, v_{r+2}, \dots, v_n\}$ form an orthonormal basis for $N(A)$.
+is a special URV factorization in which $C = D = \operatorname{diag}(\sigma_1, \dots, \sigma_r)$ is the diagonal matrix of nonzero singular values, and $U$ and $V$ are unitary matrices whose columns are singular vectors. As we will see in [Singular Value Decomposition](#singular-value-decomposition), the first $r$ left singular vectors $\{\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_r\}$ form an orthonormal basis for $R(A)$, while $\{\mathbf{u}_{r+1}, \mathbf{u}_{r+2}, \dots, \mathbf{u}_m\}$ form an orthonormal basis for $N(A^*)$. Similarly, the first $r$ right singular vectors $\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\}$ form an orthonormal basis for $R(A^*)$, and $\{\mathbf{v}_{r+1}, \mathbf{v}_{r+2}, \dots, \mathbf{v}_n\}$ form an orthonormal basis for $N(A)$.
 
-  
+The singular-vector bases forming $U$ and $V$ are not just any orthonormal bases for the respective fundamental subspaces. The development of the SVD ([below](#singular-value-decomposition)) shows that they are "special" in the following sense:
 
-The singular-vector bases forming $U$ and $V$ are not just any orthonormal bases for the respective fundamental subspaces. The development of the SVD shows that they are "special" in the following sense:
+-   $B_{R(A^*)} = \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\}$ is an orthonormal set of eigenvectors for $A^*A$ associated with the $r$ nonzero (strictly positive) eigenvalues $\sigma_1^2, \dots, \sigma_r^2$ of $A^*A$.
+-   $B_{N(A)} = \{\mathbf{v}_{r+1}, \mathbf{v}_{r+2}, \dots, \mathbf{v}_n\}$ can be any orthonormal basis for $N(A)$.
+-   $B_{R(A)} = \{\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_r\}$ is an orthonormal basis for $R(A)$ determined by $\mathbf{u}_i = A\mathbf{v}_i / \|A\mathbf{v}_i\|_2 = A\mathbf{v}_i / \sigma_i$ for $1 \le i \le r$.
+-   $B_{N(A^*)} = \{\mathbf{u}_{r+1}, \mathbf{u}_{r+2}, \dots, \mathbf{u}_m\}$ can be any orthonormal basis for $N(A^*)$.
 
-  
-
--   $B_{R(A^*)} = \{v_1, v_2, \dots, v_r\}$ is an orthonormal set of eigenvectors for $A^*A$ associated with the $r$ nonzero (strictly positive) eigenvalues $\sigma_1^2, \dots, \sigma_r^2$ of $A^*A$.
-    
--   $B_{N(A)} = \{v_{r+1}, v_{r+2}, \dots, v_n\}$ can be any orthonormal basis for $N(A)$.
-    
--   $B_{R(A)} = \{u_1, u_2, \dots, u_r\}$ is an orthonormal basis for $R(A)$ determined by $u_i = Av_i / \|Av_i\|_2 = Av_i / \sigma_i$ for $1 \le i \le r$.
-    
--   $B_{N(A^*)} = \{u_{r+1}, u_{r+2}, \dots, u_m\}$ can be any orthonormal basis for $N(A^*)$.
-    
-
-Using the Moore–Penrose pseudoinverse $A^\dagger \in \mathbb{F}^{n \times m}$ of $A \in \mathbb{F}^{m \times n}$, the orthogonal projectors onto the four fundamental subspaces are given by
-
-  
+Using the [Moore–Penrose pseudoinverse](#pseudoinverse) $A^\dagger \in \mathbb{F}^{n \times m}$ of $A \in \mathbb{F}^{m \times n}$, the orthogonal projectors onto the four fundamental subspaces are given by
 
 $$P_{R(A)} = AA^\dagger, \qquad P_{N(A^*)} = I_m - AA^\dagger, \qquad P_{R(A^*)} = A^\dagger A, \qquad P_{N(A)} = I_n - A^\dagger A,$$
 
 and $R(A^\dagger) = R(A^*)$.
 
-  
-
-In particular, if $\operatorname{rank}(A_{m \times n}) = n$ (full column rank), then $A^\dagger = (A^*A)^{-1}A^*$, in which case the orthogonal projector onto $R(A)$ becomes
-
-  
+In particular, if $\operatorname{rank}(A_{m \times n}) = n$ (full column rank), then $A^\dagger = (A^*A)^{-1}A^*$, in which case the orthogonal projector onto $R(A)$ becomes, as we saw above,
 
 $$P_{R(A)} = A(A^*A)^{-1}A^*.$$
 
 Moreover, if $\operatorname{rank}(A_{m \times n}) = r > 0$, and if $B_{m \times r}$ is the matrix containing the $r$ basic (linearly independent pivot) columns of $A$, then $P_{R(A)} = P_{R(B)} = BB^\dagger = B(B^*B)^{-1}B^*$.
 
-  
-
 The URV factorization can turn out to be a unitary similarity transformation ($A = URU^*$) when $U = V$ and $A$ is square. For a square matrix $A \in \mathbb{F}^{n \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) with $\operatorname{rank}(A) = r$, the following statements are equivalent:
 
-  
-
--   $A = U\begin{pmatrix} C_{r \times r} & 0 \\ 0 & 0 \end{pmatrix}U^*$, with $U$ unitary and $\operatorname{rank}(C) = r$ (i.e.,  $C$ nonsingular).
-    
+-   $A = U\begin{pmatrix} C_{r \times r} & 0 \\ 0 & 0 \end{pmatrix}U^*$, with $U$ unitary and $\operatorname{rank}(C) = r$ (i.e., $C$ nonsingular).
 -   $R(A) \perp N(A)$.
-    
 -   $R(A) = R(A^*)$.
-    
 -   $N(A) = N(A^*)$.
-    
 -   $AA^\dagger = A^\dagger A$.
-    
 
-A square matrix $A$ satisfying any of these equivalent conditions is called an $\mathrm{EP}_r$ matrix (or EP matrix for short). Alternately,  $A$ can be called an RPN matrix, which is short for "range perpendicular to nullspace."
+A square matrix $A$ satisfying any of these equivalent conditions is called an $\mathrm{EP}_r$ matrix (or EP matrix for short). Alternatively, $A$ can be called an RPN matrix, which is short for "range perpendicular to nullspace."
 
-Every normal matrix ($A^*A = AA^*$) is an EP matrix (since $N(A) = N(A^*)$ for any normal matrix, as $\Vert{}Ax\Vert{}_2 = \Vert{}A^*x\Vert{}_2$), and every nonsingular matrix is trivially EP ($R(A) = R(A^*) = \mathbb{F}^n$). However, EP is strictly more general than normal: any $A = U\begin{pmatrix} C & 0 \\ 0 & 0 \end{pmatrix}U^*$ with $C$ nonsingular and **non-normal** is EP without being normal. Notice how compactly the five conditions tie together:
+Every normal matrix ($A^*A = AA^*$) is an EP matrix (since $N(A) = N(A^*)$ for any [normal matrix](#normal-matrices-in-general), as $\Vert{}A\mathbf{x}\Vert{}_2 = \Vert{}A^*\mathbf{x}\Vert{}_2$), and every nonsingular matrix is trivially EP ($R(A) = R(A^*) = \mathbb{F}^n$). However, EP is strictly more general than normal: any $A = U\begin{pmatrix} C & 0 \\ 0 & 0 \end{pmatrix}U^*$ with $C$ nonsingular and **non-normal** is EP without being normal. Notice how compactly the five conditions tie together:
 
 $$AA^\dagger = A^\dagger A \iff P_{R(A)} = P_{R(A^*)} \iff R(A) = R(A^*) \iff N(A^*) = N(A) \iff R(A) \perp N(A)$$
 
 (the last equivalence uses $R(A) \perp N(A) \iff R(A) \subseteq N(A)^\perp = R(A^*)$ together with $\dim R(A) = \dim R(A^*) = r$).
 
 From any URV factorization $A = U\begin{pmatrix} C & 0 \\ 0 & 0 \end{pmatrix}V^*$ with $C_{r \times r}$ nonsingular, the unique Moore–Penrose pseudoinverse is immediately
-    
-$$A^\dagger = V\begin{pmatrix} C^{-1} & 0 \\ 0 & 0 \end{pmatrix}U^*,$$
-    
-and in the SVD ($C = D = \operatorname{diag}(\sigma_1, \dots, \sigma_r)$),  $A^\dagger = V\begin{pmatrix} D^{-1} & 0 \\ 0 & 0 \end{pmatrix}U^*$. Multiplying out $AA^\dagger = U\begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}U^*$ and $A^\dagger A = V\begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}V^*$ gives an immediate proof of all four projector formulas ($P_{R(A)}, P_{N(A^*)}, P_{R(A^*)}, P_{N(A)}$) and $R(A^\dagger) = R(A^*)$.
-    
- #### Alternate Projections
-If $M, N \subseteq \mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) are subspaces, and if $P = P_M$ and $Q = P_N$ are the respective orthogonal projectors onto $M$ and $N$, then the orthogonal projector onto $M \cap N$ is given by
 
-  
+$$A^\dagger = V\begin{pmatrix} C^{-1} & 0 \\ 0 & 0 \end{pmatrix}U^*,$$
+
+and in the SVD ($C = D = \operatorname{diag}(\sigma_1, \dots, \sigma_r)$), $A^\dagger = V\begin{pmatrix} D^{-1} & 0 \\ 0 & 0 \end{pmatrix}U^*$. Multiplying out $AA^\dagger = U\begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}U^*$ and $A^\dagger A = V\begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}V^*$ gives an immediate proof of all four projector formulas ($P_{R(A)}, P_{N(A^*)}, P_{R(A^*)}, P_{N(A)}$) and $R(A^\dagger) = R(A^*)$.
+
+#### Alternating Projections
+If $M, N \subseteq \mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) are subspaces, and if $P = P_M$ and $Q = P_N$ are the respective orthogonal projectors onto $M$ and $N$, then the orthogonal projector onto $M \cap N$ is given by
 
 $$P_{M \cap N} = \lim_{k\to\infty} (PQ)^k.$$
 
-This limit result generalizes to any finite number $s$ of subspaces $M_1, \dots, M_s$:  $P_{M_1 \cap \cdots \cap M_s} = \lim_{k\to\infty}(P_1 P_2 \cdots P_s)^k$.
+This limit result generalizes to any finite number $s$ of subspaces $M_1, \dots, M_s$: $P_{M_1 \cap \cdots \cap M_s} = \lim_{k\to\infty}(P_1 P_2 \cdots P_s)^k$.
 
-  
-
-For two orthogonal projectors $P$ and $Q$, the product $PQ$ is similar to a diagonal matrix, and $PQ$ has real eigenvalues $0 \le \lambda_i \le 1$ for $i = 1, 2, \dots, n$. Moreover,
+For two orthogonal projectors $P$ and $Q$, the product $PQ$ is [similar](#similarity-diagonalization) to a diagonal matrix, and $PQ$ has real eigenvalues $0 \le \lambda_i \le 1$ for $i = 1, 2, \dots, n$. Moreover,
 
 $$N(I - PQ) = R(P) \cap R(Q) = N(I - QP).$$
 
-When $P = P_M$ and $Q = P_N$ commute,  $PQ$ is itself Hermitian and idempotent ($(PQ)^2 = P^2 Q^2 = PQ$,  $(PQ)^* = QP = PQ$), so the limit collapses at step $k = 1$: $P_{M \cap N} = PQ.$
+When $P = P_M$ and $Q = P_N$ commute, $PQ$ is itself Hermitian and idempotent ($(PQ)^2 = P^2 Q^2 = PQ$, $(PQ)^* = QP = PQ$), so the limit collapses at step $k = 1$: $P_{M \cap N} = PQ.$
 
-Equivalently,  $PQ = QP$ iff all nonzero principal angles between $M$ and $N$ equal $\pi/2$ (meaning $(M \cap (M \cap N)^\perp) \perp (N \cap (M \cap N)^\perp)$). In that case,  $P + Q - PQ = P_{M + N}$ is also the orthogonal projector onto $M + N$.
+Equivalently, $PQ = QP$ iff all nonzero principal angles between $M$ and $N$ equal $\pi/2$ (meaning $(M \cap (M \cap N)^\perp) \perp (N \cap (M \cap N)^\perp)$). In that case, $P + Q - PQ = P_{M + N}$ is also the orthogonal projector onto $M + N$.
 
 #### Reflections
 
-Now let's consider reflections. The step from $\mathbf{x}$ to its projection $(I - P_{\mathbf{u}})\mathbf{x}$ on the hyperplane $\mathbf{u}^\perp$ is $-P_{\mathbf{u}} \mathbf{x}$: it removes the $\mathbf{u}$-component. Taking the same step a second time carries $\mathbf{x}$ through the hyperplane to the point just as far on the other side, its mirror image $\mathbf{x} - 2P_{\mathbf{u}} \mathbf{x} = (I - 2P_{\mathbf{u}})\mathbf{x}$ ([Figure 5(a)](#figure-5)). So $I - 2P_{\mathbf{u}}$ reflects every vector across the hyperplane $\mathbf{u}^\perp$, which acts as a mirror. This is the Householder reflector we mentioned earlier:
+Now let's consider reflections. The step from $\mathbf{x}$ to its projection $(I - P_{\mathbf{u}})\mathbf{x}$ on the hyperplane $\mathbf{u}^\perp$ is $-P_{\mathbf{u}} \mathbf{x}$: it removes the $\mathbf{u}$-component. Taking the same step a second time carries $\mathbf{x}$ through the hyperplane to the point just as far on the other side, its mirror image $\mathbf{x} - 2P_{\mathbf{u}} \mathbf{x} = (I - 2P_{\mathbf{u}})\mathbf{x}$ ([Figure 5(a)](#figure-5)). So $I - 2P_{\mathbf{u}}$ reflects every vector across the hyperplane $\mathbf{u}^\perp$, which acts as a mirror. This is the Householder reflector (it reappears with plane rotations in [Unitary Matrices](#unitary-matrices)):
 
 $$H_{\mathbf{u}} = I - 2P_{\mathbf{u}} = I - 2\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}.$$
 
-Whereas $I - P_{\mathbf{u}}$ flattens the $\mathbf{u}$-component to $0$ (singular, projecting $\mathbf{x}$ onto the mirror $\mathbf{u}^\perp$),  $H_{\mathbf{u}}$ reflects $\mathbf{x}$ across $\mathbf{u}^\perp$ by reversing its $\mathbf{u}$-component (orthogonal, symmetric, involutory $H_{\mathbf{u}}^2 = H_{\mathbf{u}}^TH_{\mathbf{u}} = I$, with $\det(H_{\mathbf{u}}) = -1$).
+Whereas $I - P_{\mathbf{u}}$ flattens the $\mathbf{u}$-component to $0$ (singular, projecting $\mathbf{x}$ onto the mirror $\mathbf{u}^\perp$), $H_{\mathbf{u}}$ reflects $\mathbf{x}$ across $\mathbf{u}^\perp$ by reversing its $\mathbf{u}$-component (orthogonal, symmetric, involutory $H_{\mathbf{u}}^2 = H_{\mathbf{u}}^TH_{\mathbf{u}} = I$, with $\det(H_{\mathbf{u}}) = -1$).
 
 <a id="figure-5"></a>![Three panels: a vector projected onto a mirror line and then reflected across it in two equal steps; the two Householder mirrors that send a vector to plus or minus its length times e1; an oblique projector that sends a unit vector outside the unit circle](figures/maths0_projection_reflection.png)
 
 *Figure 5. Projection, reflection and an oblique projection in the plane. (a) With unit normal $\mathbf{u} = (1, 2)/\sqrt{5}$, the vector $\mathbf{x} = (3, 1)$ has $\mathbf{u}$-component $P_{\mathbf{u}} \mathbf{x} = (1, 2)$. Subtracting $P_{\mathbf{u}} \mathbf{x}$ once lands on the mirror $\mathbf{u}^\perp$ at $(I - P_{\mathbf{u}})\mathbf{x} = (2, -1)$, at right angles; subtracting it twice crosses the mirror to $H_{\mathbf{u}} \mathbf{x} = (I - 2P_{\mathbf{u}})\mathbf{x} = (1, -3)$, on the dashed circle of radius $\|\mathbf{x}\|_2 = \sqrt{10}$. (b) For $\mathbf{x} = (3, 4)$, the choice $\mathbf{u} = \mathbf{x} - 5\mathbf{e}_1 = (-2, 4)$ gives a mirror along $(2, 1)$, the perpendicular bisector of $\mathbf{x}$ and $5\mathbf{e}_1$, so $H_{\mathbf{u}} \mathbf{x} = 5\mathbf{e}_1$. The other sign, $\mathbf{u}' = \mathbf{x} + 5\mathbf{e}_1 = (8, 4)$, gives the perpendicular mirror along $(-1, 2)$ and sends $\mathbf{x}$ to $-5\mathbf{e}_1$. (c) The oblique projector $P = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ projects onto its range, the $x$-axis, along its null space, the line $y = -x$, which meets the range at $45^\circ$. It sends the unit vector $\mathbf{x} = (1/\sqrt{2}, 1/\sqrt{2})$ to $P\mathbf{x} = (\sqrt{2}, 0)$, outside the unit circle, whereas the orthogonal projection lands at $(1/\sqrt{2}, 0)$. The pieces $P\mathbf{x}$ and $(I - P)\mathbf{x}$ meet at $135^\circ$, and $\|P\|_2 = \sqrt{2} = 1/\sin 45^\circ$.*
 
-Just as plane rotations can be used to rotate any nonzero $\mathbf{x} \in \mathbb{R}^n$ onto the $i$-th coordinate axis, reflectors can also accomplish the same task. For a given $\mathbf{0} \neq \mathbf{x} \in \mathbb{R}^n$, the trick is to find the correct nonzero $\mathbf{u}$ that has the appropriate orthogonal complement $\mathbf{u}^\perp$ so that when $\mathbf{x} \neq \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$ is reflected about $\mathbf{u}^\perp$, the result is $\Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$. To find such a $\mathbf{u}$, reverse-engineer the situation by observing that  
+Just as plane rotations (see [Unitary Matrices](#unitary-matrices)) can be used to rotate any nonzero $\mathbf{x} \in \mathbb{R}^n$ onto the $i$-th coordinate axis, reflectors can also accomplish the same task. For a given $\mathbf{0} \neq \mathbf{x} \in \mathbb{R}^n$, the trick is to find the correct nonzero $\mathbf{u}$ that has the appropriate orthogonal complement $\mathbf{u}^\perp$ so that when $\mathbf{x} \neq \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$ is reflected about $\mathbf{u}^\perp$, the result is $\Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$. To find such a $\mathbf{u}$, reverse-engineer the situation by observing that
 
 $$H_{\mathbf{u}} \mathbf{x} = \left(I - 2\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}\right)\mathbf{x} = \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i \implies \mathbf{x} - \alpha \mathbf{u} = \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i \implies \mathbf{u} = \frac{\mathbf{x} - \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i}{\alpha},$$
 
-where $\alpha = 2\mathbf{u}^T \mathbf{x} / \mathbf{u}^T \mathbf{u}$ (which is nonzero because $\mathbf{x} \neq \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$). This means that $\mathbf{u} \in \operatorname{span}(\mathbf{x} - \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i)$. In fact, any nonzero vector in $\operatorname{span}(\mathbf{x} - \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i)$ will suffice. Reflecting to $-\Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$ instead works the same way with $\mathbf{u} = \mathbf{x} + \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$, whose mirror is perpendicular to the first one ([Figure 5(b)](#figure-5)); these are the two signs in $\mathbf{u} = \mathbf{x} \mp \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_1$ mentioned earlier. In floating-point arithmetic, we pick the sign that avoids subtracting two nearly equal numbers in entry $i$, that is, $u_i = x_i + \operatorname{sign}(x_i)\Vert{}\mathbf{x}\Vert{}_2$.
+where $\alpha = 2\mathbf{u}^T \mathbf{x} / \mathbf{u}^T \mathbf{u}$ (which is nonzero because $\mathbf{x} \neq \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$). This means that $\mathbf{u} \in \operatorname{span}(\mathbf{x} - \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i)$. In fact, any nonzero vector in $\operatorname{span}(\mathbf{x} - \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i)$ will suffice. Reflecting to $-\Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$ instead works the same way with $\mathbf{u} = \mathbf{x} + \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_i$, whose mirror is perpendicular to the first one ([Figure 5(b)](#figure-5)); these are the two signs in $\mathbf{u} = \mathbf{x} \mp \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_1$ used for $QR$ factorization in [Unitary Matrices](#unitary-matrices). In floating-point arithmetic, we pick the sign that avoids subtracting two nearly equal numbers in entry $i$, that is, $u_i = x_i + \operatorname{sign}(x_i)\Vert{}\mathbf{x}\Vert{}_2$.
 
-Note that nothing in the construction is special to $\mathbf{e}_i$. Given _any_ two distinct vectors $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$ with $\Vert{}\mathbf{x}\Vert{}_2 = \Vert{}\mathbf{y}\Vert{}_2$, setting $\mathbf{u} = \mathbf{x} - \mathbf{y}$ gives the unique Householder reflector $H_{\mathbf{u}} = I - 2\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}$ satisfying $H_{\mathbf{u}} \mathbf{x} = \mathbf{y}$ (and by involutivity $H_{\mathbf{u}}^2 = I$, also $H_{\mathbf{u}} \mathbf{y} = \mathbf{x}$). Geometrically,  $\mathbf{u}^\perp$ is the perpendicular bisector hyperplane of $\mathbf{x}$ and $\mathbf{y}$.
+Note that nothing in the construction is special to $\mathbf{e}_i$. Given _any_ two distinct vectors $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$ with $\Vert{}\mathbf{x}\Vert{}_2 = \Vert{}\mathbf{y}\Vert{}_2$, setting $\mathbf{u} = \mathbf{x} - \mathbf{y}$ gives the unique Householder reflector $H_{\mathbf{u}} = I - 2\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}$ satisfying $H_{\mathbf{u}} \mathbf{x} = \mathbf{y}$ (and by involutivity $H_{\mathbf{u}}^2 = I$, also $H_{\mathbf{u}} \mathbf{y} = \mathbf{x}$). Geometrically, $\mathbf{u}^\perp$ is the perpendicular bisector hyperplane of $\mathbf{x}$ and $\mathbf{y}$.
 
 ### General Linear Systems
 
@@ -1263,75 +1179,6 @@ $$M = (I_n \otimes A) + (B^T \otimes I_m) = \begin{pmatrix} 2 & 1 & 0 & 0 \\ 1 &
 
 to obtain the solution as $\mathbf{x} = \frac{1}{5}\begin{pmatrix} 3 \\ -1 \\ -12 \\ 9 \end{pmatrix}$, or equivalently $X = \frac{1}{5}\begin{pmatrix} 3 & -12 \\ -1 & 9 \end{pmatrix}$.
 
-### Linear Operators
-A linear operator on a vector space $V$ is a function $T$ from $V$ to itself that is linear: $T(u + w) = T(u) + T(w)$ and $T(cw) = cT(w)$ for all vectors $u, w \in V$ and all scalars $c$. We write its value at $v$ as either $T(v)$ or $Tv$.
-
-Here are a couple of examples of linear operators, on the space of infinitely differentiable complex-valued functions $f$ of a real variable $x$ (both operators send such a function to another one):
-
-$$(\hat{x}f)(x) = xf(x)$$
-
-$$(\hat{p}f)(x) = -i\frac{\partial f}{\partial x}(x)$$
-
-These are linear since, for any functions $f, g$ in their domains and any scalar $c$,
-
-$$(\hat{x}(f + g))(x) = x(f + g)(x) = xf(x) + xg(x) = (\hat{x}f)(x) + (\hat{x}g)(x)$$
-
-$$(\hat{x}(cf))(x) = x(cf(x)) = c(xf(x)) = c(\hat{x}f)(x),$$
-
-and similarly for $\hat{p}$,
-
-$$(\hat{p}(f + g))(x) = -i\frac{\partial(f + g)}{\partial x}(x) = -i\frac{\partial f}{\partial x}(x) - i\frac{\partial g}{\partial x}(x) = (\hat{p}f)(x) + (\hat{p}g)(x)$$
-
-$$(\hat{p}(cf))(x) = -i\frac{\partial(cf)}{\partial x}(x) = c\left(-i\frac{\partial f}{\partial x}(x)\right) = c(\hat{p}f)(x).$$
-
-These represent the position and momentum operators $\hat{x}$ and $\hat{p}$ in quantum mechanics, in units with $\hbar = 1$ (in general, $\hat{p} = -i\hbar\,\partial/\partial x$).
-
-Once a basis of vectors is fixed, linear operators can be represented by matrices, and changing the basis changes their matrix representations. Now let $V$ be $n$-dimensional (unlike the function space above), with an ordered basis $\mathcal{B} = (e_1, \dots, e_n)$, and write a vector as $v = \sum_{i=1}^n v^i e_i$, with its components $v^i$ labelled by upper indices (not powers). Linearity gives
-
-$$T(v) = T\left(\sum_{i=1}^n v^i e_i\right) = \sum_{i=1}^n v^i T(e_i) = \sum_{i,j=1}^n v^i T_i{}^j e_j,$$
-
-where the numbers (scalars) $T_i{}^j$, the components of $T$ with respect to $\mathcal{B}$, are defined for each $i = 1, \dots, n$ by
-
-$$T(e_i) = \sum_{j=1}^n T_i{}^j e_j.$$
-
-Note that $T_i{}^j = T(e_i)^j$, the $j$-th component of the vector $T(e_i)$ with respect to $\mathcal{B}$. In fact, writing $[v]_{\mathcal{B}} = (v^1, \dots, v^n)^T$ for the column of components of $v$, we can define the matrix of $T$ in the basis $\mathcal{B}$, denoted $[T]_{\mathcal{B}}$, as the unique $n \times n$ matrix satisfying the matrix equation
-
-$$[T(v)]_{\mathcal{B}} = [T]_{\mathcal{B}}[v]_{\mathcal{B}} \quad \text{for all } v \in V,$$
-
-where the product on the right-hand side is given by the usual matrix multiplication. We then have
-
-$$[T]_{\mathcal{B}} = \begin{pmatrix} T_1{}^1 & T_2{}^1 & \dots & T_n{}^1 \\ T_1{}^2 & T_2{}^2 & \dots & T_n{}^2 \\ \vdots & \vdots & \ddots & \vdots \\ T_1{}^n & T_2{}^n & \dots & T_n{}^n \end{pmatrix}.$$
-
-Note that the $i$-th column holds the components of the vector $Te_i$, so the entry in row $j$ and column $i$ is $T_i{}^j$: the lower index labels the column.
-
-A close relative of the linear operator is the dual vector. A dual vector on $V$ is a linear map $f: V \to \mathbb{F}$ from $V$ to the scalars (also called a linear functional, or a covector). It is not a linear operator, because its output is a scalar and not a vector in $V$. The dual vectors on $V$ form a vector space of their own, the dual space $V^*$, with the usual addition and scalar multiplication of functions. Given an ordered basis $(e_1, \dots, e_n)$ of $V$, the dual basis $(e^1, \dots, e^n)$ of $V^*$ is defined by $e^i(e_j) = \delta^i{}_j$, so $e^i(v) = v^i$ reads off the $i$-th component of $v$. The $e^i$ form a basis of $V^*$, since every $f \in V^*$ equals $\sum_i f(e_i)\,e^i$ (both sides agree on every $e_j$), so $V^*$ also has dimension $n$.
-
-We will use this opportunity to show an interesting behaviour of the dual vector, specifically the dual vector that acts on matrices (instead of on a column vector) and gives a scalar. Here, the vector space is the space of $m\times n$ matrices, $V=\mathbb{F}^{m\times n}$, whose standard basis consists of the matrix units $E_{kl}=\mathbf{e}_k\mathbf{e}_l^*$ (a $1$ in row $k$, column $l$, and $0$ elsewhere).
-
-If $f^{ij}$ is the dual basis vector corresponding to $E_{ij}$, then: $f^{ij}(E_{kl})=\delta^i_k\delta^j_l$. It acts as the $(i,j)$-coordinate extractor on the space of matrices, in the same way that $\mathbf{e}^i(\mathbf{v})=v^i$ extracts the $i$-th coordinate of a column vector.
-
-There are 3 equivalent ways to write these dual vectors. As a row-column sandwich: $f^{ij}(A)=\mathbf{e}_i^* A \mathbf{e}_j$.
-
-The row vector on the left must have $1$ in the $i$-th position and the column vector on the right must have $1$ in the $j$-th position.
-
-It can also be written in trace form, as a [Frobenius inner product](#matrix-inner-product). The sandwich $\mathbf{e}_i^* A\mathbf{e}_j$ is a $1 \times 1$ matrix, which equals its own trace, so using the cyclic property of the trace, $\operatorname{trace}(\mathbf{e}_i^* A\mathbf{e}_j)=\operatorname{trace}(\mathbf{e}_j\mathbf{e}_i^* A)$, and $E_{ij}^*=\mathbf{e}_j\mathbf{e}_i^*$, we have:
-
-$$f^{ij}(A)=\operatorname{trace}(E_{ij}^* A)=\langle E_{ij} \mid A\rangle$$
-
-The third way views $A$ as a linear map $\mathbb{F}^n\to\mathbb{F}^m$: $f^{ij}$ first feeds the basis vector $\mathbf{e}_j$ into $A$ and then applies the dual basis vector $\mathbf{e}^i$ to the output: $f^{ij}(A)=\mathbf{e}^i(A\mathbf{e}_j)$.
-
-Note that dual vectors and a [nondegenerate Hermitian form](#nondegenerate-hermitian-forms) (or, over $\mathbb{R}$, a nondegenerate symmetric bilinear form) are related. A Hermitian form with the first vector set to $v$ is equivalent to the dual vector $\tilde{v}$ such that their action on any vector $w \in V$ gives the same scalar: $(v\vert{}w) = \tilde{v}(w)$.
-
-We therefore get a map $L: V \to V^*$, $v \mapsto \tilde{v}$, from the vector space $V$ to the dual vector space $V^*$ (note that $L$ is conjugate-linear over $\mathbb{C}$, and linear over $\mathbb{R}$). The dual vector $\tilde{v}$ is called the metric dual of $v$. Nondegeneracy makes $L$ one-to-one: if $\tilde{v} = \tilde{u}$, then $(v\vert{}w) = (u\vert{}w)$ for every $w$, which forces $v = u$ (the equivalent form of Property 3 shown in [Nondegenerate Hermitian Forms](#nondegenerate-hermitian-forms)). When $V$ is finite-dimensional, $V^*$ has the same dimension as $V$, so $L$ is also onto, and therefore invertible. Note that given a basis $\{e_i\}$ of $V$, we now have two sets of dual vectors. One set is the canonical dual basis $\{e^i\}$, defined by $e^i(e_j) = \delta^i{}_j$. The other is the set of metric duals $\{\tilde{e}_i\}$, defined by $\tilde{e}_i(e_j) = (e_i\vert{}e_j)$, which might very well not be $\delta_{ij}$ depending on how we define the metric, i.e., the Hermitian-form (or inner-product) values between the basis vectors. The dual basis vectors $e^i$, by contrast, do not depend on the Hermitian form or inner product.
-
-In fact, we can derive a relationship between the components of the metric dual $\tilde{v}$ (in $\{e^i\}$) and the components of $v = \sum_j v^j e_j$ (in $\{e_i\}$) as:
-
-$$\tilde{v}_i = \tilde{v}(e_i) = (v\vert{}e_i) = \sum_j \overline{v^j}(e_j\vert{}e_i) = \sum_j \overline{v^j} g_{ji},$$
-
-where $g_{ij} = (e_i\vert{}e_j)$ is the $(i,j)$-component of the Hermitian form (metric), thus explaining why this dual vector is known as the "metric" dual. For a real symmetric metric (where $\overline{v^j} = v^j$ and $g_{ji} = g_{ij}$), this simplifies to $v_i = \tilde{v}(e_i) = \sum_j g_{ij} v^j$. This is the common formula we encounter, for example, in general relativity, while converting between vectors and dual vectors. In fact, the dual basis vector $e^i$ coincides with the metric dual $\tilde{e}_i$ of $e_i$ when the basis is orthonormal with respect to the metric, i.e., $(e_i\vert{}e_j) = \delta_{ij}$ (or plain old $e_i \cdot e_j = \delta_{ij}$ in $\mathbb{R}^n$).
-
-The components $v^i$ of $v$ and $v_i$ (or $\tilde{v}_i$) of $\tilde{v}$ are probably familiar as the contravariant components of $v$ and covariant components of $v$, respectively. The familiar process of "raising" and "lowering" indices is just the application of the map $L$ (and its inverse $L^{-1}$) in components.
-
 ## Matrix Analysis - More Stuff!
 ### Properties of Determinants
 
@@ -1546,7 +1393,7 @@ For an $n \times n$ matrix $A$ with eigenvalues $\lambda_1, \dots, \lambda_n \in
 -   The eigenvalues of triangular and diagonal matrices are simply the diagonal entries.
 -   If $A$ is real and symmetric or complex and Hermitian, all eigenvalues must be real numbers. We look at [Hermitian matrices](#hermitian-matrices) shortly.
 -   $1 \le \operatorname{geo\,mult}_A(\lambda) \le \operatorname{alg\,mult}_A(\lambda)$ for every $\lambda \in \sigma(A)$.
--   The eigenvalues of a [projector](#projections) can only be $0$ and $1$: vectors in its image are fixed, and vectors in its kernel are sent to $\mathbf{0}$ (for an orthogonal projector, the kernel is the orthogonal complement of the image). So the trace of a projector, the sum of its eigenvalues, equals its rank, the dimension of its image.
+-   As we saw in [Projections](#projections), the eigenvalues of a projector can only be $0$ and $1$: vectors in its image are fixed, and vectors in its kernel are sent to $\mathbf{0}$ (for an orthogonal projector, the kernel is the orthogonal complement of the image). So the trace of a projector, the sum of its eigenvalues, equals its rank, the dimension of its image.
 -   Let $\mathbf{j}$ be the column vector with every entry $1$, and $J = \mathbf{j}\mathbf{j}^T$ the square matrix with every entry $1$. For any $\mathbf{x}$, $J\mathbf{x} = (x_1 + \dots + x_n)\mathbf{j}$, so $J$ has eigenvalue $n$ on $\mathbf{j}$, and eigenvalue $0$ on the $(n-1)$-dimensional space $\mathbf{j}^\perp$ of vectors whose entries sum to zero. Note that $J^2 = nJ$.
 -   Matrices of the form $aI + bJ$ come up constantly, in [incidence geometry](maths_4_incidence_geometry.md) for instance, and their eigenvalues can be read off: $a + nb$ once for the eigenvector $\mathbf{j}$ (which is also an eigenvector of $I$), and $a$ with multiplicity $n - 1$, for $\mathbf{j}^\perp$. Hence $\det(aI + bJ) = (a + nb)\,a^{n-1}$.
 -   Related to $J$ are the permutation matrices. A permutation matrix $P$ has exactly one $1$ in each row and each column, and $0$ elsewhere. It is orthogonal, meaning $P^T = P^{-1}$, and $PJ = JP = J$. Renumbering the rows and columns of $A$ by the same permutation replaces $A$ by the similar matrix $P^TAP$, with the same eigenvalues. $P$ commutes with $A$ exactly when $P^TAP = A$.
@@ -1892,7 +1739,7 @@ Moving from 3D to 4D reveals a geometric truth hidden in 3D: a simple rotation i
 
 The plane rotations $R_{ij}$ used here are Givens rotations ($\det = +1$). They excel at zeroing selective entries (e.g., in sparse, banded, or Hessenberg matrices) because each $R_{ij}$ modifies only rows $i$ and $j$. Notice in the example that $R_{13}$ was skipped simply because the 3rd component of $\mathbf{x}_1$ was already $0$.
 
-For a dense vector, zeroing $n - 1$ components in a single step is done with a Householder reflection $H_{\mathbf{u}} = I - 2\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}$ (where $\mathbf{u} = \mathbf{x} \mp \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_1$, with $\det(H_{\mathbf{u}}) = -1$), which requires half the flops of chaining $n - 1$ Givens rotations and is the workhorse of dense $QR$ factorization.
+For a dense vector, zeroing $n - 1$ components in a single step is done with a Householder reflection (see [Reflections](#reflections)) $H_{\mathbf{u}} = I - 2\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}$ (where $\mathbf{u} = \mathbf{x} \mp \Vert{}\mathbf{x}\Vert{}_2 \mathbf{e}_1$, with $\det(H_{\mathbf{u}}) = -1$), which requires half the flops of chaining $n - 1$ Givens rotations and is the workhorse of dense $QR$ factorization.
 
 For complex vectors $\mathbf{x} \in \mathbb{C}^n$, real $\cos\theta, \sin\theta$ cannot cancel complex phase differences; a complex Givens rotation uses a $2 \times 2$ block $\begin{pmatrix} c & -\bar{s} \\ s & \bar{c} \end{pmatrix} \in SU(2)$ with $\vert{}c\vert{}^2 + \vert{}s\vert{}^2 = 1$.
 
@@ -2011,7 +1858,7 @@ Both $A^*A$ and $AA^*$ have real, nonnegative eigenvalues and the exact same pos
 
 If $A \in \mathbb{C}^{n \times n}$ is normal ($A = Q\Lambda Q^*$), then $\sigma_i = \vert{}\lambda_i\vert{}$ (converting $Q\Lambda Q^*$ into an SVD by absorbing the complex phase $\lambda_i/\vert{}\lambda_i\vert{}$ into the columns of $U$). For non-normal matrices, singular values and eigenvalue magnitudes can be completely different: $A = \begin{pmatrix}0 & 100 \\ 0 & 0\end{pmatrix}$ has $\lambda_1 = \lambda_2 = 0$, yet $\sigma_1 = 100, \sigma_2 = 0$.
 
-For any $A \in \mathbb{C}^{m \times n}$ of rank $r$ with full SVD $A = \hat{U}\hat{\Sigma}V^*$, the columns of $\hat{U}$ and $V$ partition cleanly into orthonormal bases for all four fundamental subspaces:
+For any $A \in \mathbb{C}^{m \times n}$ of rank $r$ with full SVD $A = \hat{U}\hat{\Sigma}V^*$, the columns of $\hat{U}$ and $V$ partition cleanly into orthonormal bases for all four fundamental subspaces, as we saw in [URV Factorization](#urv-factorization):
 
 | Subspace | Ambient Space | Dimension | Orthonormal Basis from SVD |
 | --- | --- | --- | --- |
@@ -2154,7 +2001,7 @@ Using SVD, all standard spectral norms and conditioning quantities read off dire
 
 -   $\Vert{}A\Vert{}_2 = \sigma_1$ (as we saw above), $\Vert{}A\Vert{}_F = \sqrt{\sum_{i=1}^r \sigma_i^2}$, and nuclear (trace) norm $\Vert{}A\Vert{}_* = \sum_{i=1}^r \sigma_i$.
 -   For square $A$: $\vert{}\det(A)\vert{} = \prod_{i=1}^n \sigma_i$; if $A$ is nonsingular, $\Vert{}A^{-1}\Vert{}_2 = 1/\sigma_n$, the $2$-norm condition number is $\kappa_2(A) = \sigma_1/\sigma_n$ (as we saw above), and $\sigma_n$ equals the exact $2$-norm distance from $A$ to the nearest singular matrix.
--   The SVD of the [Moore–Penrose pseudoinverse](#pseudoinverse) of $A$ is: $A^\dagger = V\hat{\Sigma}^\dagger\hat{U}^* = \sum_{i=1}^r \sigma_i^{-1} \mathbf{v}_i \mathbf{u}_i^*$ (inverting each nonzero $\sigma_i$ and transposing $\hat{\Sigma}$).
+-   As we saw in [URV Factorization](#urv-factorization), the SVD of the [Moore–Penrose pseudoinverse](#pseudoinverse) of $A$ is: $A^\dagger = V\hat{\Sigma}^\dagger\hat{U}^* = \sum_{i=1}^r \sigma_i^{-1} \mathbf{v}_i \mathbf{u}_i^*$ (inverting each nonzero $\sigma_i$ and transposing $\hat{\Sigma}$).
 -   For $A \in \mathbb{C}^{m \times n}$ ($m \ge n$) with reduced SVD $A = U\Sigma V^*$, inserting $V^*V = I_n$ gives $A = (UV^*)(V\Sigma V^*) = QP$, where $Q = UV^*$ has orthonormal columns (unitary when $m = n$) and $P = V\Sigma V^* = (A^*A)^{1/2}$ is Hermitian positive semidefinite. This is the polar decomposition we saw under [Comparing Different Types of Normal Matrices](#comparing-different-types-of-normal-matrices) (written $A = UP$ there), the matrix counterpart of the polar form $z = e^{i\theta}r$, now read off from the SVD. If $A$ is nonsingular, then $P$ is positive definite and the polar decomposition is unique. For square $A$, $A$ is normal if and only if $PQ = QP$.
 
 #### Quantum physics & Entanglement
@@ -2181,13 +2028,259 @@ $$\langle \mathbf{u} \otimes \mathbf{w},\, \mathbf{u}' \otimes \mathbf{w}' \rang
 
 and a Gram matrix is positive semidefinite. For instance, $E_{-1} \circ E_{-1}$ has diagonal entries $4/9$ and off-diagonal entries $1/9$, so it equals $\tfrac13 I + \tfrac19 J$, with eigenvalues $\tfrac13 + \tfrac39 = \tfrac23$ once and $\tfrac13$ twice, both positive, as the theorem promises. For symmetric $B$ and $C$, the sum of all the entries of $B \circ C$ is $\operatorname{trace}(BC)$. For $E_{-1} \circ E_{-1}$ both sides equal $2$.
 
-### Bases & Change of Bases
-We do this section last of all because it kind of simplifies many of the things we have seen thus far, and provides a more intuitive picture, while also being rather important in the next section: tensors. 
+## Bases & Change of Bases
+Though this section is part of matrix analysis, we give it its own section because it kind of simplifies many of the things we have seen thus far, and provides a more intuitive picture, while also being rather important in the next section: tensors. First, a few definitions.
 
-First, a couple of definitions. 
+As we saw in [Rank, Nullity & Range](#rank-nullity-range), a linear function (also called a linear transformation or linear map) maps one vector space to another while preserving addition and scalar multiplication. The space of all linear functions mapping a vector space $V$ to a vector space $U$ is itself a vector space, denoted $L(V, U)$, of dimension $\dim(V)\dim(U)$ (for finite-dimensional $V$ and $U$). A linear operator is a linear function that maps a vector space back to itself. A linear functional is a linear map from a vector space to its field of scalars. It is also called a dual vector, since it takes a vector as input and gives a scalar. The linear functionals on a vector space form a vector space of their own, called its dual space.
+
+A linear function can be represented by a matrix once we choose a basis.
+
+### Intro to Linear Operators
+As defined above, a linear operator on a vector space $V$ is a linear function $T$ from $V$ to itself: $T(u + w) = T(u) + T(w)$ and $T(cw) = cT(w)$ for all vectors $u, w \in V$ and all scalars $c$. We write its value at $v$ as either $T(v)$ or $Tv$.
+
+Here are a couple of examples of linear operators, on the space of infinitely differentiable complex-valued functions $f$ of a real variable $x$ (both operators send such a function to another one):
+
+$$(\hat{x}f)(x) = xf(x)$$
+
+$$(\hat{p}f)(x) = -i\frac{\partial f}{\partial x}(x)$$
+
+These are linear since, for any functions $f, g$ in their domains and any scalar $c$,
+
+$$(\hat{x}(f + g))(x) = x(f + g)(x) = xf(x) + xg(x) = (\hat{x}f)(x) + (\hat{x}g)(x)$$
+
+$$(\hat{x}(cf))(x) = x(cf(x)) = c(xf(x)) = c(\hat{x}f)(x),$$
+
+and similarly for $\hat{p}$,
+
+$$(\hat{p}(f + g))(x) = -i\frac{\partial(f + g)}{\partial x}(x) = -i\frac{\partial f}{\partial x}(x) - i\frac{\partial g}{\partial x}(x) = (\hat{p}f)(x) + (\hat{p}g)(x)$$
+
+$$(\hat{p}(cf))(x) = -i\frac{\partial(cf)}{\partial x}(x) = c\left(-i\frac{\partial f}{\partial x}(x)\right) = c(\hat{p}f)(x).$$
+
+These represent the position and momentum operators $\hat{x}$ and $\hat{p}$ in quantum mechanics, in units with $\hbar = 1$ (in general, $\hat{p} = -i\hbar\,\partial/\partial x$).
+
+Once a basis of vectors is fixed, linear operators can be represented by matrices, and changing the basis changes their matrix representations. Now let $V$ be $n$-dimensional (unlike the function space above), with an ordered basis $\mathcal{B} = (e_1, \dots, e_n)$, and write a vector as $v = \sum_{i=1}^n v^i e_i$, with its components $v^i$ labelled by upper indices (not powers). Linearity gives
+
+$$T(v) = T\left(\sum_{i=1}^n v^i e_i\right) = \sum_{i=1}^n v^i T(e_i) = \sum_{i,j=1}^n v^i T_i{}^j e_j,$$
+
+where the numbers (scalars) $T_i{}^j$, the components of $T$ with respect to $\mathcal{B}$, are defined for each $i = 1, \dots, n$ by
+
+$$T(e_i) = \sum_{j=1}^n T_i{}^j e_j.$$
+
+Note that $T_i{}^j = T(e_i)^j$, the $j$-th component of the vector $T(e_i)$ with respect to $\mathcal{B}$. In fact, writing $[v]_{\mathcal{B}} = (v^1, \dots, v^n)^T$ for the column of components of $v$, we can define the matrix of $T$ in the basis $\mathcal{B}$, denoted $[T]_{\mathcal{B}}$, as the unique $n \times n$ matrix satisfying the matrix equation
+
+$$[T(v)]_{\mathcal{B}} = [T]_{\mathcal{B}}[v]_{\mathcal{B}} \quad \text{for all } v \in V,$$
+
+where the product on the right-hand side is given by the usual matrix multiplication. We then have
+
+$$[T]_{\mathcal{B}} = \begin{pmatrix} T_1{}^1 & T_2{}^1 & \dots & T_n{}^1 \\ T_1{}^2 & T_2{}^2 & \dots & T_n{}^2 \\ \vdots & \vdots & \ddots & \vdots \\ T_1{}^n & T_2{}^n & \dots & T_n{}^n \end{pmatrix}.$$
+
+Note that the $i$-th column holds the components of the vector $Te_i$, so the entry in row $j$ and column $i$ is $T_i{}^j$: the lower index labels the column.
+
+A close relative of the linear operator is the dual vector, which we met above: a dual vector on $V$ is a linear map $f: V \to \mathbb{F}$ from $V$ to the scalars (also called a linear functional, or a covector). It is not a linear operator, because its output is a scalar and not a vector in $V$. The dual vectors on $V$ form a vector space of their own, the dual space $V^*$, with the usual addition and scalar multiplication of functions. Given an ordered basis $(e_1, \dots, e_n)$ of $V$, the dual basis $(e^1, \dots, e^n)$ of $V^*$ is defined by $e^i(e_j) = \delta^i{}_j$, so $e^i(v) = v^i$ reads off the $i$-th component of $v$. The $e^i$ form a basis of $V^*$, since every $f \in V^*$ equals $\sum_i f(e_i)\,e^i$ (both sides agree on every $e_j$), so $V^*$ also has dimension $n$.
+
+We will use this opportunity to show an interesting behaviour of the dual vector, specifically the dual vector that acts on matrices (instead of on a column vector) and gives a scalar. Here, the vector space is the space of $m\times n$ matrices, $V=\mathbb{F}^{m\times n}$, whose standard basis consists of the matrix units $E_{kl}=\mathbf{e}_k\mathbf{e}_l^*$ (a $1$ in row $k$, column $l$, and $0$ elsewhere).
+
+If $f^{ij}$ is the dual basis vector corresponding to $E_{ij}$, then: $f^{ij}(E_{kl})=\delta^i_k\delta^j_l$. It acts as the $(i,j)$-coordinate extractor on the space of matrices, in the same way that $\mathbf{e}^i(\mathbf{v})=v^i$ extracts the $i$-th coordinate of a column vector.
+
+There are 3 equivalent ways to write these dual vectors. As a row-column sandwich: $f^{ij}(A)=\mathbf{e}_i^* A \mathbf{e}_j$.
+
+The row vector on the left must have $1$ in the $i$-th position and the column vector on the right must have $1$ in the $j$-th position.
+
+It can also be written in trace form, as a [Frobenius inner product](#matrix-inner-product). The sandwich $\mathbf{e}_i^* A\mathbf{e}_j$ is a $1 \times 1$ matrix, which equals its own trace, so using the cyclic property of the trace, $\operatorname{trace}(\mathbf{e}_i^* A\mathbf{e}_j)=\operatorname{trace}(\mathbf{e}_j\mathbf{e}_i^* A)$, and $E_{ij}^*=\mathbf{e}_j\mathbf{e}_i^*$, we have:
+
+$$f^{ij}(A)=\operatorname{trace}(E_{ij}^* A)=\langle E_{ij} \mid A\rangle$$
+
+The third way views $A$ as a linear map $\mathbb{F}^n\to\mathbb{F}^m$: $f^{ij}$ first feeds the basis vector $\mathbf{e}_j$ into $A$ and then applies the dual basis vector $\mathbf{e}^i$ to the output: $f^{ij}(A)=\mathbf{e}^i(A\mathbf{e}_j)$.
+
+Note that dual vectors and a [nondegenerate Hermitian form](#nondegenerate-hermitian-forms) (or, over $\mathbb{R}$, a nondegenerate symmetric bilinear form) are related. A Hermitian form with the first vector set to $v$ is equivalent to the dual vector $\tilde{v}$ such that their action on any vector $w \in V$ gives the same scalar: $(v\vert{}w) = \tilde{v}(w)$.
+
+We therefore get a map $L: V \to V^*$, $v \mapsto \tilde{v}$, from the vector space $V$ to the dual vector space $V^*$ (note that $L$ is conjugate-linear over $\mathbb{C}$, and linear over $\mathbb{R}$). The dual vector $\tilde{v}$ is called the metric dual of $v$. Nondegeneracy makes $L$ one-to-one: if $\tilde{v} = \tilde{u}$, then $(v\vert{}w) = (u\vert{}w)$ for every $w$, which forces $v = u$ (the equivalent form of Property 3 shown in [Nondegenerate Hermitian Forms](#nondegenerate-hermitian-forms)). When $V$ is finite-dimensional, $V^*$ has the same dimension as $V$, so $L$ is also onto, and therefore invertible. Note that given a basis $\{e_i\}$ of $V$, we now have two sets of dual vectors. One set is the canonical dual basis $\{e^i\}$, defined by $e^i(e_j) = \delta^i{}_j$. The other is the set of metric duals $\{\tilde{e}_i\}$, defined by $\tilde{e}_i(e_j) = (e_i\vert{}e_j)$, which might very well not be $\delta_{ij}$ depending on how we define the metric, i.e., the Hermitian-form (or inner-product) values between the basis vectors. The dual basis vectors $e^i$, by contrast, do not depend on the Hermitian form or inner product.
+
+In fact, we can derive a relationship between the components of the metric dual $\tilde{v}$ (in $\{e^i\}$) and the components of $v = \sum_j v^j e_j$ (in $\{e_i\}$) as:
+
+$$\tilde{v}_i = \tilde{v}(e_i) = (v\vert{}e_i) = \sum_j \overline{v^j}(e_j\vert{}e_i) = \sum_j \overline{v^j} g_{ji},$$
+
+where $g_{ij} = (e_i\vert{}e_j)$ is the $(i,j)$-component of the Hermitian form (metric), thus explaining why this dual vector is known as the "metric" dual. For a real symmetric metric (where $\overline{v^j} = v^j$ and $g_{ji} = g_{ij}$), this simplifies to $v_i = \tilde{v}(e_i) = \sum_j g_{ij} v^j$. This is the common formula we encounter, for example, in general relativity, while converting between vectors and dual vectors. In fact, the dual basis vector $e^i$ coincides with the metric dual $\tilde{e}_i$ of $e_i$ when the basis is orthonormal with respect to the metric, i.e., $(e_i\vert{}e_j) = \delta_{ij}$ (or plain old $e_i \cdot e_j = \delta_{ij}$ in $\mathbb{R}^n$).
+
+The components $v^i$ of $v$ and $v_i$ (or $\tilde{v}_i$) of $\tilde{v}$ are probably familiar as the contravariant components of $v$ and covariant components of $v$, respectively. The familiar process of "raising" and "lowering" indices is just the application of the map $L$ (and its inverse $L^{-1}$) in components.
+
+### Coordinate Matrices
+Let $U$ and $V$ be vector spaces over a field $\mathbb{F}$, and let $f \in L(U, V)$ be a linear transformation ($f: U \to V$).
+
+-   $f$ is said to be a one-to-one function, or, alternatively, an injection, whenever $f(x) = f(y) \implies x = y$ for all $x, y \in U$. A linear map $f$ is an injection if and only if $N(f) = \{0\}$. If $f$ is an injection (and $U, V$ are finite-dimensional), then $\dim U \le \dim V$.
+-   $f$ is said to be an onto function, or, alternatively, a surjection, whenever $R(f) = V$. If $f$ is a surjection (and $U, V$ are finite-dimensional), then $\dim U \ge \dim V$.
+-   $f$ is said to be a bijection when it is both injective and surjective. For a bijection (between finite-dimensional spaces), $\dim U = \dim V$, and the nullspace of a linear bijection is $N(f) = \{0\}$. A function is invertible, i.e., it has a unique inverse function $f^{-1}$ (which is also linear whenever $f$ is linear), if and only if it is bijective. Thus, in finite dimensions, a linear map $f$ is bijective if and only if its matrix representation (which we will look at shortly) is square and nonsingular. If a linear bijection exists between two vector spaces, they are said to be isomorphic.
+
+Let $U$ and $V$ be finite-dimensional vector spaces over $\mathbb{F}$ with ordered bases $\mathcal{B} = (u_1, u_2, \dots, u_n)$ and $\mathcal{B}' = (v_1, v_2, \dots, v_m)$, respectively. The coordinate matrix of $f \in L(U, V)$ with respect to $\mathcal{B}$ and $\mathcal{B}'$ is the $m \times n$ matrix
+
+$$[f]_{\mathcal{B}\mathcal{B}'} = \begin{pmatrix} \alpha_{11} & \alpha_{12} & \cdots & \alpha_{1n} \\ \alpha_{21} & \alpha_{22} & \cdots & \alpha_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ \alpha_{m1} & \alpha_{m2} & \cdots & \alpha_{mn} \end{pmatrix} = \begin{bmatrix} [f(u_1)]_{\mathcal{B}'} & [f(u_2)]_{\mathcal{B}'} & \cdots & [f(u_n)]_{\mathcal{B}'} \end{bmatrix},$$
+
+where the $j$-th column $[f(u_j)]_{\mathcal{B}'} = (\alpha_{1j}, \alpha_{2j}, \dots, \alpha_{mj})^T$ contains the coordinates of $f(u_j)$ in the basis $\mathcal{B}'$ (i.e., $f(u_j) = \sum_{i=1}^m \alpha_{ij}v_i$).
+
+Whenever $f: U \to U$ (i.e., $f$ is a linear operator) and $\mathcal{B}$ is the only basis under consideration, we write $[f]_{\mathcal{B}}$ in place of $[f]_{\mathcal{B}\mathcal{B}}$. The coordinate matrix will of course be square ($n \times n$) in such cases.
+
+The matrix $[f]_{\mathcal{B}\mathcal{B}'}$ represents what happens when we take a vector $u \in U$ (which could itself be a tuple, polynomial, or matrix) represented by its coordinate vector $[u]_{\mathcal{B}}$ in the basis $\mathcal{B}$, apply $f$ to $u$, and then write the resulting vector $f(u) \in V$ in the basis $\mathcal{B}'$. Thus:
+
+$$[f(u)]_{\mathcal{B}'} = [f]_{\mathcal{B}\mathcal{B}'}[u]_{\mathcal{B}}.$$
+
+### Change of Basis Matrix
+An important operator is the identity operator $I: U \to U$ itself ($I(v) = v$). What does the identity operator look like when we change basis? Although $I$ maps every vector $v \in U$ to itself, its coordinate matrix $[I]_{\mathcal{B}\mathcal{B}'}$ must convert the coordinate representation $[v]_{\mathcal{B}}$ in the old basis $\mathcal{B}$ into the coordinate representation $[v]_{\mathcal{B}'}$ in the new basis $\mathcal{B}'$, and therefore it will generally no longer look like the familiar identity matrix with $1$s on the diagonal.
+
+For example, in $\mathbb{R}^3$, let $\mathcal{B}$ be the ordered basis
+
+$$\mathcal{B} = \left(\mathbf{u}_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix},\; \mathbf{u}_2 = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix},\; \mathbf{u}_3 = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\right),$$
+
+and let $\mathcal{S} = (\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ be the standard ordered basis of $\mathbb{R}^3$. The $k$-th column in $[I]_{\mathcal{B}\mathcal{S}}$ is $[I(\mathbf{u}_k)]_{\mathcal{S}} = [\mathbf{u}_k]_{\mathcal{S}} = \mathbf{u}_k$, so
+
+$$[I]_{\mathcal{B}\mathcal{S}} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 3 \end{pmatrix} \neq I_{3 \times 3}.$$
+
+On the other hand, the $k$-th column in $[I]_{\mathcal{S}\mathcal{B}}$ is $[I(\mathbf{e}_k)]_{\mathcal{B}} = [\mathbf{e}_k]_{\mathcal{B}}$, which means that for each $k = 1, 2, 3$ it is necessary to solve the equation $\mathbf{e}_k = \alpha_{1k}\mathbf{u}_1 + \alpha_{2k}\mathbf{u}_2 + \alpha_{3k}\mathbf{u}_3$ for the coordinates $\alpha_{ik}$. Letting $B = \begin{bmatrix} \mathbf{u}_1 & \mathbf{u}_2 & \mathbf{u}_3 \end{bmatrix} = [I]_{\mathcal{B}\mathcal{S}}$, $\mathbf{c}_k = (\alpha_{1k}, \alpha_{2k}, \alpha_{3k})^T$, and $C = \begin{bmatrix} \mathbf{c}_1 & \mathbf{c}_2 & \mathbf{c}_3 \end{bmatrix} = [I]_{\mathcal{S}\mathcal{B}}$, this can be written as $B\mathbf{c}_k = \mathbf{e}_k$ for $k = 1, 2, 3$, where
+
+$$B = \begin{bmatrix} \mathbf{u}_1 & \mathbf{u}_2 & \mathbf{u}_3 \end{bmatrix} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 3 \end{pmatrix}, \qquad \mathbf{c}_k = \begin{pmatrix} \alpha_{1k} \\ \alpha_{2k} \\ \alpha_{3k} \end{pmatrix} \implies BC = I_3 \implies C = B^{-1}.$$
+
+In other words,
+
+$$[I]_{\mathcal{S}\mathcal{B}} = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 3 \end{pmatrix}^{-1} = [I]_{\mathcal{B}\mathcal{S}}^{-1}.$$
+
+The fact that $[I]_{\mathcal{S}\mathcal{B}}$ and $[I]_{\mathcal{B}\mathcal{S}}$ are inverses of each other is not an accident. This holds in general for any pair of ordered bases $\mathcal{B}, \mathcal{B}'$ of $U$: $[I]_{\mathcal{B}'\mathcal{B}} = [I]_{\mathcal{B}\mathcal{B}'}^{-1}$. The matrix $[I]_{\mathcal{B}\mathcal{B}'}$ is known as the change-of-basis (or transition) matrix from $\mathcal{B}$ to $\mathcal{B}'$, and its columns are the coordinates of the old basis vectors written in terms of the new basis vectors. Thus:
+
+$$[v]_{\mathcal{B}'} = [I]_{\mathcal{B}\mathcal{B}'}[v]_{\mathcal{B}}.$$
+
+Linear transformations combine under composition and linear operations according to the following rules. Let $U$, $V$, and $W$ be finite-dimensional vector spaces over $\mathbb{F}$ with ordered bases $\mathcal{B}$, $\mathcal{B}'$, and $\mathcal{B}''$, respectively.
+
+-   If $c \in L(U, W)$ is the composition $c = gf$ where $f \in L(U, V)$ and $g \in L(V, W)$, then $[c]_{\mathcal{B}\mathcal{B}''} = [gf]_{\mathcal{B}\mathcal{B}''} = [g]_{\mathcal{B}'\mathcal{B}''}[f]_{\mathcal{B}\mathcal{B}'}$.
+-   $[\alpha f]_{\mathcal{B}\mathcal{B}'} = \alpha[f]_{\mathcal{B}\mathcal{B}'}$ for all $f \in L(U, V)$ and $\alpha \in \mathbb{F}$.
+-   $[f + h]_{\mathcal{B}\mathcal{B}'} = [f]_{\mathcal{B}\mathcal{B}'} + [h]_{\mathcal{B}\mathcal{B}'}$ for all $f, h \in L(U, V)$.
+
+Notice that in this notation $[f]_{\mathcal{B}\mathcal{B}'}$, the domain basis $\mathcal{B}$ is on the left and the codomain basis $\mathcal{B}'$ is on the right, so in the composition formula $[gf]_{\mathcal{B}\mathcal{B}''} = [g]_{\mathcal{B}'\mathcal{B}''}[f]_{\mathcal{B}\mathcal{B}'}$ the matching intermediate basis $\mathcal{B}'$ sits on the outer-middle rather than side by side. Many textbooks reverse the subscripts as $[f]_{\mathcal{B}' \leftarrow \mathcal{B}}$ so that $[gf]_{\mathcal{B}'' \leftarrow \mathcal{B}} = [g]_{\mathcal{B}'' \leftarrow \mathcal{B}'}[f]_{\mathcal{B}' \leftarrow \mathcal{B}}$ reads right-to-left like function composition. Always verify which slot is the domain basis before inverting a change-of-basis matrix.
+
+### Functions Under Change of Basis
+
+Now let's look at how the matrix representing a linear transformation changes under a change of basis. Let $U$ and $V$ be finite-dimensional vector spaces over a field $\mathbb{F}$, and let $f \in L(U, V)$. If $(\mathcal{B}_1, \mathcal{B}_1')$ is one pair of ordered bases for $U$ and $V$, and $(\mathcal{B}_2, \mathcal{B}_2')$ is another pair of ordered bases for $U$ and $V$, then
+
+$$[f]_{\mathcal{B}_1\mathcal{B}_1'} = [I_V]_{\mathcal{B}_2'\mathcal{B}_1'}[f]_{\mathcal{B}_2\mathcal{B}_2'}[I_U]_{\mathcal{B}_1\mathcal{B}_2}.$$
+
+Reading right to left on a coordinate vector $[u]_{\mathcal{B}_1}$, this says: change the coordinates of the input vector from the old input basis $\mathcal{B}_1$ to the new input basis $\mathcal{B}_2$, apply the transformation matrix $[f]_{\mathcal{B}_2\mathcal{B}_2'}$ from the new input basis to the new output basis, and then change the result from the new output basis $\mathcal{B}_2'$ back to the old output basis $\mathcal{B}_1'$.
+
+The pattern of this expression should remind you of the SVD, the URV factorization, and similarity transformations, which all arise directly from coordinate changes of basis, as we will see now.
+
+To see how an SVD of $A \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) arises from expressing $A$ as a coordinate matrix with respect to a special pair of orthonormal bases, consider $A$ as a linear transformation $A: \mathbb{F}^n \to \mathbb{F}^m$ via ordinary matrix–vector multiplication along with respective pairs of ordered bases $(\mathcal{B}_1, \mathcal{B}_2)$ for $\mathbb{F}^n$ and $(\mathcal{B}_1', \mathcal{B}_2')$ for $\mathbb{F}^m$, where
+
+$$\begin{aligned} \mathcal{B}_1 &= \mathcal{S}_n, & \mathcal{B}_2 &= (\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n), \\ \mathcal{B}_1' &= \mathcal{S}_m, & \mathcal{B}_2' &= (\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_m), \end{aligned}$$
+
+in which $\mathcal{S}_n$ and $\mathcal{S}_m$ are the standard ordered bases for $\mathbb{F}^n$ and $\mathbb{F}^m$, and $\mathcal{B}_2$ and $\mathcal{B}_2'$ are the orthonormal right and left singular-vector bases of $A$ (with $r = \operatorname{rank}(A)$, $A\mathbf{v}_i = \sigma_i \mathbf{u}_i$ for $1 \le i \le r$, and $A\mathbf{v}_i = \mathbf{0}$ for $r < i \le n$). Combining the change-of-basis formula with $[I_n]_{\mathcal{S}_n\mathcal{B}_2} = [I_n]_{\mathcal{B}_2\mathcal{S}_n}^{-1}$ yields
+
+$$A = [A]_{\mathcal{S}_n\mathcal{S}_m} = [I_m]_{\mathcal{B}_2'\mathcal{S}_m}[A]_{\mathcal{B}_2\mathcal{B}_2'}[I_n]_{\mathcal{S}_n\mathcal{B}_2} = [I_m]_{\mathcal{B}_2'\mathcal{S}_m}[A]_{\mathcal{B}_2\mathcal{B}_2'}[I_n]_{\mathcal{B}_2\mathcal{S}_n}^{-1} = U[A]_{\mathcal{B}_2\mathcal{B}_2'}V^{-1} = U[A]_{\mathcal{B}_2\mathcal{B}_2'}V^*,$$
+
+in which $U = [I_m]_{\mathcal{B}_2'\mathcal{S}_m} = [\mathbf{u}_1 \mid \cdots \mid \mathbf{u}_m]$ and $V = [I_n]_{\mathcal{B}_2\mathcal{S}_n} = [\mathbf{v}_1 \mid \cdots \mid \mathbf{v}_n]$ are unitary matrices containing the singular vectors. The SVD is produced by evaluating the coordinate matrix $[A]_{\mathcal{B}_2\mathcal{B}_2'}$ using $A\mathbf{v}_i = \sigma_i \mathbf{u}_i$ ($i \le r$) and $A\mathbf{v}_i = \mathbf{0}$ ($i > r$):
+
+$$\begin{aligned} [A]_{\mathcal{B}_2\mathcal{B}_2'} &= \begin{bmatrix} [A(\mathbf{v}_1)]_{\mathcal{B}_2'} & \cdots & [A(\mathbf{v}_r)]_{\mathcal{B}_2'} & [A(\mathbf{v}_{r+1})]_{\mathcal{B}_2'} & \cdots & [A(\mathbf{v}_n)]_{\mathcal{B}_2'} \end{bmatrix} \\ &= \begin{bmatrix} \sigma_1 \mathbf{e}_1 & \cdots & \sigma_r \mathbf{e}_r & \mathbf{0} & \cdots & \mathbf{0} \end{bmatrix} = \begin{pmatrix} D & 0 \\ 0 & 0 \end{pmatrix}_{m \times n}, \end{aligned}$$
+
+where $D = \operatorname{diag}(\sigma_1, \dots, \sigma_r)$ (with the corresponding zero blocks omitted when $r = m$ or $r = n$, and $A = 0$ when $r = 0$).
+
+A URV factorization for $A \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) is produced in the exact same way, except that $\mathcal{B}_2$ and $\mathcal{B}_2'$ can be any orthonormal bases aligned with the four fundamental subspaces of $A$ (namely, $(\mathbf{v}_1, \dots, \mathbf{v}_r)$ for $R(A^*)$, $(\mathbf{v}_{r+1}, \dots, \mathbf{v}_n)$ for $N(A)$, $(\mathbf{u}_1, \dots, \mathbf{u}_r)$ for $R(A)$, and $(\mathbf{u}_{r+1}, \dots, \mathbf{u}_m)$ for $N(A^*)$), rather than specifically the singular-vector bases, yielding $[A]_{\mathcal{B}_2\mathcal{B}_2'} = \begin{pmatrix} C_{r \times r} & 0 \\ 0 & 0 \end{pmatrix}$ with $C$ nonsingular (not necessarily diagonal).
+
+Specializing all this to a linear operator $f \in L(U, U)$ with ordered bases $\mathcal{B}$ and $\mathcal{B}'$ of $U$ yields
+
+$$[f]_{\mathcal{B}} = [I]_{\mathcal{B}'\mathcal{B}}[f]_{\mathcal{B}'}[I]_{\mathcal{B}\mathcal{B}'} = [I]_{\mathcal{B}\mathcal{B}'}^{-1}[f]_{\mathcal{B}'}[I]_{\mathcal{B}\mathcal{B}'}.$$
+
+Setting $P = [I]_{\mathcal{B}\mathcal{B}'}$, we can see that coordinate matrices of $f$ with respect to different bases are related by a similarity transformation: $[f]_{\mathcal{B}} = P^{-1}[f]_{\mathcal{B}'}P$. In particular, for a matrix $A \in \mathbb{F}^{n \times n}$ viewed as a linear operator on $\mathbb{F}^n$, if $\mathcal{B}' = \mathcal{S}$ (the standard ordered basis for $\mathbb{F}^n$) and $\mathcal{B} = (\mathbf{p}_1, \mathbf{p}_2, \dots, \mathbf{p}_n)$, then $[A]_{\mathcal{S}} = A$, $P = [I]_{\mathcal{B}\mathcal{S}} = [\mathbf{p}_1 \mid \mathbf{p}_2 \mid \cdots \mid \mathbf{p}_n]$, and $[A]_{\mathcal{B}} = P^{-1}AP$.
+
+This also gives us a sharper interpretation of diagonalizability and why $A$ has to have a complete set of $n$ linearly independent eigenvectors for diagonalizability to hold.
+
+If $\mathcal{B} = (\mathbf{p}_1, \mathbf{p}_2, \dots, \mathbf{p}_n)$ is an ordered basis for $\mathbb{F}^n$ composed of eigenvectors for $A \in \mathbb{F}^{n \times n}$ associated with corresponding eigenvalues $\lambda_1, \lambda_2, \dots, \lambda_n$ (so $A\mathbf{p}_j = \lambda_j \mathbf{p}_j$, hence $[A\mathbf{p}_j]_{\mathcal{B}} = \lambda_j \mathbf{e}_j$), and if $\mathcal{S}$ is the standard ordered basis for $\mathbb{F}^n$, then the coordinate matrix of $A$ with respect to $\mathcal{B}$ is the diagonal matrix
+
+$$[A]_{\mathcal{B}} = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix} = D,$$
+
+and the nonsingular eigenvector matrix $P = [\mathbf{p}_1 \mid \mathbf{p}_2 \mid \cdots \mid \mathbf{p}_n] = [I]_{\mathcal{B}\mathcal{S}}$ is the change-of-basis matrix implementing the similarity transformation $P^{-1}AP = D$.
+
+In other words, $A$ and $D$ represent the same linear operator, but with respect to different bases, namely $[A]_{\mathcal{S}} = A$ and $[A]_{\mathcal{B}} = D$, and $P$ facilitates the change of basis between $\mathcal{S}$ and $\mathcal{B}$.
+
+Thus, two matrices $A, B \in \mathbb{F}^{n \times n}$ are similar if and only if they are coordinate matrices for the same linear operator $f \in L(U, U)$ on an $n$-dimensional vector space $U$ over $\mathbb{F}$ with respect to two (possibly different) ordered bases of $U$.
+
+#### Five Matrix Relations as Change-of-Basis Operations
+
+First let's define a similarity invariant. It is some aspect of a linear function/matrix that does not change under a change of basis. Rank, trace, determinant, the characteristic polynomial, and eigenvalues are some common examples.
+
+The following matrix factorization and equivalence relation correspond to a specific geometric object and a specific restriction on the allowed bases:
+
+| Relation | Formula | Underlying Object | Basis Freedom | Complete Invariant | Canonical Form |
+| --- | --- | --- | --- | --- | --- |
+| **Equivalence** | $Q^{-1}AP$ | Linear map $f: U \to V$ | Any independent bases on $U, V$ | Rank $r$ | $\begin{pmatrix}I_r & 0 \\ 0 & 0\end{pmatrix}$ |
+| **Unitary equivalence** | $U^*AV$ | Linear map $f: \mathbb{C}^n \to \mathbb{C}^m$ | Independent **orthonormal** bases | Singular values $\sigma_1 \ge \cdots \ge \sigma_{\min(m,n)}$ | SVD $\Sigma$ |
+| **Similarity** | $P^{-1}AP$ | Linear operator $f: U \to U$ | Any **shared** basis on $U$ | Jordan structure (over $\mathbb{C}$) | Jordan canonical form $J$ |
+| **Unitary similarity** | $U^*AU$ | Linear operator $f: \mathbb{C}^n \to \mathbb{C}^n$ | **Shared orthonormal** basis | Specht invariants (for normal: $\sigma(A)$) | Schur form $T$ (diagonal iff normal) |
+| **Congruence ($*$-congruence)** | $P^TAP$ ($P^*AP$) | Symmetric / Hermitian form on $U \times U$ | Any **shared** basis on $U$ | Inertia $(p, q, z)$ | $\operatorname{diag}(I_p, -I_q, 0_z)$ |
+
+### Invariant Subspaces and Block Structures
+
+Even when $f$ is not diagonalizable, choosing the right kind of basis systematically simplifies $[f]_{\mathcal{B}}$ and can convert it into a composition of smaller blocks of submatrices.
+
+First, let's define what invariant subspaces are. For a linear operator $f$ on a vector space $V$ and a subset $X \subseteq V$,
+
+$$f(X) = \{f(x) \mid x \in X\}$$
+
+is the set of all images of vectors from $X$ under $f$. Note that $f(V) = R(f)$ is one extreme case (the other being $f(\{0\}) = \{0\}$). When $X$ is a subspace of $V$, it is easily verified that $f(X)$ is also a subspace of $V$, though $f(X)$ is generally not contained in $X$. However, in some situations it happens that $f(X) \subseteq X$, and such a subspace $X$ is called an invariant subspace of $f$ (or an $f$-invariant subspace). When $X$ is $f$-invariant and $f$ is restricted to act only on vectors from $X$, the resulting linear operator $f\vert{}_X: X \to X$ is called the restriction of $f$ to $X$ (sometimes denoted $f/X$ in certain texts, though $f\vert{}_X$ is standard to avoid confusion with quotient operators).
+
+Let $X$ be an $r$-dimensional subspace ($1 \le r < n$) of an $n$-dimensional space $V$, and let $\mathcal{B}_X = (x_1, x_2, \dots, x_r)$ be an ordered basis for $X$ extended to an ordered basis $\mathcal{B} = (x_1, x_2, \dots, x_r, y_1, y_2, \dots, y_{n-r})$ for $V$. For a linear operator $f$ on $V$, the subspace $X$ is invariant under $f$ if and only if $[f]_{\mathcal{B}}$ has the block upper-triangular form
+
+$$[f]_{\mathcal{B}} = \begin{pmatrix} A_{r \times r} & B \\ 0 & C \end{pmatrix},$$
+
+in which $A = [f\vert{}_X]_{\mathcal{B}_X}$ (with $B$ of size $r \times (n - r)$ and $C$ of size $(n - r) \times (n - r)$).
+
+Let $f$ be a linear operator on an $n$-dimensional space $V$, and let $X, Y, \dots, Z$ be nonzero subspaces of $V$ with respective dimensions $r_1, r_2, \dots, r_k$ satisfying $\sum_{i=1}^k r_i = n$, and with ordered bases $\mathcal{B}_X, \mathcal{B}_Y, \dots, \mathcal{B}_Z$ whose ordered concatenation $\mathcal{B} = (\mathcal{B}_X, \mathcal{B}_Y, \dots, \mathcal{B}_Z)$ is a basis for $V$ (equivalently, $V = X \oplus Y \oplus \cdots \oplus Z$). The subspaces $X, Y, \dots, Z$ are each invariant under $f$ if and only if $[f]_{\mathcal{B}}$ has the block-diagonal form
+
+$$[f]_{\mathcal{B}} = \begin{pmatrix} A_{r_1 \times r_1} & 0 & \cdots & 0 \\ 0 & B_{r_2 \times r_2} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & C_{r_k \times r_k} \end{pmatrix},$$
+
+in which case $A = [f\vert{}_X]_{\mathcal{B}_X}$, $B = [f\vert{}_Y]_{\mathcal{B}_Y}$, $\dots$, $C = [f\vert{}_Z]_{\mathcal{B}_Z}$.
+
+In matrix terms, for $T, Q \in \mathbb{F}^{n \times n}$ where $Q$ is nonsingular, the first $r$ columns of $Q$ ($1 \le r < n$) span an invariant subspace for $T$ if and only if
+
+$$Q^{-1}TQ = \begin{pmatrix} A_{r \times r} & B_{r \times q} \\ 0 & C_{q \times q} \end{pmatrix}, \qquad \text{where } q = n - r.$$
+
+In particular, Schur triangularization ($U^*TU = R$, with $U$ unitary and $R$ upper triangular) is the geometric statement that every linear operator $T$ on $\mathbb{C}^n$ stabilizes a complete nested flag $\{\mathbf{0}\} = W_0 \subset W_1 \subset \cdots \subset W_n = \mathbb{C}^n$ of $T$-invariant subspaces, where $W_j = \operatorname{span}\{\mathbf{u}_1, \dots, \mathbf{u}_j\}$ is spanned by the first $j$ columns of $U$.
+
+#### Eigenspaces Are Invariant
+
+As more invariant subspaces are found, the resulting coordinate matrices become more refined, so this opens the question, "What is a good way to find a lot of invariant subspaces?" The key is eigenspaces. Even when a matrix does not possess enough linearly independent eigenvectors to form a full basis of $\mathbb{F}^n$, eigenvectors from distinct eigenspaces are linearly independent and can be used to reduce a matrix toward block-diagonal (specifically, block upper-triangular with a diagonal leading block) form.
+
+Suppose $T \in \mathbb{F}^{n \times n}$ has distinct eigenvalues $\lambda_1, \lambda_2, \dots, \lambda_k \in \mathbb{F}$ and corresponding eigenspaces $X_i = N(T - \lambda_i I)$ with respective geometric multiplicities $g_i = \dim X_i$ and ordered bases $\mathcal{B}_i$. Then each $X_i$ is an invariant subspace for $T$, and their direct sum $X_1 \oplus \cdots \oplus X_k$ is a $T$-invariant subspace of dimension $g = \sum_{i=1}^k g_i \le n$ with ordered basis $(\mathcal{B}_1, \dots, \mathcal{B}_k)$. Extending this basis to a basis of $\mathbb{F}^n$ and placing the resulting basis vectors as the columns of a nonsingular matrix $Q \in \mathbb{F}^{n \times n}$ (with $\mathcal{B}_1, \dots, \mathcal{B}_k$ occupying the first $g$ columns) yields
+
+$$Q^{-1}TQ = \begin{pmatrix} D & B \\ 0 & C \end{pmatrix}, \qquad \text{where } D = \begin{pmatrix} \lambda_1 I_{g_1} & 0 & \cdots & 0 \\ 0 & \lambda_2 I_{g_2} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_k I_{g_k} \end{pmatrix}$$
+
+(with $B$ and $C$ absent when $g = n$, in which case $Q^{-1}TQ = D$).
+
+The diagonalization theorems from earlier now follow as corollaries. A square matrix $T \in \mathbb{F}^{n \times n}$ is similar over $\mathbb{F}$ to a diagonal matrix if and only if $T$ has a complete linearly independent set of $n$ eigenvectors in $\mathbb{F}^n$ (i.e., $g = \sum_{i=1}^k g_i = n$). Over $\mathbb{C}$ (or over any field $\mathbb{F}$ in which the characteristic polynomial of $T$ splits into linear factors), this is equivalent to $\operatorname{geo\,mult}_T(\lambda) = \operatorname{alg\,mult}_T(\lambda)$ for each $\lambda \in \sigma(T)$.
+
+In $[f]_{\mathcal{B}} = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$, $A = [f\vert{}_X]_{\mathcal{B}_X}$ describes the action inside the invariant subspace $X$, while $C$ is the matrix of the induced quotient operator $\bar{f}: V/X \to V/X$ on the quotient space $V/X$ of cosets $v + X$, $\bar{f}(v + X) = f(v) + X$ (which is well-defined precisely because $f(X) \subseteq X$). Taking [determinants of the block triangular matrix](#properties-of-determinants) yields the factorization of characteristic polynomials
+
+$$p_f(\lambda) = p_{f\vert{}_X}(\lambda)\,p_{\bar{f}}(\lambda) = \det(A - \lambda I)\det(C - \lambda I).$$
+
+Applying this to the eigenspace reduction $Q^{-1}TQ = \begin{pmatrix} D & B \\ 0 & C \end{pmatrix}$ shows immediately that any defective eigenvalue $\lambda_i$ (with $g_i < \operatorname{alg\,mult}_T(\lambda_i)$) reappears in the spectrum of $C$ with multiplicity $\operatorname{alg\,mult}_T(\lambda_i) - g_i$.
+
+Also note that in a block-triangular form $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ (reducible), vectors inside $X$ stay inside $X$ while vectors outside $X$ generally map partly into $X$ via $B$. Thus, reaching block-diagonal form ($B = 0$) requires a complementary $f$-invariant subspace $Y$ ($V = X \oplus Y$, $f(Y) \subseteq Y$):
+
+This is the Sylvester equation criterion. Conjugating by the shear $\begin{pmatrix} I & S \\ 0 & I \end{pmatrix}$ gives
+
+$$\begin{pmatrix} I & -S \\ 0 & I \end{pmatrix}\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}\begin{pmatrix} I & S \\ 0 & I \end{pmatrix} = \begin{pmatrix} A & AS - SC + B \\ 0 & C \end{pmatrix},$$
+
+so $B$ can be eliminated by a block-triangular change of basis iff the [Sylvester equation](#kronecker-product) $AS - SC = -B$ has a solution $S$, which is guaranteed whenever $\sigma(A) \cap \sigma(C) = \emptyset$. Conversely, when $A$ and $C$ share an eigenvalue, splitting can fail (e.g., $\begin{pmatrix}\lambda & 1 \\ 0 & \lambda\end{pmatrix}$ has no complementary invariant line).
+
+#### Normal Operators
+
+For any linear operator $T$ on $\mathbb{C}^n$, $X$ is $T$-invariant iff $X^\perp$ is $T^*$-invariant. If $T$ is **normal** ($T^*T = TT^*$), then $X^\perp$ is automatically $T$-invariant as well.
+
+Proof: in an orthonormal basis starting with $X$, $T = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$; equating the $(1, 1)$ blocks of $T^*T = TT^*$ gives $A^*A = AA^* + BB^*$, and taking the trace yields $\operatorname{trace}(BB^*) = \Vert{}B\Vert{}_F^2 = 0$, forcing $B = 0$. (This is why every normal operator on $\mathbb{C}^n$ is completely reducible into $1$-dimensional orthogonal eigenspaces: the spectral theorem, which we proved by a different route under [Hermitian Matrices](#hermitian-matrices).)
+
+#### Generalized Eigenspaces
+To achieve a true block-diagonal decomposition for an arbitrary (possibly defective) $T \in \mathbb{C}^{n \times n}$, replace each ordinary eigenspace $N(T - \lambda_i I)$ with the generalized eigenspace
+
+$$G_i = N\bigl((T - \lambda_i I)^{m_i}\bigr), \qquad m_i = \operatorname{alg\,mult}_T(\lambda_i).$$
+
+Each $G_i$ is $T$-invariant with $\dim G_i = m_i$, and $\mathbb{C}^n = G_1 \oplus G_2 \oplus \cdots \oplus G_k$ always holds. In a concatenated basis of $G_1, \dots, G_k$, $T$ becomes block-diagonal $\operatorname{diag}(T_1, \dots, T_k)$, where each block $T_i = \lambda_i I_{m_i} + N_i$ has a single eigenvalue $\lambda_i$ ($N_i$ nilpotent). Further decomposing each $G_i$ into minimal $T$-invariant cyclic (Krylov) subspaces produces the Jordan canonical form.
 
 ## Tensors
-A tensor (specifically a covariant or Cartesian tensor in a Euclidean vector space; more generally, a map taking both vectors and covectors, the dual vectors of [Linear Operators](#linear-operators)) is a multilinear function that takes a certain number of vectors as input and outputs a scalar; multilinear means linear in each input when the other inputs are held fixed. The number of input vectors is called the rank (or order) of a tensor (not to be confused with the [rank of a matrix](#matrix-rank)). Since a tensor is multilinear, it means we can break down the output of a tensor into components, i.e., as a sum of scaled versions of what the tensor does to the basis vectors of a vector space. For example, say we have a rank-2 tensor acting on the vectors:
+A tensor (specifically a covariant or Cartesian tensor in a Euclidean vector space; more generally, a map taking both vectors and covectors, the dual vectors of [Linear Operators](#intro-to-linear-operators)) is a multilinear function that takes a certain number of vectors as input and outputs a scalar; multilinear means linear in each input when the other inputs are held fixed. The number of input vectors is called the rank (or order) of a tensor (not to be confused with the [rank of a matrix](#matrix-rank)). Since a tensor is multilinear, it means we can break down the output of a tensor into components, i.e., as a sum of scaled versions of what the tensor does to the basis vectors of a vector space. For example, say we have a rank-2 tensor acting on the vectors:
 
 $$\mathbf{v} = v_x\hat{\mathbf{x}} + v_y\hat{\mathbf{y}} + v_z\hat{\mathbf{z}}$$
 
@@ -2219,9 +2312,9 @@ In Einstein summation notation (an index repeated once up and once down is summe
 
 $$T_{i'j'} = A^k{}_{i'} A^l{}_{j'} T_{kl}$$
 
-A rank-2 tensor can also be written using a linear operator acting on one vector, paired via the dot product with the other vector acting as a linear functional; alternatively, fixing one input vector of a rank-2 tensor directly turns it into a linear functional on the other vector. For example, think of the dot product. This is a rank-2 tensor. If we fix one vector, then it becomes a linear functional that takes another vector as an input (the metric dual of [Linear Operators](#linear-operators)).
+A rank-2 tensor can also be written using a linear operator acting on one vector, paired via the dot product with the other vector acting as a linear functional; alternatively, fixing one input vector of a rank-2 tensor directly turns it into a linear functional on the other vector. For example, think of the dot product. This is a rank-2 tensor. If we fix one vector, then it becomes a linear functional that takes another vector as an input (the metric dual of [Linear Operators](#intro-to-linear-operators)).
 
-Recall from [Linear Operators](#linear-operators) that a linear operator $R$ on $V$ takes a vector as input and outputs another vector in the same space, while preserving vector addition and scalar multiplication.
+Recall from [Linear Operators](#intro-to-linear-operators) that a linear operator $R$ on $V$ takes a vector as input and outputs another vector in the same space, while preserving vector addition and scalar multiplication.
 
 To see how to convert between a rank-2 tensor and a linear operator on a real inner product space using the dot product, take a look at:
 
@@ -2233,7 +2326,7 @@ In an orthonormal basis $\{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3\}$, both des
 
 $$T_{ij} = T_R(\mathbf{e}_i, \mathbf{e}_j) = \mathbf{e}_i \cdot (R\mathbf{e}_j) = R_{ij},$$
 
-where $R_{ij}$, the $i$-th component of $R\mathbf{e}_j$, is the entry in row $i$ and column $j$ of the matrix of $R$ (written $R_j{}^i$ in [Linear Operators](#linear-operators)).
+where $R_{ij}$, the $i$-th component of $R\mathbf{e}_j$, is the entry in row $i$ and column $j$ of the matrix of $R$ (written $R_j{}^i$ in [Linear Operators](#intro-to-linear-operators)).
 
 Some concrete physics examples include the inertia tensor $I$: as a linear operator, $I$ takes the angular velocity vector $\boldsymbol{\omega}$ and outputs the angular momentum vector $\mathbf{L} = I\boldsymbol{\omega}$ (which generally differs from $\boldsymbol{\omega}$ in direction, as well as magnitude and units). As the bilinear form $T_I(\mathbf{v}, \mathbf{w}) = \mathbf{v} \cdot (I\mathbf{w})$, feeding in $\boldsymbol{\omega}$ twice gives $T_I(\boldsymbol{\omega}, \boldsymbol{\omega}) = \boldsymbol{\omega} \cdot (I\boldsymbol{\omega}) = 2K$, twice the rotational kinetic energy.
 
