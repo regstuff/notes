@@ -215,11 +215,303 @@ An obvious (ordered) basis for this space would be $\mathcal{B} = (1, x, x^2, x^
 
 $$(f \mid g) \equiv \int_a^b f(x)g(x)W(x)\,dx, \qquad f, g \in P(\mathbb{R}),$$
 
-where $W(x)$ is a nonnegative weight function on an interval $(a, b)$ (or $[a, b]$, with $a < b$; $a$ may be $-\infty$ and $b$ may be $+\infty$) that is strictly positive on a set of positive measure (for instance, $W(x) > 0$ on $(a, b)$) and satisfies $\int_a^b \vert{}x\vert{}^k W(x)\,dx < \infty$ for all integers $k \ge 0$. Different choices of integration range and weight function $W(x)$ generally give different inner products and different orthonormal bases. (Not always: since $(x^j \mid x^k) = \int_a^b x^{j+k}W(x)\,dx$, two choices give the same inner product exactly when all these moments agree.) (One can obtain these bases by applying the Gram–Schmidt process to the ordered basis $\mathcal{B} = (1, x, x^2, x^3, \dots)$: take $1, x, x^2, \dots$ in turn, subtract from each its components along the polynomials already found, and normalize. We'll cover this in more detail later.) Amazingly, these orthonormal bases turn out to be (up to normalization) the various orthogonal polynomials (Legendre for $W(x) = 1$ on $[-1, 1]$, Hermite for $W(x) = e^{-x^2}$ on the whole real line, Laguerre for $W(x) = e^{-x}$ on $[0, \infty)$, etc.) one meets in studying the various differential equations that arise in electrostatics and quantum mechanics.
+where $W(x)$ is a nonnegative weight function on an interval $(a, b)$ (or $[a, b]$, with $a < b$; $a$ may be $-\infty$ and $b$ may be $+\infty$) that is strictly positive on a set of positive measure (for instance, $W(x) > 0$ on $(a, b)$) and satisfies $\int_a^b \vert{}x\vert{}^k W(x)\,dx < \infty$ for all integers $k \ge 0$. Different choices of integration range and weight function $W(x)$ generally give different inner products and different orthonormal bases. (Not always: since $(x^j \mid x^k) = \int_a^b x^{j+k}W(x)\,dx$, two choices give the same inner product exactly when all these moments agree.) (One can obtain these bases by applying the Gram–Schmidt process to the ordered basis $\mathcal{B} = (1, x, x^2, x^3, \dots)$: take $1, x, x^2, \dots$ in turn, subtract from each its components along the polynomials already found, and normalize. We'll cover this in more detail [later](#gram-schmidt-process).) Amazingly, these orthonormal bases turn out to be (up to normalization) the various orthogonal polynomials (Legendre for $W(x) = 1$ on $[-1, 1]$, Hermite for $W(x) = e^{-x^2}$ on the whole real line, Laguerre for $W(x) = e^{-x}$ on $[0, \infty)$, etc.) one meets in studying the various differential equations that arise in electrostatics and quantum mechanics.
 
 As an example, let the integration range be $[-1, 1]$ and $W(x) = 1$. Applying Gram–Schmidt to the ordered set $S = (1, x, x^2, x^3) \subset \mathcal{B}$ yields (up to normalization) the first four Legendre polynomials:
 
 $$\begin{aligned} P_0(x) &= 1, \\ P_1(x) &= x, \\ P_2(x) &= \frac{1}{2}(3x^2 - 1), \\ P_3(x) &= \frac{1}{2}(5x^3 - 3x). \end{aligned}$$
+
+### Generalized Inner Products
+Recall that we can have a generalized vector space where vectors are not necessarily "pointy arrows", but are instead objects that satisfy the requirements of linearity, a zero vector etc. Similarly, we can also define a generalized inner product which satisfies the general requirements of inner products we listed above, namely:
+
+An inner product on a vector space $V$ over $\mathbb{F}$ (where $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) is a function that maps each ordered pair of vectors $x, y \in V$ to a scalar $\langle x \mid y \rangle \in \mathbb{F}$ such that the following four properties hold for all $x, y, z \in V$ and $\alpha \in \mathbb{F}$:
+
+-   $\langle x \mid x \rangle \in \mathbb{R}$ with $\langle x \mid x \rangle \ge 0$, and $\langle x \mid x \rangle = 0 \iff x = 0$ (positive definiteness),
+-   $\langle x \mid \alpha y \rangle = \alpha\langle x \mid y \rangle$ (homogeneity in the second argument),
+-   $\langle x \mid y + z \rangle = \langle x \mid y \rangle + \langle x \mid z \rangle$ (additivity in the second argument),
+-   $\langle x \mid y \rangle = \overline{\langle y \mid x \rangle}$ (conjugate symmetry).
+
+_(Together, these axioms imply conjugate-linearity in the first argument: $\langle \alpha x + z \mid y \rangle = \bar{\alpha}\langle x \mid y \rangle + \langle z \mid y \rangle$. Some texts instead adopt linearity in the first argument and conjugate-linearity in the second.)_ A vector space equipped with an inner product is called an inner-product space.
+
+We have already encountered the standard inner product $\langle \mathbf{x} \mid \mathbf{y} \rangle = \mathbf{x}^*\mathbf{y}$ on $\mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$). Notice that for any matrix $A \in \mathbb{F}^{m \times n}$ with full column rank $n$ (so that $A^*A$ is Hermitian positive definite), $\langle \mathbf{x} \mid \mathbf{y} \rangle_A = \mathbf{x}^*A^*A\mathbf{y}$ is also an inner product on $\mathbb{F}^n$. This inner product is sometimes called an $A$-inner product or an elliptical inner product (elliptical because the unit ball $\{\mathbf{x} \in \mathbb{F}^n : \mathbf{x}^*A^*A\mathbf{x} \le 1\}$ is a hyperellipsoid).
+
+The standard (Frobenius or Hilbert–Schmidt) inner product for matrices $A, B \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) is $\langle A \mid B \rangle = \operatorname{trace}(A^*B)$. It reduces to the standard vector inner product when $n = 1$.
+
+An inner product on the vector space $C[a, b]$ of continuous real-valued functions defined on a closed bounded interval $[a, b]$ ($a < b$), or more generally on the space $L^2(a, b)$ of square-integrable functions identified up to equality almost everywhere, is given by
+
+$$\langle f \mid g \rangle = \int_a^b f(t)g(t)\,dt.$$
+
+Sometimes a positive weighting function $w(t) > 0$ (continuous on $[a, b]$, or chosen so that the weighted integrals converge) is incorporated to define the weighted inner product
+
+$$\langle f \mid g \rangle = \int_a^b f(t)g(t)w(t)\,dt.$$
+
+For example, $w(t)$ might be $e^{ct}$ for some real scalar $c$ (on a bounded interval $[a, b]$, or $w(t) = e^{-t}$ on $[0, \infty)$). _(For complex-valued functions, the factor $f(t)$ is replaced by $\overline{f(t)}$ to preserve conjugate symmetry and linearity in the second argument.)_
+
+As we saw in [General Norm & Properties of Norms](#general-norm-properties-of-norms), every vector norm satisfies the triangle inequality:
+
+$$\Vert{}x + y\Vert{} \le \Vert{}x\Vert{} + \Vert{}y\Vert{}.$$
+
+In an inner-product space (equipped with its induced norm), equality holds if and only if one of $x, y$ is a nonnegative real multiple of the other (i.e., $x = 0$, $y = 0$, or $y = \alpha x$ with $\alpha \in \mathbb{R}$, $\alpha > 0$). _(In a general normed space whose norm does not come from an inner product, non-collinear vectors can also attain equality.)_
+
+Just as in the standard case, the norm induced by a general inner product is given by $\Vert{}x\Vert{} = \sqrt{\langle x \mid x \rangle}$. For example, the norm of a matrix $A \in \mathbb{F}^{m \times n}$ induced by the Frobenius inner product is the Frobenius norm $\Vert{}A\Vert{}_F = \sqrt{\operatorname{trace}(A^*A)}$.
+
+The standard inner product $\langle f \mid g \rangle = \int_a^b f(t)g(t)\,dt$ on $C[a, b]$ (or $L^2(a, b)$) generates the $L^2$-norm by setting
+
+$$\Vert{}f\Vert{} = \sqrt{\langle f \mid f \rangle} = \sqrt{\int_a^b f(t)^2\,dt}.$$
+
+The Cauchy–Schwarz inequality ($\vert{}\langle u \mid v \rangle\vert{} \le \Vert{}u\Vert{}\Vert{}v\Vert{}$) together with the triangle inequality guarantees that inner products are continuous functions of their arguments: if $x_k \to x$ and $y_k \to y$ in an inner-product space $V$, then $\langle x_k \mid y_k \rangle \to \langle x \mid y \rangle$.
+
+#### Inner Products from Norms
+Since each inner product generates a norm by the rule $\Vert{}x\Vert{} = \sqrt{\langle x \mid x \rangle}$, it is natural to ask if the reverse is also true: for a given vector norm $\Vert{}\cdot\Vert{}$ on a vector space $V$, does there exist a corresponding inner product on $V$ such that $\langle x \mid x \rangle = \Vert{}x\Vert{}^2$ for all $x \in V$?
+
+By the Jordan–von Neumann theorem, for a given norm $\Vert{}\cdot\Vert{}$ on a vector space $V$ (over $\mathbb{R}$ or $\mathbb{C}$), there exists an inner product on $V$ such that $\langle x \mid x \rangle = \Vert{}x\Vert{}^2$ for all $x \in V$ if and only if the parallelogram identity
+
+$$\Vert{}x + y\Vert{}^2 + \Vert{}x - y\Vert{}^2 = 2\bigl(\Vert{}x\Vert{}^2 + \Vert{}y\Vert{}^2\bigr)$$
+
+holds for all $x, y \in V$.
+
+Specifically, one attempts to reconstruct the inner product from $\Vert{}\cdot\Vert{}$ via the polarization identity (written for our convention of linearity in the second argument):
+
+$$\langle x \mid y \rangle = \begin{cases} \dfrac{1}{4}\bigl(\Vert{}x + y\Vert{}^2 - \Vert{}x - y\Vert{}^2\bigr) & \text{over } \mathbb{R}, \\ \dfrac{1}{4}\bigl(\Vert{}x + y\Vert{}^2 - \Vert{}x - y\Vert{}^2 - i\Vert{}x + iy\Vert{}^2 + i\Vert{}x - iy\Vert{}^2\bigr) & \text{over } \mathbb{C}. \end{cases}$$
+
+The basic norm axioms alone (without invoking the parallelogram law) already endow this polarization expression with several inner-product properties:
+
+-   Positive definiteness: $\langle x \mid x \rangle = \Vert{}x\Vert{}^2 \ge 0$, with equality if and only if $x = 0$.
+-   Conjugate symmetry: $\langle y \mid x \rangle = \overline{\langle x \mid y \rangle}$.
+-   Imaginary scaling (over $\mathbb{C}$): $\langle x \mid iy \rangle = i\langle x \mid y \rangle$ (and $\langle ix \mid y \rangle = -i\langle x \mid y \rangle$).
+
+What is not satisfied by default is additivity: $\langle x \mid y + z \rangle$ need not equal $\langle x \mid y \rangle + \langle x \mid z \rangle$ (and general scalar homogeneity $\langle x \mid \alpha y \rangle = \alpha\langle x \mid y \rangle$ then follows from additivity plus continuity of the norm). This is precisely what the parallelogram law forces.
+
+Among the $p$-norms on $\mathbb{F}^n$ ($1 \le p \le \infty$, for $n \ge 2$), the Euclidean $2$-norm is the only $p$-norm that is generated by an inner product; no other $p$-norm satisfies the parallelogram law. (Other non-$p$-norms on $\mathbb{F}^n$, such as the elliptical norms $\Vert{}\mathbf{x}\Vert{}_A = \Vert{}A\mathbf{x}\Vert{}_2$ for full-column-rank $A$, are also generated by inner products.) Therefore, among the $p$-norms, analysis of problems involving orthogonality necessarily uses the $2$-norm.
+
+#### The Adjoint (Not the Adjugate)
+Now let's look at a connection between the conjugate transpose $A^*$ and what is called the adjoint operator, which also explains why $A^*$ is called the (Hermitian) adjoint matrix. Let $T$ be a [linear operator](#intro-to-linear-operators) (a linear map from $V$ to itself) on an inner-product space $V$. A linear operator $T^*$ on $V$ such that
+
+$$\langle x \mid T(y) \rangle = \langle T^*(x) \mid y \rangle \qquad \text{for all } x, y \in V$$
+
+is called the adjoint operator of $T$. Whenever an adjoint exists, it is unique. In many common situations (specifically, when $V$ is finite-dimensional, or more generally when $T$ is a continuous, or bounded, linear operator on a _complete_ inner-product space, a Hilbert space), $T^*$ always exists.
+
+Under the standard inner product on $\mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$), the adjoint of $A \in \mathbb{F}^{n \times n}$ reduces to $A^*$ (the conjugate transpose of $A$) because
+
+$$\langle \mathbf{x} \mid A\mathbf{y} \rangle = \mathbf{x}^*A\mathbf{y} = \mathbf{x}^*(A^*)^*\mathbf{y} = (A^*\mathbf{x})^*\mathbf{y} = \langle A^*\mathbf{x} \mid \mathbf{y} \rangle \qquad \text{for all } \mathbf{x}, \mathbf{y} \in \mathbb{F}^n.$$
+
+This explains why $A^*$, which is algebraically the conjugate transpose, is simply called the adjoint matrix. Assuming the relevant adjoints exist (e.g., on a finite-dimensional inner-product space, or for bounded operators on a Hilbert space), adjoint operators have the following properties:
+
+-   $(T + S)^* = T^* + S^*$,
+-   $(\alpha T)^* = \bar{\alpha} T^*$ for all $\alpha \in \mathbb{F}$,
+-   $(T^*)^* = T$,
+-   $I^* = I$,
+-   $(TL)^* = L^*T^*$,
+-   $T^{-1}$ exists (as a bounded operator in the infinite-dimensional case) $\iff (T^*)^{-1}$ exists, in which case $(T^{-1})^* = (T^*)^{-1}$.
+
+As for matrices ([Normal Matrices in General](#normal-matrices-in-general)), a normal operator is defined to be one for which $T^*T = TT^*$, and a unitary operator is an invertible operator for which $T^* = T^{-1}$ (equivalently, $T^*T = TT^* = I$).
+
+**Warning:** In older texts (and some engineering references), the transpose of the [cofactor matrix](#minors-cofactors), $\operatorname{adj}(A)$ (which satisfies $A\operatorname{adj}(A) = \det(A)I$) is called the "classical adjoint." Modern linear algebra calls that matrix the adjugate to prevent confusion with the Hermitian adjoint $A^*$ (conjugate transpose).
+
+**Quantum mechanics caveat**: Fundamental operators such as $\hat{x}$ and $\hat{p} = -i\hbar\frac{d}{dx}$ on $L^2(\mathbb{R})$ are **unbounded** (not continuous) and are only defined on dense subspaces $\operatorname{Dom}(T) \subsetneq L^2(\mathbb{R})$. There, merely satisfying $\langle \phi \mid T\psi \rangle = \langle T\phi \mid \psi \rangle$ makes $T$ symmetric (Hermitian); true self-adjointness, which is required for the spectral theorem and unitary time evolution $e^{-iHt/\hbar}$, additionally demands exact equality of domains $\operatorname{Dom}(T^*) = \operatorname{Dom}(T)$.
+
+#### Fourier Expansions
+
+Given an ordered basis $\mathcal{B} = (u_1, u_2, \dots, u_n)$ for a finite-dimensional vector space $V$ (or a complete orthonormal basis $(u_1, u_2, \dots)$ in a separable Hilbert space, where the sum converges in norm), the expansion of $x \in V$ in terms of basis vectors as $x = \sum_k \xi_k u_k$ is a fundamental cornerstone of linear algebra. The scalars $\xi_k$ are uniquely defined for each $x$ and are called the coordinates of $x$ with respect to $\mathcal{B}$. However, if $V$ is an inner-product space (with $\langle \cdot \mid \cdot \rangle$ conjugate-linear in the first argument and linear in the second) and $\mathcal{B}$ is an orthonormal basis, then each coordinate $\xi_i$ specializes to become an inner product because (using continuity of the inner product in the infinite-dimensional case)
+
+$$\langle u_i \mid x \rangle = \left\langle u_i \;\middle\vert{}\; \sum_k \xi_k u_k \right\rangle = \sum_k \xi_k \langle u_i \mid u_k \rangle = \xi_i \Vert{}u_i\Vert{}^2 = \xi_i.$$
+
+This means that each $x \in V$ can be uniquely expressed as
+
+$$x = \sum_k \langle u_k \mid x \rangle u_k,$$
+
+which is called the Fourier expansion (or orthogonal expansion) of $x$ with respect to $\mathcal{B}$. The coordinates $\xi_k = \langle u_k \mid x \rangle$ are called the Fourier coefficients of $x$.
+
+The Fourier expansion of $x$ resolves it into mutually orthogonal vectors $\xi_k u_k$, each of which is the orthogonal projection of $x$ onto the $1$-dimensional subspace (line) spanned by $u_k$. The magnitude of each Fourier coefficient $\vert{}\xi_k\vert{}$ provides an intuitive sense of how much of $x$ is directed along $u_k$. If $V$ is a real inner-product space and $x \neq 0$, and if $\theta_k$ is the angle between $u_k$ and $x$, then $\xi_k = \Vert{}x\Vert{}\cos\theta_k$.
+
+In an $n$-dimensional inner-product space (with orthonormal basis $\{u_1, \dots, u_n\}$), the Fourier coefficients satisfy Parseval's identity, which states that
+
+$$\sum_{k=1}^n \vert{}\xi_k\vert{}^2 = \Vert{}x\Vert{}^2$$
+
+(and in a separable Hilbert space with a complete orthonormal basis $\{u_1, u_2, \dots\}$, $\sum_{k=1}^\infty \vert{}\xi_k\vert{}^2 = \Vert{}x\Vert{}^2$).
+
+**Example (Fourier Series):** Let $V = L^2(-\pi, \pi)$ be the inner-product space of real-valued square-integrable functions on the interval $(-\pi, \pi)$ (identified up to equality almost everywhere, so that $\Vert{}f\Vert{} = 0 \implies f = 0$ in $V$) with the inner product and norm given by
+
+$$\langle f \mid g \rangle = \int_{-\pi}^{\pi} f(t)g(t)\,dt \qquad \text{and} \qquad \Vert{}f\Vert{} = \left(\int_{-\pi}^{\pi} f(t)^2\,dt\right)^{1/2}.$$
+
+It is straightforward to verify that the trigonometric functions
+
+$$\mathcal{B}' = \{1, \cos t, \cos 2t, \dots, \sin t, \sin 2t, \sin 3t, \dots\}$$
+
+constitute a set of mutually orthogonal vectors, so normalizing each vector produces the orthonormal set (in fact, a complete orthonormal basis of $L^2(-\pi, \pi)$)
+
+$$\mathcal{B} = \left\{\frac{1}{\sqrt{2\pi}}, \frac{\cos t}{\sqrt{\pi}}, \frac{\cos 2t}{\sqrt{\pi}}, \dots, \frac{\sin t}{\sqrt{\pi}}, \frac{\sin 2t}{\sqrt{\pi}}, \frac{\sin 3t}{\sqrt{\pi}}, \dots\right\}.$$
+
+The Fourier expansion of $f \in V$ with respect to $\mathcal{B}$ is
+
+$$F(t) = \alpha_0\frac{1}{\sqrt{2\pi}} + \sum_{k=1}^\infty \alpha_k\frac{\cos kt}{\sqrt{\pi}} + \sum_{k=1}^\infty \beta_k\frac{\sin kt}{\sqrt{\pi}},$$
+
+in which the Fourier coefficients are given by
+
+$$\begin{aligned} \alpha_0 &= \left\langle \frac{1}{\sqrt{2\pi}} \;\middle\vert{}\; f \right\rangle = \frac{1}{\sqrt{2\pi}}\int_{-\pi}^{\pi} f(t)\,dt, \\ \alpha_k &= \left\langle \frac{\cos kt}{\sqrt{\pi}} \;\middle\vert{}\; f \right\rangle = \frac{1}{\sqrt{\pi}}\int_{-\pi}^{\pi} f(t)\cos kt\,dt \qquad \text{for } k = 1, 2, 3, \dots, \\ \beta_k &= \left\langle \frac{\sin kt}{\sqrt{\pi}} \;\middle\vert{}\; f \right\rangle = \frac{1}{\sqrt{\pi}}\int_{-\pi}^{\pi} f(t)\sin kt\,dt \qquad \text{for } k = 1, 2, 3, \dots \end{aligned}$$
+
+Substituting these coefficients into the expansion above produces the infinite series
+
+$$F(t) = \frac{a_0}{2} + \sum_{n=1}^\infty (a_n\cos nt + b_n\sin nt),$$
+
+where
+
+$$a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(t)\cos nt\,dt \quad (n = 0, 1, 2, \dots) \qquad \text{and} \qquad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(t)\sin nt\,dt \quad (n = 1, 2, \dots).$$
+
+The series $F(t)$ is called the Fourier series of $f(t)$, but unlike the situation in finite-dimensional spaces, $F(t)$ need not agree pointwise with the original function $f(t)$. After all, $F$ is $2\pi$-periodic, so there is no hope of pointwise agreement outside $(-\pi, \pi)$ when $f$ is not $2\pi$-periodic (and even on $(-\pi, \pi)$, $L^2$-convergence does not automatically guarantee pointwise convergence everywhere). However, the following pointwise convergence theorem (Dirichlet's theorem) is true:
+
+If $f(t)$ is a $2\pi$-periodic function that is piecewise smooth on $[-\pi, \pi]$ (i.e., both $f$ and $f'$ are piecewise continuous on $[-\pi, \pi]$), or more locally, if $f$ is $2\pi$-periodic, integrable on $(-\pi, \pi)$, and possesses finite one-sided limits and finite one-sided derivatives at $t_0$, then the Fourier series $F(t)$ converges at $t_0$ to the average value
+
+$$F(t_0) = \frac{f(t_0^-) + f(t_0^+)}{2},$$
+
+where $f(t_0^-) = \lim_{t \to t_0^-} f(t)$ and $f(t_0^+) = \lim_{t \to t_0^+} f(t)$ denote the left-hand and right-hand limits at $t_0$. In particular, at every point $t_0$ where $f$ is continuous (and has one-sided derivatives), $F(t_0) = f(t_0)$.
+
+For example, the $2\pi$-periodic square wave function defined on $(-\pi, \pi)$ by
+
+$$f(t) = \begin{cases} -1 & \text{when } -\pi < t < 0, \\ 1 & \text{when } 0 < t < \pi \end{cases}$$
+
+(and extended periodically with period $2\pi$) is piecewise smooth and satisfies the conditions above. The value of $f$ at $t = 0$ (or $t = \pm\pi$) is irrelevant to the integrals; it is not even necessary that $f(0)$ be defined.
+
+To find the Fourier series of $f$ with respect to the trigonometric basis $\mathcal{B}$, we compute the coefficients for $n = 0, 1, 2, \dots$ and $n = 1, 2, \dots$, respectively:
+
+$$a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(t)\cos nt\,dt = \frac{1}{\pi}\int_{-\pi}^{0} (-\cos nt)\,dt + \frac{1}{\pi}\int_{0}^{\pi} \cos nt\,dt = 0 \qquad (n = 0, 1, 2, \dots),$$
+
+$$b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(t)\sin nt\,dt = \frac{1}{\pi}\int_{-\pi}^{0} (-\sin nt)\,dt + \frac{1}{\pi}\int_{0}^{\pi} \sin nt\,dt = \frac{2}{n\pi}(1 - \cos n\pi) = \begin{cases} 0 & \text{when } n \text{ is even,} \\ 4/(n\pi) & \text{when } n \text{ is odd,} \end{cases}$$
+
+so that
+
+$$F(t) = \frac{4}{\pi}\sin t + \frac{4}{3\pi}\sin 3t + \frac{4}{5\pi}\sin 5t + \cdots = \sum_{n=1}^\infty \frac{4}{(2n - 1)\pi}\sin\bigl((2n - 1)t\bigr).$$
+
+For each $t \in (-\pi, \pi)$ except $t = 0$, it must be the case that $F(t) = f(t)$, and at $t = 0$,
+
+$$F(0) = \frac{f(0^-) + f(0^+)}{2} = \frac{-1 + 1}{2} = 0.$$
+
+Not only does $F(t)$ agree with $f(t)$ everywhere $f$ is defined on $(-\pi, \pi)$, but $F$ also provides a $2\pi$-periodic extension of $f$ whose graph is the entire square wave, with values at all jump discontinuities given by $F(k\pi) = 0$ for every integer $k \in \mathbb{Z}$.
+
+#### SVD Is a Fourier Expansion
+The [singular value decomposition](#singular-value-decomposition) (SVD), covered later, is a Fourier expansion of a matrix $A \in \mathbb{F}^{m \times n}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) under the Frobenius inner product, and the nonzero singular values of $A$ are in fact its Fourier coefficients (or Fourier coordinates). To understand why, suppose that $\operatorname{rank}(A) = r > 0$ (if $r = 0$, then $A = 0$ and the expansion is the empty sum), and let
+
+$$A = U\begin{pmatrix} D & 0 \\ 0 & 0 \end{pmatrix}_{m \times n}V^* = \sigma_1 \mathbf{u}_1 \mathbf{v}_1^* + \sigma_2 \mathbf{u}_2 \mathbf{v}_2^* + \cdots + \sigma_r \mathbf{u}_r \mathbf{v}_r^*$$
+
+be an SVD for $A$ in which $D = \operatorname{diag}(\sigma_1, \sigma_2, \dots, \sigma_r)$ contains the nonzero singular values (with the corresponding zero blocks omitted when $r = m$ or $r = n$) and $U_{m \times m} = [\mathbf{u}_1 \mid \mathbf{u}_2 \mid \cdots \mid \mathbf{u}_m]$ and $V_{n \times n} = [\mathbf{v}_1 \mid \mathbf{v}_2 \mid \cdots \mid \mathbf{v}_n]$ are unitary matrices containing the respective left and right singular vectors. If matrices $Z_k \in \mathbb{F}^{m \times n}$ are defined by $Z_k = \mathbf{u}_k \mathbf{v}_k^*$ for $k = 1, \dots, r$, then $\mathcal{F} = \{Z_1, Z_2, \dots, Z_r\}$ is an orthonormal set with respect to the Frobenius (standard matrix) inner product $\langle X \mid Y \rangle = \operatorname{trace}(X^*Y)$ because
+
+$$\begin{aligned} \langle Z_i \mid Z_j \rangle &= \operatorname{trace}(Z_i^* Z_j) = \operatorname{trace}\bigl((\mathbf{u}_i \mathbf{v}_i^*)^* \mathbf{u}_j \mathbf{v}_j^*\bigr) = \operatorname{trace}(\mathbf{v}_i \mathbf{u}_i^* \mathbf{u}_j \mathbf{v}_j^*) \\ &= \begin{cases} \operatorname{trace}(0) & \text{if } i \neq j, \\ \operatorname{trace}(\mathbf{v}_i \mathbf{v}_i^*) & \text{if } i = j \end{cases} = \begin{cases} 0 & \text{if } i \neq j, \\ \mathbf{v}_i^* \mathbf{v}_i & \text{if } i = j \end{cases} = \begin{cases} 0 & \text{if } i \neq j, \\ 1 & \text{if } i = j, \end{cases} \end{aligned}$$
+
+where $\operatorname{trace}(\mathbf{v}_i \mathbf{v}_i^*) = \operatorname{trace}(\mathbf{v}_i^* \mathbf{v}_i) = \mathbf{v}_i^* \mathbf{v}_i$ uses the cyclic property of the trace ($\operatorname{trace}(XY) = \operatorname{trace}(YX)$). (Moreover, $\mathcal{F}$ extends directly to the complete orthonormal basis $\{\mathbf{u}_i \mathbf{v}_j^* : 1 \le i \le m,\, 1 \le j \le n\}$ of $\mathbb{F}^{m \times n}$, with respect to which all remaining $mn - r$ Fourier coefficients of $A$ vanish.)
+
+Writing the expansion as
+
+$$A = \sigma_1 Z_1 + \sigma_2 Z_2 + \cdots + \sigma_r Z_r \qquad \text{with } \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0$$
+
+shows that this is indeed a Fourier expansion of $A$ with respect to the orthonormal set $\mathcal{F} = \{Z_1, Z_2, \dots, Z_r\}$ (and with respect to the full orthonormal basis $\{\mathbf{u}_i \mathbf{v}_j^*\}$), so, by definition, the singular values $\sigma_k$ are the Fourier coefficients. This can be independently verified for each $k = 1, \dots, r$ by writing
+
+$$\langle Z_k \mid A \rangle = \operatorname{trace}(Z_k^* A) = \operatorname{trace}(A Z_k^*) = \operatorname{trace}(A \mathbf{v}_k \mathbf{u}_k^*) = \operatorname{trace}\bigl((\sigma_k \mathbf{u}_k)\mathbf{u}_k^*\bigr) = \sigma_k \operatorname{trace}(\mathbf{u}_k \mathbf{u}_k^*) = \sigma_k \mathbf{u}_k^* \mathbf{u}_k = \sigma_k.$$
+
+All of this provides an alternate interpretation of the singular value components. It means that the data in $A$ can be resolved into mutually orthogonal unit-norm rank-one components $Z_k = \mathbf{u}_k \mathbf{v}_k^*$, and $\sigma_k$ provides a sense of how much of $A$ lies in the direction of $Z_k$. In particular, $\sigma_k Z_k$ is the orthogonal projection of $A$ onto the $1$-dimensional subspace in $\mathbb{F}^{m \times n}$ spanned by $Z_k$.
+
+More finely granulated, let $V = [v_{ij}]$ (so $v_{jk}$ denotes the $j$-th entry of $\mathbf{v}_k$, and $(V^*)_{kj} = \overline{v_{jk}}$). Each column $A_{*j}$ ($j = 1, \dots, n$) of $A$ can be expressed as the Fourier expansion
+
+$$A_{*j} = \sum_{k=1}^m \langle \mathbf{u}_k \mid A_{*j} \rangle \mathbf{u}_k = \sum_{k=1}^m (\mathbf{u}_k^* A_{*j})\mathbf{u}_k = \sum_{k=1}^r (\sigma_k \overline{v_{jk}})\mathbf{u}_k$$
+
+in terms of the ordered orthonormal basis $\mathcal{B} = (\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_m)$ formed by the left singular vectors of $A$ (since $\mathbf{u}_k^* A_{*j} = (U^*A)_{kj} = (\Sigma V^*)_{kj}$ equals $\sigma_k \overline{v_{jk}}$ for $1 \le k \le r$ and $0$ for $r < k \le m$). The coordinates of $A_{*j}$ with respect to $\mathcal{B}$ are the Fourier coefficients
+
+$$[A_{*j}]_{\mathcal{B}} = \begin{pmatrix} \langle \mathbf{u}_1 \mid A_{*j} \rangle \\ \langle \mathbf{u}_2 \mid A_{*j} \rangle \\ \vdots \\ \langle \mathbf{u}_r \mid A_{*j} \rangle \\ 0 \\ \vdots \\ 0 \end{pmatrix}_{m \times 1} = \begin{pmatrix} \sigma_1 \overline{v_{j1}} \\ \sigma_2 \overline{v_{j2}} \\ \vdots \\ \sigma_r \overline{v_{jr}} \\ 0 \\ \vdots \\ 0 \end{pmatrix}_{m \times 1}.$$
+
+The same logic holds for the spectral decomposition $A = \sum_i \lambda_i G_i$ of a normal matrix ([Normal Matrices in General](#normal-matrices-in-general)). The spectral projectors $G_i$ are mutually orthogonal in the Frobenius inner product, and $\langle G_i \mid A \rangle = \lambda_i \operatorname{trace}(G_i) = \lambda_i \langle G_i \mid G_i \rangle$, so $\lambda_i G_i$ is the orthogonal projection of $A$ onto the $1$-dimensional subspace spanned by $G_i$, and $\lambda_i$ indicates how much of $A$ lies in the direction of $G_i$.
+
+#### Data Filtering via Fourier Expansions
+
+A main application of Fourier expansions concerns filtering unwanted noise from a vector $\mathbf{x}$ (or matrix $A$) of observed data by truncating its Fourier expansion and retaining only the most significant Fourier coefficients.
+
+Consider sampling some sort of signal (e.g., audio, video, radar) or collecting observations from an experiment in which the readings are recorded in a data vector $\mathbf{x} \in \mathbb{F}^n$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$). To keep things simple, suppose that only four samples (or observations), $x_1, x_2, x_3,$ and $x_4$, are recorded in
+
+$$\mathbf{x} = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = [\mathbf{x}]_{\mathcal{S}},$$
+
+where $\mathcal{S}$ is the standard ordered basis of $\mathbb{F}^4$. (In real applications, the number of samples is often huge.) Let $\mathcal{F} = (\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3, \mathbf{u}_4)$ be an ordered orthonormal basis (a "Fourier basis") that is appropriate to the situation under consideration, and consider the Fourier expansion
+
+$$\mathbf{x} = \langle \mathbf{u}_1 \mid \mathbf{x} \rangle \mathbf{u}_1 + \langle \mathbf{u}_2 \mid \mathbf{x} \rangle \mathbf{u}_2 + \langle \mathbf{u}_3 \mid \mathbf{x} \rangle \mathbf{u}_3 + \langle \mathbf{u}_4 \mid \mathbf{x} \rangle \mathbf{u}_4 = \sum_{k=1}^4 \xi_k \mathbf{u}_k.$$
+
+Suppose that the data is contaminated with some low-level random noise (or uncertainty) that is unknown other than that its energy (variance) is assumed to be uniformly distributed across all directions in $\mathcal{F}$, i.e., $25\%$ of the noise lies along each $\mathbf{u}_i$. For the sake of illustration, suppose that the Fourier coordinates are
+
+$$[\mathbf{x}]_{\mathcal{F}} = \begin{pmatrix} \langle \mathbf{u}_1 \mid \mathbf{x} \rangle \\ \langle \mathbf{u}_2 \mid \mathbf{x} \rangle \\ \langle \mathbf{u}_3 \mid \mathbf{x} \rangle \\ \langle \mathbf{u}_4 \mid \mathbf{x} \rangle \end{pmatrix} = \begin{pmatrix} 0.49 \\ 0.48 \\ 0.02 \\ 0.01 \end{pmatrix}.$$
+
+Discarding the two smaller Fourier coordinates sacrifices only $3\%$ of the coordinate sum (in terms of energy, only $\approx 0.11\%$ of the total squared norm $\Vert{}\mathbf{x}\Vert{}_2^2 = 0.4710$ by Parseval's identity, giving a relative $2$-norm error $\Vert{}\mathbf{x} - \tilde{\mathbf{x}}\Vert{}_2 / \Vert{}\mathbf{x}\Vert{}_2 \approx 3.3\%$), while $50\%$ of the noise energy is removed. Moreover, instead of representing the data in a four-dimensional space, only a two-dimensional subspace is required to represent the most significant portion of the data: the filtered approximation is $\tilde{\mathbf{x}} = 0.49\mathbf{u}_1 + 0.48\mathbf{u}_2 \approx \mathbf{x}$. This dimension reduction is often at the heart of data compression.
+
+Something similar is done in Latent Semantic Indexing (LSI), which employs the dimension-reduction and compression advantages of a Fourier expansion via the SVD, as explained above.
+
+Latent semantic indexing (or LSI) starts with an appropriate "dictionary" of $m$ terms $T_1, T_2, \dots, T_m$ (which may be single words or short phrases such as "landing gear") and a collection of $n$ documents $D_1, D_2, \dots, D_n$. Each document $D_j$ is scanned for key terms; this is called indexing the document. Computer programs are available for automatic indexing, though in special cases human readers might be employed. After the entire collection has been indexed, each document $D_j$ is represented by a document vector
+
+$$\mathbf{a}_j = \begin{pmatrix} a_{1j} \\ a_{2j} \\ \vdots \\ a_{mj} \end{pmatrix} \in \mathbb{R}^m,$$
+
+in which $a_{ij}$ is the number of times term $T_i$ occurs in document $D_j$. Not all terms in the dictionary are equally important, so practical applications often compensate by replacing raw frequency counts in $\mathbf{a}_j$ with nonnegative weighted frequencies (such as TF–IDF weights).
+
+The document vectors $\mathbf{a}_j$ form the columns of an $m \times n$ real term-by-document matrix
+
+$$A = \begin{bmatrix} \mathbf{a}_1 & \mathbf{a}_2 & \cdots & \mathbf{a}_n \end{bmatrix} = \begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{m1} & a_{m2} & \cdots & a_{mn} \end{pmatrix} \in \mathbb{R}^{m \times n},$$
+
+with rows indexed by terms $T_1, \dots, T_m$ and columns indexed by documents $D_1, \dots, D_n$.
+
+Naturally, most entries in each document vector $\mathbf{a}_j$ are zero, so $A$ is a sparse matrix, which is advantageous because sparse matrix algorithms and storage formats can be employed when computations are made.
+
+Information retrieval systems "mine" a document collection by submitting queries to it in the form of a nonzero query vector $\mathbf{q} = (q_1, q_2, \dots, q_m)^T \in \mathbb{R}^m$ representing a few terms of interest, in which
+
+$$q_i = \begin{cases} 1 & \text{if term } T_i \text{ appears in the query,} \\ 0 & \text{otherwise.} \end{cases}$$
+
+(The $q_i$'s may also be given nonnegative weights.) To measure how well a query $\mathbf{q}$ matches a nonzero document vector $\mathbf{a}_j = A\mathbf{e}_j$ (where $\mathbf{e}_j$ is the $j$-th standard basis vector of $\mathbb{R}^n$), we check how close $\mathbf{q}$ is to $\mathbf{a}_j$ in an angular sense by computing the cosine of the angle $\theta_j$ between $\mathbf{q}$ and $\mathbf{a}_j$:
+
+$$\cos\theta_j = \frac{\mathbf{q}^T \mathbf{a}_j}{\Vert{}\mathbf{q}\Vert{}_2\Vert{}\mathbf{a}_j\Vert{}_2} = \frac{\mathbf{q}^T A\mathbf{e}_j}{\Vert{}\mathbf{q}\Vert{}_2\Vert{}A\mathbf{e}_j\Vert{}_2}.$$
+
+_(Since the entries of $A$ and $\mathbf{q}$ are nonnegative, $\cos\theta_j \in [0, 1]$, with larger values indicating closer alignment.)_
+
+However, due to factors such as synonymy, polysemy, variation in vocabulary and presentation style, and artifacts of the indexing process, there is almost always "noise" (uncertainty) in $A$, so the raw cosine similarities $\cos\theta_j$ computed directly from $A$ are generally suboptimal measures of how well query $\mathbf{q}$ matches the various documents.
+
+To filter out some of this noise, the truncation principle of Fourier expansions is applied to the SVD of $A$. If $\operatorname{rank}(A) = r$, then a real SVD
+
+$$A = \sum_{i=1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^T = \sum_{i=1}^r \sigma_i Z_i \qquad \text{with } \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0 \text{ and } Z_i = \mathbf{u}_i \mathbf{v}_i^T$$
+
+is judiciously truncated at an appropriate gap in the singular values. If only the $k < r$ largest singular values are retained, then the rank-$k$ approximation
+
+$$A_k = \sum_{i=1}^k \sigma_i \mathbf{u}_i \mathbf{v}_i^T = \sum_{i=1}^k \sigma_i Z_i \qquad (k < r)$$
+
+can be used in place of $A$. In other words, instead of using $\cos\theta_j$, query $\mathbf{q}$ is compared with document $D_j$ (provided $A_k \mathbf{e}_j \neq \mathbf{0}$) by using
+
+$$\cos\phi_j = \frac{\mathbf{q}^T A_k \mathbf{e}_j}{\Vert{}\mathbf{q}\Vert{}_2\Vert{}A_k \mathbf{e}_j\Vert{}_2}.$$
+
+_(Note that although $A$ is nonnegative, the truncated matrix $A_k$ can contain negative entries, so $\cos\phi_j$ can lie in $[-1, 1]$; documents are ranked by $\cos\phi_j$ itself: values close to $+1$ indicate strong matches, whereas negative values indicate anti-alignment rather than similarity.)_
+
+One generally can be generous in the number of SVD components that are dropped. There is usually significant noise or uncertainty in $A$ due to variations and ambiguities in language. This, together with the fact that high numerical precision is not required (knowing a cosine similarity to two or three significant digits is sufficient for ranking), means that it generally suffices to replace the full SVD of $A$ by a low-rank truncation $A_k$ where $k$ is significantly less than $r$.
+
+### Gram-Schmidt Process
+
+The Gram–Schmidt process is a straightforward procedure for constructing an orthonormal basis for the subspace spanned by a given set of linearly independent vectors in an inner-product space (yielding an orthonormal basis for the entire space when the given vectors form a basis).
+
+Using the inner-product convention that $\langle u \mid v \rangle$ is conjugate-linear in the first argument and linear in the second (so $\langle u \mid v \rangle = u^*v$ for the standard inner product on $\mathbb{C}^m$, and $\langle u \mid v \rangle = u^Tv$ on $\mathbb{R}^m$), if $\{x_1, x_2, \dots, x_n\}$ is a linearly independent set in an inner-product space, then the Gram–Schmidt sequence defined by
+
+$$u_1 = \frac{x_1}{\Vert{}x_1\Vert{}} \qquad \text{and} \qquad u_k = \frac{x_k - \sum_{i=1}^{k-1} \langle u_i \mid x_k \rangle u_i}{\left\Vert{}x_k - \sum_{i=1}^{k-1} \langle u_i \mid x_k \rangle u_i\right\Vert{}} \qquad \text{for } k = 2, \dots, n$$
+
+is well-defined (linear independence ensures every denominator is strictly positive) and forms an orthonormal set for which $\operatorname{span}\{u_1, \dots, u_k\} = \operatorname{span}\{x_1, \dots, x_k\}$ for each $k = 1, 2, \dots, n$.
+
+Notice what is happening here. Essentially, we start with the first vector $x_1$ and normalize it to get $u_1$. Then, to arrive at the next orthonormal vector $u_2$, we take the second linearly independent vector $x_2$ and remove its component along the first orthonormal vector $u_1$, effectively making the remainder orthogonal to $u_1$. We then normalize it. We carry on like this, constructing the $k$-th orthonormal vector $u_k$ by taking the $k$-th linearly independent vector $x_k$, removing its components along all previously calculated orthonormal vectors $u_1, \dots, u_{k-1}$, and then normalizing.
+
+We can also look at this via orthogonal projectors. Start with the first vector $x_1$ and normalize it. Then take the second linearly independent vector $x_2$ and subtract its orthogonal projection onto $\operatorname{span}\{u_1\}$ (which is another way of saying we take the component of $x_2$ under the complementary [orthogonal projector](#projections) onto $\operatorname{span}\{u_1\}^\perp$) and normalize it. Do this for all subsequent vectors: choose the $k$-th linearly independent vector $x_k$, take its orthogonal projection onto $\operatorname{span}\{u_1, \dots, u_{k-1}\}^\perp$ (equivalently, onto the nullspace $N(U_k^*)$ of the matrix whose rows are $u_1^*, \dots, u_{k-1}^*$), and normalize it.
+
+In $\mathbb{F}^m$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$ with the standard inner product and Euclidean norm $\Vert{}\cdot\Vert{}_2$), this process can be described in terms of matrices. Let $\mathcal{U}_{k-1} = \operatorname{span}\{\mathbf{u}_1, \dots, u_{k-1}\}$ and $\mathcal{X}_{k-1} = \operatorname{span}\{\mathbf{x}_1, \dots, x_{k-1}\}$ for $k > 1$ (with $\mathcal{U}_0 = \mathcal{X}_0 = \{\mathbf{0}\}$). Define
+
+$$U_1 = 0_{m \times 1} \qquad \text{and} \qquad U_k = \begin{bmatrix} \mathbf{u}_1 & \mathbf{u}_2 & \cdots & u_{k-1} \end{bmatrix} \in \mathbb{F}^{m \times (k-1)} \quad \text{for } k > 1.$$
+
+For $k > 1$, notice that
+
+$$U_k^* \mathbf{x}_k = \begin{pmatrix} \mathbf{u}_1^* \mathbf{x}_k \\ \mathbf{u}_2^* \mathbf{x}_k \\ \vdots \\ u_{k-1}^* \mathbf{x}_k \end{pmatrix} \qquad \text{and} \qquad U_k U_k^* \mathbf{x}_k = \sum_{i=1}^{k-1} \mathbf{u}_i(\mathbf{u}_i^* \mathbf{x}_k) = \sum_{i=1}^{k-1} (\mathbf{u}_i^* \mathbf{x}_k)\mathbf{u}_i.$$
+
+Since $P_k = U_k U_k^*$ is the orthogonal projector onto $\mathcal{U}_{k-1} = \mathcal{X}_{k-1}$ for every $k = 1, 2, \dots, n$ (with $P_1 = U_1 U_1^* = 0_{m \times m}$ projecting onto $\mathcal{U}_0 = \{\mathbf{0}\}$), and since
+
+$$\mathbf{x}_k - \sum_{i=1}^{k-1} (\mathbf{u}_i^* \mathbf{x}_k)\mathbf{u}_i = \mathbf{x}_k - U_k U_k^* \mathbf{x}_k = (I - U_k U_k^*)\mathbf{x}_k = (I - P_k)\mathbf{x}_k,$$
+
+the Gram–Schmidt vectors can be concisely expressed as
+
+$$\mathbf{u}_k = \frac{(I - U_k U_k^*)\mathbf{x}_k}{\Vert{}(I - U_k U_k^*)\mathbf{x}_k\Vert{}_2} = \frac{(I - P_k)\mathbf{x}_k}{\nu_k} \qquad \text{for } k = 1, 2, \dots, n,$$
+
+in which $\nu_k = \Vert{}(I - P_k)\mathbf{x}_k\Vert{}_2 > 0$.
 
 ## Matrix Analysis - First Look
 In general, the discussions here are for the real and complex fields. We do not consider finite fields unless explicitly stated.
@@ -380,7 +672,7 @@ $$\operatorname{trace}(ABC) = \operatorname{trace}(CAB) = \operatorname{trace}(B
 but other reorderings in general do not. For example, with $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ and $C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, we get $\operatorname{trace}(ABC) = 1$ but $\operatorname{trace}(ACB) = 0$.
 
 ### Matrix Inner Product
-The standard inner product $\langle \mathbf{x} \mid \mathbf{y} \rangle = \mathbf{x}^* \mathbf{y}$ for column vectors $\mathbf{x}, \mathbf{y} \in \mathbb{F}^{n \times 1}$ (where $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) has a natural generalization to matrices, called the standard matrix inner product:
+The standard inner product $\langle \mathbf{x} \mid \mathbf{y} \rangle = \mathbf{x}^* \mathbf{y}$ for column vectors $\mathbf{x}, \mathbf{y} \in \mathbb{F}^{n \times 1}$ (where $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$) has a natural generalization to matrices, which we saw in [Generalized Inner Products](#generalized-inner-products), called the standard matrix inner product:
 
 $$\langle A \mid B \rangle = \operatorname{trace}(A^* B)$$
 
@@ -778,7 +1070,7 @@ Over $\mathbb{C}^n$, in the projection, we replace transpose with conjugate tran
 
 To project orthogonally onto a $k$-dimensional subspace $W \subseteq \mathbb{F}^n$: if $\{\mathbf{q}_1, \dots, \mathbf{q}_k\}$ is an orthonormal basis of $W$ arranged as the columns of $Q \in \mathbb{F}^{n \times k}$, then $P_W = QQ^* = \sum_{j=1}^k \mathbf{q}_j \mathbf{q}_j^*$ is the sum of mutually orthogonal rank-$1$ projectors ($\mathbf{q}_i \mathbf{q}_i^* \mathbf{q}_j \mathbf{q}_j^* = 0$ for $i \neq j$). If instead $W = \operatorname{col}(A)$ for an arbitrary full-column-rank matrix $A \in \mathbb{F}^{n \times k}$, then $P_W = A(A^* A)^{-1}A^*$, which directly generalizes $\frac{\mathbf{u}\mathbf{u}^*}{\mathbf{u}^* \mathbf{u}}$.
 
-If we combine what we have just seen about orthogonality and projections, given an orthonormal set $\{\mathbf{q}_1, \dots, \mathbf{q}_n\} \subset \mathbb{C}^m$ and an arbitrary vector $\mathbf{v} \in \mathbb{C}^m$ decomposed as $\mathbf{v} = \mathbf{r} + \sum_{i=1}^n (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i$ (where $\mathbf{r} = \mathbf{v} - \sum_{i=1}^n (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i$ is the residual orthogonal to each $\mathbf{q}_i$): if $\{\mathbf{q}_i\}$ is a basis (hence an orthonormal basis) for $\mathbb{C}^m$, then $n$ must be equal to $m$ and $\mathbf{r}$ must be the zero vector, so $\mathbf{v}$ is completely decomposed into $m$ orthogonal components in the directions of the $\mathbf{q}_i$:
+If we combine what we have just seen about orthogonality and projections (this is the Fourier expansion we saw in [Fourier Expansions](#fourier-expansions)), given an orthonormal set $\{\mathbf{q}_1, \dots, \mathbf{q}_n\} \subset \mathbb{C}^m$ and an arbitrary vector $\mathbf{v} \in \mathbb{C}^m$ decomposed as $\mathbf{v} = \mathbf{r} + \sum_{i=1}^n (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i$ (where $\mathbf{r} = \mathbf{v} - \sum_{i=1}^n (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i$ is the residual orthogonal to each $\mathbf{q}_i$): if $\{\mathbf{q}_i\}$ is a basis (hence an orthonormal basis) for $\mathbb{C}^m$, then $n$ must be equal to $m$ and $\mathbf{r}$ must be the zero vector, so $\mathbf{v}$ is completely decomposed into $m$ orthogonal components in the directions of the $\mathbf{q}_i$:
 
 $$\mathbf{v} = \sum_{i=1}^m (\mathbf{q}_i^* \mathbf{v})\mathbf{q}_i = \sum_{i=1}^m (\mathbf{q}_i \mathbf{q}_i^*)\mathbf{v}.$$
 
@@ -1076,7 +1368,7 @@ $$N(A) = \{\mathbf{x} \mid \mathbf{x} = x_2 \mathbf{h}_1 + x_4 \mathbf{h}_2, \te
 
 Note that the spanning vectors of the nullspace constructed this way are linearly independent. Each vector has a $1$ in one particular (free-variable) component, and that particular component is $0$ for all other basis vectors. So they are always linearly independent.
 
-Over $\mathbb{R}$ (or $\mathbb{C}$), when $r < n$, this also means we can construct a basis for the nullspace of $n - r$ orthonormal vectors. Given a basis for $N(A)$, we can construct an orthonormal basis using the Gram–Schmidt process, which we will detail later. But for now, starting from a single nonzero $\mathbf{x}_1 \in N(A)$ (for real $A$; over $\mathbb{C}$, replace transposes with conjugate transposes $\mathbf{x}_k^*$), we can do something quite similar in the following way:
+Over $\mathbb{R}$ (or $\mathbb{C}$), when $r < n$, this also means we can construct a basis for the nullspace of $n - r$ orthonormal vectors. Given a basis for $N(A)$, we can construct an orthonormal basis using the [Gram–Schmidt process](#gram-schmidt-process) we saw earlier. But for now, starting from a single nonzero $\mathbf{x}_1 \in N(A)$ (for real $A$; over $\mathbb{C}$, replace transposes with conjugate transposes $\mathbf{x}_k^*$), we can do something quite similar in the following way:
 
 To construct $\mathbf{x}_2$ (when $n - r \ge 2$), use $E_A = \begin{pmatrix} C \\ 0 \end{pmatrix}$, where $C_{r \times n}$ contains the $r$ nonzero rows in $E_A$, and remember that $N(A) = N(C)$, since row operations do not change the solutions of $A\mathbf{x} = \mathbf{0}$ and zero rows add no equations. Solve the $(r + 1) \times n$ system of homogeneous equations
 
@@ -2202,7 +2494,7 @@ Thus, two matrices $A, B \in \mathbb{F}^{n \times n}$ are similar if and only if
 
 First let's define a similarity invariant. It is some aspect of a linear function/matrix that does not change under a change of basis. Rank, trace, determinant, the characteristic polynomial, and eigenvalues are some common examples.
 
-The following matrix factorization and equivalence relation correspond to a specific geometric object and a specific restriction on the allowed bases:
+The following matrix factorizations and equivalence relations each correspond to a specific geometric object and a specific restriction on the allowed bases:
 
 | Relation | Formula | Underlying Object | Basis Freedom | Complete Invariant | Canonical Form |
 | --- | --- | --- | --- | --- | --- |
