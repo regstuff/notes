@@ -2572,65 +2572,247 @@ $$G_i = N\bigl((T - \lambda_i I)^{m_i}\bigr), \qquad m_i = \operatorname{alg\,mu
 Each $G_i$ is $T$-invariant with $\dim G_i = m_i$, and $\mathbb{C}^n = G_1 \oplus G_2 \oplus \cdots \oplus G_k$ always holds. In a concatenated basis of $G_1, \dots, G_k$, $T$ becomes block-diagonal $\operatorname{diag}(T_1, \dots, T_k)$, where each block $T_i = \lambda_i I_{m_i} + N_i$ has a single eigenvalue $\lambda_i$ ($N_i$ nilpotent). Further decomposing each $G_i$ into minimal $T$-invariant cyclic (Krylov) subspaces produces the Jordan canonical form.
 
 ## Tensors
-A tensor (specifically a covariant or Cartesian tensor in a Euclidean vector space; more generally, a map taking both vectors and covectors, the dual vectors of [Linear Operators](#intro-to-linear-operators)) is a multilinear function that takes a certain number of vectors as input and outputs a scalar; multilinear means linear in each input when the other inputs are held fixed. The number of input vectors is called the rank (or order) of a tensor (not to be confused with the [rank of a matrix](#matrix-rank)). Since a tensor is multilinear, it means we can break down the output of a tensor into components, i.e., as a sum of scaled versions of what the tensor does to the basis vectors of a vector space. For example, say we have a rank-2 tensor acting on the vectors:
+A tensor is a multilinear function that takes a certain number of vectors and covectors (the dual vectors of [Linear Operators](#intro-to-linear-operators)) as input and outputs a scalar; multilinear means linear in each input when the other inputs are held fixed. The total number of input vectors and covectors is called the rank (or order) of a tensor (not to be confused with the [rank of a matrix](#matrix-rank)).
 
-$$\mathbf{v} = v_x\hat{\mathbf{x}} + v_y\hat{\mathbf{y}} + v_z\hat{\mathbf{z}}$$
+The cleanest way to organize this structure is to realize that a tensor can be seen as an element of a tensor product of copies of $V$ and $V^*$. So an element of the tensor product $V \otimes V$ of two copies of $V$ is a tensor that can take two covectors as input. The covector inputs act with the vector slots and return the final scalar, as we said earlier. But we get a scalar only if all the input slots are filled with some appropriate input. If we hold back and leave one or more input slots empty, instead of a scalar, we get outputs of vectors or covectors or combinations of vectors and covectors.
 
-$$\mathbf{w} = w_x\hat{\mathbf{x}} + w_y\hat{\mathbf{y}} + w_z\hat{\mathbf{z}}.$$
+Essentially, a $(p, q)$-tensor on a finite-dimensional vector space $V$ is a multilinear map that takes $p$ covectors (from $V^*$) and $q$ vectors (from $V$) as inputs and produces a scalar, vectors, covectors etc based on which input slots are filled. Note that some texts reverse the convention, where a $(p, q)$-tensor takes $p$ vectors and $q$ covectors as inputs.
 
-Then we have
+Since a tensor is multilinear, it means we can break down the output of a tensor into components, i.e., as a sum of scaled versions of what the tensor does to the basis vectors of a vector space. For example, say we have a rank-2 tensor, specifically a $(2,0)$-tensor, $S$. This is an element $S \in V \otimes V$ (a tensor product of two copies of $V$), which acts bilinearly on two covectors $\alpha, \beta \in V^*$ as inputs. The basis elements of $V \otimes V$ are the tensor products of basis vectors $e_i \otimes e_j$ (carrying lower indices, just like a basis vector $e_i$), so $S$ expands as
 
-$$\begin{aligned} T(\mathbf{v}, \mathbf{w}) &= T(v_x\hat{\mathbf{x}} + v_y\hat{\mathbf{y}} + v_z\hat{\mathbf{z}},\; w_x\hat{\mathbf{x}} + w_y\hat{\mathbf{y}} + w_z\hat{\mathbf{z}}) \\ &= v_x T(\hat{\mathbf{x}},\; w_x\hat{\mathbf{x}} + w_y\hat{\mathbf{y}} + w_z\hat{\mathbf{z}}) + v_y T(\hat{\mathbf{y}},\; w_x\hat{\mathbf{x}} + w_y\hat{\mathbf{y}} + w_z\hat{\mathbf{z}}) \\ &\quad + v_z T(\hat{\mathbf{z}},\; w_x\hat{\mathbf{x}} + w_y\hat{\mathbf{y}} + w_z\hat{\mathbf{z}}) \\ &= v_x w_x T(\hat{\mathbf{x}}, \hat{\mathbf{x}}) + v_x w_y T(\hat{\mathbf{x}}, \hat{\mathbf{y}}) + v_x w_z T(\hat{\mathbf{x}}, \hat{\mathbf{z}}) + v_y w_x T(\hat{\mathbf{y}}, \hat{\mathbf{x}}) + v_y w_y T(\hat{\mathbf{y}}, \hat{\mathbf{y}}) \\ &\quad + v_y w_z T(\hat{\mathbf{y}}, \hat{\mathbf{z}}) + v_z w_x T(\hat{\mathbf{z}}, \hat{\mathbf{x}}) + v_z w_y T(\hat{\mathbf{z}}, \hat{\mathbf{y}}) + v_z w_z T(\hat{\mathbf{z}}, \hat{\mathbf{z}}). \end{aligned}$$
+$$S = \sum_{i,j} S^{ij}\, e_i \otimes e_j,$$
 
-We define the components of $T$ as $T_{xx} = T(\hat{\mathbf{x}}, \hat{\mathbf{x}})$, $T_{xy} = T(\hat{\mathbf{x}}, \hat{\mathbf{y}})$, $T_{yx} = T(\hat{\mathbf{y}}, \hat{\mathbf{x}})$, and so on. This then gives
+where the scalar components $S^{ij} = S(e^i, e^j)$ carry upper indices (just like the components $v^i$ of a regular vector $v = \sum_i v^i e_i$ in tensor notation). Thus a tensor is really not all that different from vector notation or covector notation. When a basis element is built from basis vectors (lower indices), its component carries upper indices; when it is built from dual basis covectors (upper indices), its component carries lower indices.
 
-$$\begin{aligned} T(\mathbf{v}, \mathbf{w}) &= v_x w_x T_{xx} + v_x w_y T_{xy} + v_x w_z T_{xz} + v_y w_x T_{yx} + v_y w_y T_{yy} \\ &\quad + v_y w_z T_{yz} + v_z w_x T_{zx} + v_z w_y T_{zy} + v_z w_z T_{zz}. \end{aligned}$$
+If $S = u \otimes v$ is built from two vectors $u = \sum_i u^i e_i$ and $v = \sum_j v^j e_j$, it has components $S^{ij} = u^i v^j$. Given two covectors $\alpha = \sum_i \alpha_i e^i$ and $\beta = \sum_j \beta_j e^j$ in $V^*$, $S$ evaluates to the scalar:
 
-Let's look at the Levi-Civita tensor as an example. This is a rank-3 tensor which takes 3 input vectors and outputs the signed volume of the parallelepiped formed by those 3 vectors, i.e., $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{w}$.
+$$(u \otimes v)(\alpha, \beta) = \alpha(u)\beta(v) = \sum_{i,j} u^i v^j \alpha_i \beta_j.$$
 
-Due to multilinearity, we can figure out the output of the tensor on any 3 vectors if we know how it behaves with the basis vectors, which will then form the components of the tensor. Accordingly, we say the components of the tensor in a right-handed orthonormal $\{\hat{\mathbf{i}}, \hat{\mathbf{j}}, \hat{\mathbf{k}}\}$ basis are $+1$ for any ordered triples that are cyclic permutations of $(\hat{\mathbf{i}}, \hat{\mathbf{j}}, \hat{\mathbf{k}})$ such as $(\hat{\mathbf{k}}, \hat{\mathbf{i}}, \hat{\mathbf{j}})$, $-1$ for any that are cyclic permutations of $(\hat{\mathbf{j}}, \hat{\mathbf{i}}, \hat{\mathbf{k}})$ (i.e., odd/anti-cyclic permutations of $(\hat{\mathbf{i}}, \hat{\mathbf{j}}, \hat{\mathbf{k}})$), and $0$ otherwise (e.g., for $(\hat{\mathbf{i}}, \hat{\mathbf{i}}, \hat{\mathbf{j}})$).
+Notice also that each of the scalar components $u^i v^j$ in the sum is what you get if you feed the corresponding dual basis covectors to the tensor, i.e., $u^i v^j = S(e^i, e^j)$. Thus, these scalar components can be seen as the scalar values that accompany each basis of the tensor (in this example the basis is a tensor product of two unit basis vectors). Or, the scalar components can be seen as what you get if the tensor is evaluated on the appropriate input basis (in this example, the inputs are a pair of dual basis covectors).
 
-The $+1$, $-1$, and $0$ components are simply the signed volumes we get with the appropriate parallelepipeds, such as $(\hat{\mathbf{i}} \times \hat{\mathbf{j}}) \cdot \hat{\mathbf{k}}$, $(\hat{\mathbf{j}} \times \hat{\mathbf{i}}) \cdot \hat{\mathbf{k}}$, or $(\hat{\mathbf{i}} \times \hat{\mathbf{i}}) \cdot \hat{\mathbf{j}}$. Note that the tensor exists independently of any basis vectors. It evaluates any ordered triple of 3 input vectors. But the component values will depend on the basis. For the Levi-Civita tensor, every right-handed orthonormal basis gives the same values $+1$, $-1$ and $0$, because rotations preserve signed volume, but a left-handed orthonormal basis flips all their signs, and in general they are multiplied by the signed volume of the new basis vectors.
+Similarly, a $(0,2)$-tensor is an element $T \in V^* \otimes V^*$ (a tensor product of two copies of the dual space $V^*$), which acts bilinearly on two vectors $u, v \in V$ as inputs. Its basis elements are $e^i \otimes e^j$ (carrying upper indices, like a dual basis covector $e^i$), so $T$ expands as
 
-We can also arrive at how the components change when a basis changes. Say we switch to a new set of basis vectors $\{\hat{\mathbf{x}}', \hat{\mathbf{y}}', \hat{\mathbf{z}}'\}$ which are related to the old basis vectors by
+$$T = \sum_{i,j} T_{ij}\, e^i \otimes e^j,$$
 
-$$\begin{aligned} \hat{\mathbf{x}}' &= A_{x'x}\hat{\mathbf{x}} + A_{x'y}\hat{\mathbf{y}} + A_{x'z}\hat{\mathbf{z}}, \\ \hat{\mathbf{y}}' &= A_{y'x}\hat{\mathbf{x}} + A_{y'y}\hat{\mathbf{y}} + A_{y'z}\hat{\mathbf{z}}, \\ \hat{\mathbf{z}}' &= A_{z'x}\hat{\mathbf{x}} + A_{z'y}\hat{\mathbf{y}} + A_{z'z}\hat{\mathbf{z}}. \end{aligned}$$
+where the scalar components $T_{ij} = T(e_i, e_j)$ carry lower indices. In particular, a simple $(0,2)$-tensor $T = \alpha \otimes \beta$ has components $T_{ij} = \alpha_i \beta_j$, and evaluating it on $u, v \in V$ reverses the active/input roles while producing the exact same scalar:
 
-This does not affect the action of $T$, since $T$ exists independently of any basis, but if we'd like to compute the value of $T(\mathbf{v}, \mathbf{w})$ in terms of the new components $(v_{x'}, v_{y'}, v_{z'})$ and $(w_{x'}, w_{y'}, w_{z'})$ of $\mathbf{v}$ and $\mathbf{w}$, then we'll need to know what the new components $\{T_{x'x'}, T_{x'y'}, T_{x'z'}, \dots\}$ look like. Computing $T_{x'x'}$, for instance, gives
+$$(\alpha \otimes \beta)(u, v) = \alpha(u)\beta(v) = \sum_{i,j} \alpha_i \beta_j u^i v^j.$$
 
-$$\begin{aligned} T_{x'x'} &= T(\hat{\mathbf{x}}', \hat{\mathbf{x}}') \\ &= T(A_{x'x}\hat{\mathbf{x}} + A_{x'y}\hat{\mathbf{y}} + A_{x'z}\hat{\mathbf{z}},\; A_{x'x}\hat{\mathbf{x}} + A_{x'y}\hat{\mathbf{y}} + A_{x'z}\hat{\mathbf{z}}) \\ &= A_{x'x}A_{x'x}T_{xx} + A_{x'y}A_{x'x}T_{yx} + A_{x'z}A_{x'x}T_{zx} + A_{x'x}A_{x'y}T_{xy} \\ &\quad + A_{x'y}A_{x'y}T_{yy} + A_{x'z}A_{x'y}T_{zy} + A_{x'x}A_{x'z}T_{xz} + A_{x'y}A_{x'z}T_{yz} + A_{x'z}A_{x'z}T_{zz}. \end{aligned}$$
+Thus, any $(0,2)$-tensor $T \in V^* \otimes V^*$ and any $(2,0)$-tensor $S \in V \otimes V$ pair symmetrically to produce the scalar contraction $\sum_{i,j} S^{ij} T_{ij}$.
 
-In Einstein summation notation (an index repeated once up and once down is summed over), writing the basis change as $\hat{\mathbf{e}}_{i'} = A^k{}_{i'}\hat{\mathbf{e}}_k$ (with $A^k{}_{i'} \equiv A_{i'k}$), this can be written as
+Using the Einstein convention, we can drop all this summation business and simply write the result of a $(0,2)$-tensor $T$ acting on two vectors $v, w$ as: $T(v, w) = v^i w^j T_{ij}$. The tensor $T$ itself can be written as: $T = T_{ij}\, e^i \otimes e^j.$
 
-$$T_{i'j'} = A^k{}_{i'} A^l{}_{j'} T_{kl}$$
+Here, lower indices are covariant indices and upper indices are contravariant indices. Covariant (lower) indices transform by the same change-of-basis matrix $P$ as the basis vectors $e_i$. Contravariant (upper) indices transform by the inverse matrix $P^{-1}$ (the same rule as vector components $v^i$ and dual basis covectors $e^i$).
 
-A rank-2 tensor can also be written using a linear operator acting on one vector, paired via the dot product with the other vector acting as a linear functional; alternatively, fixing one input vector of a rank-2 tensor directly turns it into a linear functional on the other vector. For example, think of the dot product. This is a rank-2 tensor. If we fix one vector, then it becomes a linear functional that takes another vector as an input (the metric dual of [Linear Operators](#intro-to-linear-operators)).
+To recap, each term in the scalar evaluation $T(v, w) = v^i w^j T_{ij}$ is a product of components from two dual tensors (the $(2,0)$-tensor $v \otimes w$ and the $(0,2)$-tensor $T$), whereas each term in the expansion of the tensor itself, $T = T_{ij}\, e^i \otimes e^j$, is a scalar component $T_{ij}$ multiplying a basis tensor $e^i \otimes e^j$.
 
-Recall from [Linear Operators](#intro-to-linear-operators) that a linear operator $R$ on $V$ takes a vector as input and outputs another vector in the same space, while preserving vector addition and scalar multiplication.
+### Rank-2 Tensors
+Let's look at rank-2 tensors, which could be (2,0) or (0,2) or (1,1) tensors. A single vector is represented by a column vector in "matrix" form. A single covector is represented by a row vector. So a (1,1) tensor becomes a row vector overlaid on a column vector i.e. each basis of the row vector/covector should have an interaction with each basis of the column vector/vector. This immediately brings to mind a matrix. Thus, a (1,1) tensor is represented by a matrix.
 
-To see how to convert between a rank-2 tensor and a linear operator on a real inner product space using the dot product, take a look at:
+Similarly with the (2,0) and (0,2) tensors, each basis of one of the vector/covectors should have an interaction with each basis of the other vector/covector. This can also be represented by a matrix, but if we stick to our covector=row vector and vector=column vector convention from above, it becomes obvious that we are cheating a little bit. For a (2,0)-tensor we actually have two column vectors (and for a (0,2)-tensor, two row vectors) that we need to pair up with an array of relations between all the components. So technically, this is not the same as the (1,1) matrix, but we cheat a little and use a matrix anyway.
 
-$$T_R(\mathbf{v}, \mathbf{w}) = \mathbf{v} \cdot (R\mathbf{w}).$$
+There is in fact a mechanism to move between say the (1,1) and the (2,0) tensor, but it is not by simply saying they are the same. Let's take a linear operator to start with. An abstract linear operator $H: V \to V$ takes a vector $v \in V$ and outputs another vector $Hv \in V$. It does not natively output a scalar.
 
-First, $R$ transforms $\mathbf{w}$ into a new vector $R\mathbf{w}$. Then, taking the dot product with $\mathbf{v}$ extracts a scalar (if $\mathbf{v}$ is a unit vector, this scalar is literally the component of $R\mathbf{w}$ along $\mathbf{v}$). Because $R$ is linear and the dot product is linear in each argument, $T_R(\mathbf{v}, \mathbf{w})$ is linear in $\mathbf{v}$ and linear in $\mathbf{w}$ separately.
+To view $H$ as a $(1,1)$-tensor, a bilinear map $V \times V^* \to \mathbb{F}$, you need a rule that takes a vector $v \in V$ and a dual vector $f \in V^*$ and produces a scalar. There is only one natural (basis-independent) way to do this. Feed $v$ into the operator $H$ to get a new vector $Hv \in V$. Feed that resulting vector $Hv$ into the dual vector $f \in V^*$ to get a scalar $f(Hv) \in \mathbb{F}$. This then defines the $(1,1)$-tensor associated with the operator $H$.
 
-In an orthonormal basis $\{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3\}$, both descriptions have the exact same $3 \times 3$ array of components:
+$$H(v, f) := f(Hv).$$
 
-$$T_{ij} = T_R(\mathbf{e}_i, \mathbf{e}_j) = \mathbf{e}_i \cdot (R\mathbf{e}_j) = R_{ij},$$
+The exact mechanism is to move the output space $V$ of the linear map to the input side of the tensor as $V^*$ (so that the final output becomes the scalar field $\mathbb{F}$).
 
-where $R_{ij}$, the $i$-th component of $R\mathbf{e}_j$, is the entry in row $i$ and column $j$ of the matrix of $R$ (written $R_j{}^i$ in [Linear Operators](#intro-to-linear-operators)).
+How is this legitimate? Any vector $w \in V$ can be viewed as a linear map $V^* \to \mathbb{F}$: it takes a covector as an input and maps that to a scalar via $w(f) = f(w)$ (in finite dimensions this identifies $V$ with $(V^*)^*$). Therefore, an operator $H: V \to V$ can be viewed as a map that takes $v \in V$ and outputs a linear functional on $V^*$:
 
-Some concrete physics examples include the inertia tensor $I$: as a linear operator, $I$ takes the angular velocity vector $\boldsymbol{\omega}$ and outputs the angular momentum vector $\mathbf{L} = I\boldsymbol{\omega}$ (which generally differs from $\boldsymbol{\omega}$ in direction, as well as magnitude and units). As the bilinear form $T_I(\mathbf{v}, \mathbf{w}) = \mathbf{v} \cdot (I\mathbf{w})$, feeding in $\boldsymbol{\omega}$ twice gives $T_I(\boldsymbol{\omega}, \boldsymbol{\omega}) = \boldsymbol{\omega} \cdot (I\boldsymbol{\omega}) = 2K$, twice the rotational kinetic energy.
+$$H: V \to (V^* \to \mathbb{F}).$$
 
-Another example is the Cauchy stress tensor $\sigma$: as a linear operator, $\sigma$ takes a unit normal vector $\mathbf{n}$ to a surface inside a material and outputs the traction (force-per-area) vector $\mathbf{t} = \sigma\mathbf{n}$ acting on that surface. As a bilinear form, $T_\sigma(\mathbf{v}, \mathbf{n}) = \mathbf{v} \cdot (\sigma\mathbf{n})$ gives the component of that traction along a chosen unit direction $\mathbf{v}$.
+We now collapse the two arrows because this linear map that takes $v \in V$ and returns a linear map $V^* \to \mathbb{F}$ carries the exact same information as a single bilinear map taking both inputs at once and returning a scalar:
 
-The exact same equivalence extends to rank-3 tensors, except that having three slots gives four equivalent ways to view the same object (assuming a real inner product / dot product on $V$).
+$$H: V \times V^* \to \mathbb{F}, \qquad (v, f) \mapsto f(Hv).$$
 
-It could be a trilinear form that takes 3 vectors and outputs a scalar. Or it could be a bilinear map that takes in two vectors and outputs one vector, which is then dotted with the third vector to give a scalar. The Levi-Civita tensor is an example of this. As a bilinear map, it is the cross product $B(\mathbf{v}, \mathbf{w}) = \mathbf{v} \times \mathbf{w}$. Turning it into a trilinear form via the dot product gives the scalar triple product $T(\mathbf{u}, \mathbf{v}, \mathbf{w}) = \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})$.
+In fact, when we do something like lowering the indices, we are taking a dual vector input slot and turning that into a vector input slot, by pre-composing with a linear map that goes from vector spaces to dual vector spaces. Suppose you start with a $(1,1)$-tensor $H: V \times V^* \to \mathbb{F}$ and want to turn its dual-vector input slot into a vector input slot, producing a $(0,2)$-tensor $H_\flat: V \times V \to \mathbb{F}$ (two vector inputs).
 
-Or, the rank-3 tensor could be a linear map where you give a vector as an input, which then results in a rank-2 tensor (and not a scalar as earlier, though the rank-2 tensor can itself always take the two other vector inputs and output a scalar). Or it takes a rank-2 tensor as an input and outputs a vector (and again, not a scalar).
+The new tensor $H_\flat$ must accept a vector $w \in V$ in that second slot. The original tensor $H$ only accepts a dual vector in its second slot. Therefore, you must first convert the incoming vector $w \in V$ into a dual vector in $V^*$ before feeding it into $H$.
 
-The piezoelectric tensor ($d_{ijk}$) is an example. In a piezoelectric crystal (in an orthonormal basis), applying mechanical stress (a rank-2 tensor $\sigma_{jk}$) induces an electric polarization vector: $P_i = \sum_{j,k} d_{ijk}\sigma_{jk}$. Conversely, applying an electric field vector $E_i$ induces a rank-2 mechanical strain tensor: $\varepsilon_{jk} = \sum_i d_{ijk}E_i$. Both effects are governed by the exact same rank-3 tensor $d_{ijk}$, simply contracted with different slots.
+To do this, you need a nondegenerate bilinear form (a metric) $g: V \times V \to \mathbb{F}$. The metric induces the linear isomorphism (the "flat" map) $\flat: V \to V^*$, which is the metric-dual map $L$ we saw in [Intro to Linear Operators](#intro-to-linear-operators), defined by:
+
+$$w^\flat := g(w, \cdot).$$
+
+Precomposing the second slot of $H$ with $\flat$ defines the lowered tensor:
+
+$$H_\flat(v, w) := H(v, w^\flat).$$
+
+**Warning:** In physics, we tend to willy-nilly raise and lower indices and treat all the resulting tensors as the same. Mathematically though, this is not really legit. Lowering an index produces a different tensor. In physics, however, it is standard to treat them as different forms of the "same" object because a fixed metric provides a lossless, one-to-one translation between them. We identify $V$ with $V^*$ and use the same symbol for both tensors ($H^j{}_i$ and $H_{ki}$, or $v^\mu$ and $v_\mu$), referring to them loosely as the "same tensor" written in mixed versus covariant form.
+
+**Contrast with a change of basis.** It helps to separate two distinct operations that both change the component numbers:
+
+-   **Change of basis:** The tensor itself is genuinely unchanged (same map, same domain); only the coordinate representation changes.
+-   **Raising/lowering an index:** The tensor's type (valence) changes (new map, new domain), and it is only considered "the same" up to the isomorphism induced by the fixed metric $g$.
+
+### Change of Basis
+Since we already brought this up, let's roll with it! We already saw how basis change works with matrices ([Change of Basis Matrix](#change-of-basis-matrix)). We will see this translates quite well to tensor components.
+
+Suppose we have a finite-dimensional vector space $V$ over a field $\mathbb{F}$ ($\dim V = n$) and two ordered bases for $V$, $\mathcal{B} = (e_i)_{i=1,\dots,n}$ and $\mathcal{B}' = (e_{i'})_{i'=1,\dots,n}$. Since $\mathcal{B}$ is a basis, each $e_{i'}$ can be expressed uniquely as
+
+$$e_{i'} = A^j{}_{i'} e_j$$
+
+for some scalars $A^j{}_{i'} \in \mathbb{F}$. Likewise, since $\mathcal{B}'$ is a basis, there exist unique scalars $A^{j'}{}_i \in \mathbb{F}$ (note that here the upper index is primed and the lower index is unprimed) such that
+
+$$e_i = A^{j'}{}_i e_{j'}.$$
+
+If we compose these two, we should get:
+
+$$A^k{}_{j'} A^{j'}{}_i = A^{j'}{}_i A^k{}_{j'} = \delta^k{}_i.$$
+
+$$A^{k'}{}_j A^j{}_{i'} = A^j{}_{i'} A^{k'}{}_j = \delta^{k'}{}_{i'}.$$
+
+How do the corresponding dual bases transform? Let $(e^i)_{i=1,\dots,n}$ and $(e^{i'})_{i'=1,\dots,n}$ be the dual bases of $V^*$ dual to $\mathcal{B}$ and $\mathcal{B}'$, respectively (characterized by $e^i(e_j) = \delta^i{}_j$ and $e^{i'}(e_{j'}) = \delta^{i'}{}_{j'}$). Since any covector $\alpha \in V^*$ expands in $(e^j)_{j=1,\dots,n}$ as $\alpha = \alpha(e_j)e^j$, the components of $e^{i'}$ with respect to $(e^j)_{j=1,\dots,n}$ are
+
+$$e^{i'}(e_j) = e^{i'}(A^{k'}{}_j e_{k'}) = A^{k'}{}_j e^{i'}(e_{k'}) = A^{k'}{}_j \delta^{i'}{}_{k'} = A^{i'}{}_j,$$
+
+that is,
+
+$$e^{i'} = A^{i'}{}_j e^j.$$
+
+Likewise, interchanging primed and unprimed indices gives
+
+$$e^i = A^i{}_{j'} e^{j'}.$$
+
+Thus, the $n \times n$ matrix which converts one set of basis vectors/covectors to another, and the $n \times n$ matrix which goes the other way, are as expected, inverses. And vectors and covectors transform as inverses, again, as expected, since vectors and covectors act on each other to return a scalar. Notice that $A^j{}_{i'}$ and $A^{j'}{}_i$ are not to be interpreted as the components of a tensor in a single basis, as their two indices refer to two different bases (they are change-of-basis matrices).
+
+Components (the scalar components) of tensors transform as a combination of these two. An arbitrary $(p, q)$-tensor $T$ with $p$ contravariant (upper) indices and $q$ covariant (lower) indices gives
+
+$$T^{j'_1 \cdots j'_p}{}_{i'_1 \cdots i'_q} = A^{j'_1}{}_{l_1} \cdots A^{j'_p}{}_{l_p} A^{k_1}{}_{i'_1} \cdots A^{k_q}{}_{i'_q}\, T^{l_1 \cdots l_p}{}_{k_1 \cdots k_q}.$$
+
+Every lower (covariant) index brings in one factor of $A^k{}_{i'}$ (transforming identically to the basis vectors $e_{i'} = A^k{}_{i'} e_k$), and every upper (contravariant) index brings in one factor of the inverse matrix $A^{j'}{}_l$ (transforming identically to the dual basis $e^{j'} = A^{j'}{}_l e^l$).
+
+Now let's look at bridging this back to matrix algebra. Let $P = [I_V]_{\mathcal{B}'\mathcal{B}}$ be the $n \times n$ change-of-basis matrix whose $(j, i')$-entry is $P^j{}_{i'} = A^j{}_{i'}$ (so the $i'$-th column of $P$ holds the $\mathcal{B}$-coordinates of $e_{i'}$). Then $P^{-1} = [I_V]_{\mathcal{B}\mathcal{B}'}$ has $(j', i)$-entry $(P^{-1})^{j'}{}_i = A^{j'}{}_i$. With the universal convention upper index = row, lower index = column, every tensor transformation translates directly into a standard matrix operation:
+
+| Object | Index Transformation Law | Matrix Form | Matrix Relation |
+| --- | --- | --- | --- |
+| Vector components $v^i$ | $v^{i'} = A^{i'}{}_j v^j$ | $[v]_{\mathcal{B}'} = P^{-1}[v]_{\mathcal{B}}$ | Contravariant column |
+| Covector components $\alpha_i$ | $\alpha_{i'} = A^j{}_{i'} \alpha_j$ | $[\alpha]_{\mathcal{B}'}^T = [\alpha]_{\mathcal{B}}^T P$ | Covariant row |
+| $(1, 1)$-tensor $T^j{}_i$ | $T^{j'}{}_{i'} = A^{j'}{}_l T^l{}_k A^k{}_{i'}$ | $T' = P^{-1} T P$ | **Similarity** |
+| $(0, 2)$-tensor $g_{ij}$ | $g_{i'j'} = A^k{}_{i'} A^l{}_{j'} g_{kl}$ | $G' = P^T G P$ | **Congruence** |
+| $(2, 0)$-tensor $S^{ij}$ | $S^{i'j'} = A^{i'}{}_k A^{j'}{}_l S^{kl}$ | $S' = P^{-1} S (P^{-1})^T$ | Inverse congruence |
+
+Note that if a tensor takes two input vectors, as we saw earlier, we write this as a matrix, but this is different from the matrix that takes an input vector and covector. This is why the covector transforms with the inverse of what a vector transforms through, but a $(0,2)$-tensor, for example, transforms via the change of basis matrix $P$ and its transpose (and a $(2,0)$-tensor via $P^{-1}$ and its transpose) (which takes care of the little "adjustment" we made of writing the column vectors as row vectors in our matrix representation).
+
+#### Link to Differential Geometry and the Chain Rule
+
+On a smooth manifold with overlapping coordinate charts $(x^1, \dots, x^n)$ and $(x^{1'}, \dots, x^{n'})$, the coordinate tangent bases $\partial_i = \frac{\partial}{\partial x^i}$ and $\partial_{i'} = \frac{\partial}{\partial x^{i'}}$ satisfy the chain rule $\partial_{i'} = \frac{\partial x^j}{\partial x^{i'}} \partial_j$, while coordinate $1$-forms satisfy $dx^{i'} = \frac{\partial x^{i'}}{\partial x^j} dx^j$. Comparing with $e_{i'} = A^j{}_{i'} e_j$ and $e^{i'} = A^{i'}{}_j e^j$ gives the exact identification
+
+$$A^j{}_{i'} = \frac{\partial x^j}{\partial x^{i'}}, \qquad A^{j'}{}_i = \frac{\partial x^{j'}}{\partial x^i}.$$
+
+So the change-of-basis matrices of tensor algebra are the Jacobians of a coordinate change, which is how tensors transform in [Maths 1](maths_1_differential_geometry.md).
+
+#### Active & Passive Transformations
+
+In the active case, one considers the coordinate system (basis) fixed and interprets the matrix $A$ as mapping the physical vector $r$ to a new physical vector $r'$, where the components of both vectors are expressed in the same coordinate system. In the passive case (which is what we encountered so far), the physical vector does not change, but the basis does, so one interprets the nonsingular matrix $A$ as taking the components $r$ of the vector in the old coordinate system and returning the components $r'$ of the same physical vector in the new (primed) coordinate system. Note that when $A$ is interpreted actively, it corresponds to the opposite (inverse) geometric transformation to that of the passive case. This dovetails with the fact that components and basis vectors transform oppositely.
+
+More formally, let $\mathcal{B} = (e_i)_{i=1,\dots,n}$ and $\mathcal{B}' = (e_{i'})_{i'=1,\dots,n}$ be two ordered bases of an $n$-dimensional vector space $V$ related by $e_{i'} = A^j{}_{i'}e_j$ and $e_i = A^{j'}{}_i e_{j'}$, and let $A = [I_V]_{\mathcal{B}\mathcal{B}'}$ be the nonsingular $n \times n$ matrix whose $(j', i)$-entry is $A^{j'}{}_i$ (so that $A$ transforms vector components via $[v]_{\mathcal{B}'} = A[v]_{\mathcal{B}}$). Now define the invertible linear operator $U: V \to V$ by mapping each primed basis vector to the corresponding unprimed basis vector: $U(e_{i'}) = e_i$ for $i = 1, \dots, n$ (where $i'$ and $i$ share the same numerical index).
+
+Writing the coordinate matrix $[U]_{\mathcal{B}}$ of $U$ with respect to $\mathcal{B}$, you can verify (since $U(e_k) = A^{j'}{}_k U(e_{j'}) = A^{j'}{}_k e_j$, hence $[U]_{\mathcal{B}} = A$) that
+
+$$[e_i]_{\mathcal{B}} = [U(e_{i'})]_{\mathcal{B}} = [U]_{\mathcal{B}}[e_{i'}]_{\mathcal{B}} = A[e_{i'}]_{\mathcal{B}},$$
+
+which should be compared to the component transformation law
+
+$$[v]_{\mathcal{B}'} = A[v]_{\mathcal{B}}.$$
+
+The relation $[e_i]_{\mathcal{B}} = A[e_{i'}]_{\mathcal{B}}$ is called an active transformation, since the operator $U$ (represented in $\mathcal{B}$ by the matrix $A$) changes one physical vector into another, namely $e_{i'}$ into $e_i$. Note that in $[e_i]_{\mathcal{B}} = A[e_{i'}]_{\mathcal{B}}$, all vectors are expressed in the same basis $\mathcal{B}$. The relation $[v]_{\mathcal{B}'} = A[v]_{\mathcal{B}}$, on the other hand, is called a passive transformation, since we use the matrix $A$ not to change the physical vector $v$, but rather to change the basis to which $v$ is referred, thereby changing its components from $[v]_{\mathcal{B}}$ to $[v]_{\mathcal{B}'}$.
+
+**Example: Concrete 2D Rotation Check & Why Active and Passive Are Opposite**: Let $\mathcal{B} = (e_1, e_2)$ be the standard basis of $\mathbb{R}^2$, and obtain $\mathcal{B}' = (e_{1'}, e_{2'})$ by rotating the axes counterclockwise by $\theta$:
+
+$$e_{1'} = \cos\theta\,e_1 + \sin\theta\,e_2, \qquad e_{2'} = -\sin\theta\,e_1 + \cos\theta\,e_2.$$
+
+Then $[A^j{}_{i'}] = R(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$, so its inverse is
+
+$$A = [A^{j'}{}_i] = R(-\theta) = \begin{pmatrix}\cos\theta & \sin\theta \\ -\sin\theta & \cos\theta\end{pmatrix}.$$
+
+-   **Passively**: Rotating the axes counterclockwise by $+\theta$ transforms the components of a fixed vector $v$ by $[v]_{\mathcal{B}'} = R(-\theta)[v]_{\mathcal{B}}$ (e.g., $v = e_1$ now lies at angle $-\theta$ from $e_{1'}$).
+-   **Actively**: The exact same matrix $A = R(-\theta)$ represents $U(e_{i'}) = e_i$, which rotates physical vectors clockwise by $\theta$ (that is, by $-\theta$ counterclockwise) in the fixed basis $\mathcal{B}$.
+
+**Active vs. Passive Comparison for Vectors, Bases, and Linear Operators**: Note that in the notation of our earlier change-of-basis section ($P = [I_V]_{\mathcal{B}'\mathcal{B}}$), the matrix $A = [I_V]_{\mathcal{B}\mathcal{B}'}$ here equals $P^{-1}$:
+
+| Feature | Passive View ($\mathcal{B} \to \mathcal{B}'$) | Active View ($v \mapsto Uv$ in fixed $\mathcal{B}$) |
+| --- | --- | --- |
+| **Physical vector $v$** | Unchanged | Moves to $v' = Uv$ |
+| **Basis** | Changes $e_i \to e_{i'}$ ($[e_{i'}]_{\mathcal{B}} = A^{-1}[e_i]_{\mathcal{B}}$) | Fixed at $\mathcal{B}$ |
+| **Coordinate equation** | $[v]_{\mathcal{B}'} = A[v]_{\mathcal{B}}$ | $[v']_{\mathcal{B}} = A[v]_{\mathcal{B}}$ |
+| **Operator $T$** | Same operator $T$, new matrix $[T]_{\mathcal{B}'} = A[T]_{\mathcal{B}}A^{-1}$ | New operator $T' = UTU^{-1}$, matrix $[T']_{\mathcal{B}} = A[T]_{\mathcal{B}}A^{-1}$ |
+| **Invertibility of $A$** | Required ($A \in GL_n(\mathbb{F})$) | Optional in general (required for symmetries) |
+
+Notice why the similarity law $T \mapsto ATA^{-1}$ looks identical in both views: in the active view, $T' = UTU^{-1}$ is defined so that acting with $T'$ on the moved vector $Uv$ produces the moved output $U(Tv)$, i.e., $T'(Uv) = U(Tv)$.
+
+#### Physics Connections (Quantum Pictures and Lorentz Boosts)
+**Quantum mechanics (Schrödinger vs. Heisenberg pictures)**: Evolving a physical state forward in time via $\vert{}\psi(t)\rangle = U(t)\vert{}\psi(0)\rangle$ while keeping observable operators $\hat{O}$ fixed is the **active** (Schrödinger) viewpoint. Keeping $\vert{}\psi(0)\rangle$ fixed while evolving observables via $\hat{O}_H(t) = U^\dagger(t)\hat{O}U(t)$ (equivalently, evolving the eigenbasis of each observable by $U^\dagger(t)$, the inverse transformation) is the **passive** (Heisenberg) viewpoint. Both yield identical expectation values $\langle\psi(t)\vert{}\hat{O}\vert{}\psi(t)\rangle = \langle\psi(0)\vert{}\hat{O}_H(t)\vert{}\psi(0)\rangle$.
+
+**Special relativity**: Actively accelerating (boosting) a physical system to velocity $+v$ along the $x$-axis produces the exact same Lorentz matrix equation $x'^\mu = \Lambda^\mu{}_\nu x^\nu$ as passively boosting the observer's inertial frame to velocity $-v$ along the $x$-axis.
+
+### Symmetric and Antisymmetric Tensors
+
+Given a finite-dimensional vector space $V$ over a field $\mathbb{F}$ ($\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$, or any field with $\operatorname{char}(\mathbb{F}) \neq 2$), there are two subspaces of $T^0_r(V) = (V^*)^{\otimes r}$ and $T^r_0(V) = V^{\otimes r}$ of particular interest: the symmetric and antisymmetric tensors. Following our earlier convention, a $(p, q)$-tensor takes $p$ covectors and $q$ vectors as inputs.
+
+For $r \ge 2$, a symmetric $(0, r)$-tensor is a $(0, r)$-tensor $T \in T^0_r(V)$ whose value is unaffected by the interchange (transposition) of any two of its vector arguments; that is,
+
+$$T(v_1, \dots, v_i, \dots, v_j, \dots, v_r) = T(v_1, \dots, v_j, \dots, v_i, \dots, v_r)$$
+
+for all $v_1, \dots, v_r \in V$ and all $1 \le i, j \le r$. Symmetric $(r, 0)$-tensors in $T^r_0(V)$ (acting on $r$ covectors) are defined similarly. (For $r = 0, 1$, every tensor is trivially symmetric.) You can easily check that the symmetric $(0, r)$-tensors and symmetric $(r, 0)$-tensors each form linear subspaces of $T^0_r(V)$ and $T^r_0(V)$, respectively.
+
+Also note that it is meaningless to say that a linear operator is "symmetric," since a linear operator is a $(1, 1)$-tensor $T: V^* \times V \to \mathbb{F}$ whose two arguments belong to different spaces ($V^*$ and $V$), so there is no way of transposing them.
+
+Under a change of basis $P$, the component matrix $A$ of a $(1,1)$-tensor (a linear operator) transforms by similarity: $A' = P^{-1} A P.$ If $A$ happens to be symmetric ($A^T = A$) in one basis, taking the transpose of $A'$ gives:
+
+$$(A')^T = (P^{-1} A P)^T = P^T A^T (P^{-1})^T = P^T A (P^T)^{-1}.$$
+
+In general, $P^T A (P^T)^{-1} \neq P^{-1} A P$, so $A'$ is not symmetric in the new basis.
+
+If we have a metric $g$ however, to raise and lower indices, then we can speak of symmetry by lowering an index to turn our linear operator into a $(0, 2)$-tensor (or raising an index to form a $(2, 0)$-tensor), in which case symmetry of the lowered tensor ($T_{ij} = g_{ik}T^k{}_j = T_{ji}$) is equivalent to the operator being self-adjoint with respect to $g$.
+
+By contrast, for a $(0,2)$-tensor $G: V \times V \to \mathbb{F}$, symmetry is an intrinsic, basis-independent property: $G(u, v) = G(v, u)$ for all $u, v \in V$. Under a change of basis with invertible transition matrix $P$, the component matrix of a $(0,2)$-tensor transforms by congruence: $G' = P^T G P.$
+
+If $G$ is symmetric ($G^T = G$), then the new matrix $G'$ is automatically symmetric:
+
+$$(G')^T = (P^T G P)^T = P^T G^T P = P^T G P = G'.$$
+
+Thus, symmetry of a $(0,2)$-tensor's matrix holds in every basis.
+
+Now we turn to antisymmetric tensors. For $r \ge 2$, an antisymmetric (or alternating, since $\operatorname{char}(\mathbb{F}) \neq 2$) $(0, r)$-tensor is a $(0, r)$-tensor $T \in T^0_r(V)$ whose value changes sign under the transposition of any two of its arguments, i.e.,
+
+$$T(v_1, \dots, v_i, \dots, v_j, \dots, v_r) = -T(v_1, \dots, v_j, \dots, v_i, \dots, v_r)$$
+
+for all $v_1, \dots, v_r \in V$ and all $i \neq j$. Again, antisymmetric $(r, 0)$-tensors in $T^r_0(V)$ are defined similarly, and both sets form vector subspaces, denoted $\Lambda^r V^* \subseteq T^0_r(V)$ and $\Lambda^r V \subseteq T^r_0(V)$ (with the conventions $\Lambda^0 V^* = \Lambda^0 V = \mathbb{F}$, $\Lambda^1 V^* = V^*$, and $\Lambda^1 V = V$).
+
+The following properties of antisymmetric $(0, r)$-tensors follow directly from the sign-change definition (with identical statements holding for $\Lambda^r V$):
+
+-   $T(v_1, \dots, v_r) = 0$ if $v_i = v_j$ for any $i \neq j$.
+-   $T(v_1, \dots, v_r) = 0$ if $\{v_1, \dots, v_r\}$ is linearly dependent.
+-   If $\dim V = n$, then for $r > n$ the only tensor in $\Lambda^r V^*$ (and likewise in $\Lambda^r V$) is the zero tensor: $\Lambda^r V^* = \{0\}$ and $\Lambda^r V = \{0\}$.
+
+An important operation on antisymmetric tensors is the wedge (exterior) product, which we met briefly in [Properties of Determinants](#properties-of-determinants) and will use in [differential geometry](maths_1_differential_geometry.md#2-forms).
+
+#### Characteristic $2$ Distinction
+
+As we saw for determinants in [Properties of Determinants](#properties-of-determinants), over $\mathbb{F}_2$, $-1 = +1$, so the condition $T(v_2, v_1) = -T(v_1, v_2)$ is identical to symmetry $T(v_2, v_1) = T(v_1, v_2)$ and fails to force $T(v, v) = 0$ (e.g., $T(v, w) = v_1 w_1$ is symmetric/antisymmetric over $\mathbb{F}_2$ with $T(e_1, e_1) = 1 \neq 0$). That is why algebra over arbitrary fields defines exterior powers directly via the alternating condition $T(v_1, \dots, v_r) = 0$ whenever $v_i = v_j$ ($i \neq j$), which implies antisymmetry in every characteristic (expanding $0 = T(u + v, u + v) = T(u, u) + T(u, v) + T(v, u) + T(v, v) = T(u, v) + T(v, u)$) and is strictly stronger in characteristic $2$.
+
+#### Mixed-Symmetry Tensors
+For rank $r = 2$, every tensor can be completely broken down into a totally symmetric part and a totally antisymmetric part, with nothing left over. Starting at rank $r = 3$, that stops working: there are non-zero tensors whose totally symmetric part is $0$ and whose totally antisymmetric part is $0$.
+
+For a rank-$r$ covariant tensor $T_{i_1 \dots i_r}$ in an $n$-dimensional space, each index runs from $1$ to $n$. The full tensor space $T^0_r(V)$ where every index is chosen independently, gives $n^r$ independent components.
+
+Now consider the totally antisymmetric space $\Lambda^r V^*$ within this full space. Here, swapping any two indices flips the sign, which means any component with a repeated index is $0$, and reordering distinct indices only changes the sign. We only need to choose $r$ distinct indices without regard to order: $\binom{n}{r}$.
+
+Now consider the totally symmetric space $\operatorname{Sym}^r V^*$ of symmetric $(0, r)$-tensors. Reordering indices does not change the component, and repeated indices are allowed. Counting unordered choices of $r$ indices from $n$ with repetition (stars and bars) gives $\binom{n+r-1}{r}$.
+
+So we have
+
+$$\dim(\Lambda^r V^*) = \binom{n}{r}, \qquad \dim(\operatorname{Sym}^r V^*) = \binom{n + r - 1}{r}, \qquad \dim(T^0_r(V)) = n^r.$$
+
+For $r = 2$: $\binom{n}{2} + \binom{n+1}{2} = \frac{n(n-1)}{2} + \frac{n(n+1)}{2} = n^2$, so every $(0, 2)$-tensor decomposes uniquely as a sum of a symmetric and an antisymmetric part:
+
+$$T_{ij} = \frac{1}{2}(T_{ij} + T_{ji}) + \frac{1}{2}(T_{ij} - T_{ji})$$
+
+i.e., $T^0_2(V) = \operatorname{Sym}^2(V^*) \oplus \Lambda^2(V^*)$.
+
+For $r \ge 3$ and $n \ge 2$: $\binom{n}{r} + \binom{n+r-1}{r} < n^r$ strictly. Thus, for valence $3$ and higher, symmetric and antisymmetric tensors no longer span the full tensor space; the remaining components are mixed-symmetry tensors (classified by irreducible representations of $S_r$ / Young tableaux; a prominent physics example is the Riemann curvature tensor $R_{ijkl}$ in general relativity).
 
 ## Sets, Operations & Relations
 
