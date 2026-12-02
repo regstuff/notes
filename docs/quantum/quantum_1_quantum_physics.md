@@ -189,6 +189,57 @@ Also, unambiguously distinguishable states are represented by orthogonal kets.
 
 **Aside 2:** Don't forget to ensure that all probabilities sum to 1. Keep all superpositions normalized. 
 
+#### Superposition and Degrees of Freedom
+A two-state quantum system (such as a spin-1/2 particle or a qubit) is described in a 2-dimensional complex Hilbert space $\mathcal{H} \cong \mathbb{C}^2$ spanned by an orthonormal basis $\{\vert{}0\rangle, \vert{}1\rangle\}$. A general linear superposition of these two basis states is:
+
+$$\vert{}\psi\rangle = \alpha\vert{}0\rangle + \beta\vert{}1\rangle$$
+
+where $\alpha, \beta \in \mathbb{C}$ are complex probability amplitudes.
+
+Each complex amplitude can be written in Cartesian form ($\alpha = a_1 + ia_2$, $\beta = b_1 + ib_2$) or polar form ($\alpha = r_\alpha e^{i\phi_\alpha}$, $\beta = r_\beta e^{i\phi_\beta}$), where $a_1, a_2, b_1, b_2, r_\alpha, r_\beta, \phi_\alpha, \phi_\beta \in \mathbb{R}$.
+
+Because $\alpha$ requires 2 real parameters and $\beta$ requires 2 real parameters, an arbitrary vector in $\mathbb{C}^2$ appears to have 4 real degrees of freedom.
+
+However, in quantum mechanics, physical states correspond not to individual vectors, but to rays—equivalence classes of non-zero vectors that differ only by a non-zero complex scalar multiple:
+
+$$\vert{}\psi\rangle \sim c\vert{}\psi\rangle \quad \text{for any } c \in \mathbb{C} \setminus \{0\}$$
+
+Scaling a state vector by $c$ leaves all physical predictions unchanged. For any observable $\hat{A}$, the expectation value is invariant under scaling:
+
+$$\frac{\langle c\psi\vert{}\hat{A}\vert{}c\psi\rangle}{\langle c\psi\vert{}c\psi\rangle} = \frac{\vert{}c\vert{}^2\langle\psi\vert{}\hat{A}\vert{}\psi\rangle}{\vert{}c\vert{}^2\langle\psi\vert{}\psi\rangle} = \frac{\langle\psi\vert{}\hat{A}\vert{}\psi\rangle}{\langle\psi\vert{}\psi\rangle}$$
+
+Does that remind you of projective geometry?!
+
+Now assuming $\alpha \neq 0$, factor $\alpha$ out of the superposition:
+
+$$\vert{}\psi\rangle = \alpha\left(\vert{}0\rangle + \frac{\beta}{\alpha}\vert{}1\rangle\right)$$
+
+Because $\alpha$ is a non-zero complex scalar, the ray equivalence $\vert{}\psi\rangle \sim c\vert{}\psi\rangle$ allows dropping the overall factor of $\alpha$:
+
+$$\vert{}\psi\rangle \sim \vert{}0\rangle + \frac{\beta}{\alpha}\vert{}1\rangle$$
+
+Define the single complex ratio:
+
+$$z = \frac{\beta}{\alpha} \in \mathbb{C}$$
+
+The physical state is completely specified by $z$:
+
+$$\vert{}\psi\rangle \sim \vert{}0\rangle + z\vert{}1\rangle$$
+
+Since $z$ is a single complex number ($z = x + iy$ with $x, y \in \mathbb{R}$, or $z = re^{i\phi}$), the two-state system has only 2 real degrees of freedom.
+
+The same reduction from 4 to 2 real degrees of freedom can be separated into the magnitude and phase of the complex scalar $c = \vert{}c\vert{}e^{i\gamma}$:
+
+**Normalization (removes 1 DOF):** Enforcing $\langle\psi\vert{}\psi\rangle = \vert{}\alpha\vert{}^2 + \vert{}\beta\vert{}^2 = 1$ fixes $\vert{}c\vert{}$, restricting the vector to the unit 3-sphere $S^3 \subset \mathbb{C}^2$.
+    
+**Global phase invariance (removes 1 DOF):** Multiplying by a unit-modulus phase $e^{i\gamma}$ has no observable effect, eliminating $\gamma$.
+    
+Parameterizing the remaining 2 real degrees of freedom by spherical angles $\theta \in [0, \pi]$ and $\phi \in [0, 2\pi)$ gives the standard Bloch sphere representation:
+
+$$\vert{}\psi\rangle = \cos\left(\frac{\theta}{2}\right)\vert{}0\rangle + e^{i\phi}\sin\left(\frac{\theta}{2}\right)\vert{}1\rangle$$
+
+Comparing this with the ratio form yields $z = \frac{\beta}{\alpha} = e^{i\phi}\tan\left(\frac{\theta}{2}\right)$, which is the stereographic projection of the Bloch sphere onto the complex plane.
+
 ### How General POVMs Help
 
 Taking the example from earlier, let us say we are given a state that is either $\vert{}1\rangle$ (spin down along z) or $\vert{}+\rangle$ (spin up along x). These are not orthonormal, so we cannot measure or distinguish between the two with certainty. 
