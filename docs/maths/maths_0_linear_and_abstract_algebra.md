@@ -1694,7 +1694,7 @@ For an $n \times n$ matrix $A$ with eigenvalues $\lambda_1, \dots, \lambda_n \in
 
 In many physical problems, reducing a square matrix $A$ to the simplest possible form, especially a diagonal form, by what is called a similarity transformation can greatly simplify the process of solving or understanding the equations.
 
-Two $n \times n$ matrices $A$ and $B$ are said to be similar whenever there exists a nonsingular matrix $P$ such that $P^{-1}AP = B$. The product $P^{-1}AP$ is called a similarity transformation of $A$. A matrix is said to be diagonalizable when it is similar to some diagonal matrix $D$.
+Two $n \times n$ matrices $A$ and $B$ are said to be similar whenever there exists a nonsingular matrix $P$ such that $P^{-1}AP = B$. The product $P^{-1}AP$ is called a similarity transformation of $A$. It is also called conjugation. A matrix is said to be diagonalizable when it is similar to some diagonal matrix $D$.
 
 Eigenvalues (together with their algebraic and geometric multiplicities), and thus the trace and determinant, are invariant under similarity, i.e., they are the same for $A$ and $B$ above.
 
@@ -2775,6 +2775,18 @@ $$(G')^T = (P^T G P)^T = P^T G^T P = P^T G P = G'.$$
 
 Thus, symmetry of a $(0,2)$-tensor's matrix holds in every basis.
 
+A quick terminology clarification: $P^T A P$ is called a congruence transformation (or conjunctive / $*$-congruence $P^* A P$ over $\mathbb{C}$).)
+
+With similarity ($P^{-1} A P$), you are transforming an operator $V \to V$: you convert the input into the old basis ($P$), apply $A$, and convert the output back into the new basis ($P^{-1}$).
+
+With congruence ($P^T A P$), you are transforming a bilinear form $B: V \times V \to \mathbb{F}$ (or equivalently, a map $V \to V^*$). In coordinates, $B(u, v) = u^T A v$. When you change basis via $u = P u'$ and $v = P v'$, both inputs are converted into the old basis, and because the output is a scalar, there is no output vector to convert back:
+
+$$u^T A v = (P u')^T A (P v') = (u')^T (P^T A P) v'.$$
+
+Because $P^T \neq P^{-1}$ in general, congruence does not preserve eigenvalues. Instead, for symmetric matrices, what it preserves is signature (the exact number of positive, negative, and zero eigenvalues), which is what we saw as Sylvester's Law of Inertia.
+
+This means congruence lets you strip away arbitrary scaling and shearing to reduce any real symmetric matrix to a canonical diagonal matrix containing only $+1$, $-1$, and $0$ on the diagonal (e.g., reducing a general curved-spacetime metric $g_{\mu\nu}$ at a point to the flat Minkowski metric $\eta = \operatorname{diag}(-1, 1, 1, 1)$).
+
 Now we turn to antisymmetric tensors. For $r \ge 2$, an antisymmetric (or alternating, since $\operatorname{char}(\mathbb{F}) \neq 2$) $(0, r)$-tensor is a $(0, r)$-tensor $T \in T^0_r(V)$ whose value changes sign under the transposition of any two of its arguments, i.e.,
 
 $$T(v_1, \dots, v_i, \dots, v_j, \dots, v_r) = -T(v_1, \dots, v_j, \dots, v_i, \dots, v_r)$$
@@ -2794,15 +2806,38 @@ An important operation on antisymmetric tensors is the wedge (exterior) product,
 As we saw for determinants in [Properties of Determinants](#properties-of-determinants), over $\mathbb{F}_2$, $-1 = +1$, so the condition $T(v_2, v_1) = -T(v_1, v_2)$ is identical to symmetry $T(v_2, v_1) = T(v_1, v_2)$ and fails to force $T(v, v) = 0$ (e.g., $T(v, w) = v_1 w_1$ is symmetric/antisymmetric over $\mathbb{F}_2$ with $T(e_1, e_1) = 1 \neq 0$). That is why algebra over arbitrary fields defines exterior powers directly via the alternating condition $T(v_1, \dots, v_r) = 0$ whenever $v_i = v_j$ ($i \neq j$), which implies antisymmetry in every characteristic (expanding $0 = T(u + v, u + v) = T(u, u) + T(u, v) + T(v, u) + T(v, v) = T(u, v) + T(v, u)$) and is strictly stronger in characteristic $2$.
 
 #### Mixed-Symmetry Tensors
-For rank $r = 2$, every tensor can be completely broken down into a totally symmetric part and a totally antisymmetric part, with nothing left over. Starting at rank $r = 3$, that stops working: there are non-zero tensors whose totally symmetric part is $0$ and whose totally antisymmetric part is $0$.
+Note that a symmetric or antisymmetric tensor requires that we should be able to swap any of the input slots. So as we saw, if some slots are of a different input type, this rule breaks down. Even when all slots are of the same type, this law can break down because the tensor may not be symmetric or antisymmetric when we swap any two slots. It may only be (anti)symmetric when we swap some particular slots with each other. In such cases, the tensor is called mixed-symmetric. Obviosuly, a rank-$2$ tensor can be fully (anti)symmetric but it can never be mixed-symmetric because it only has 2 slots. But once rank $\gt 2$, the situation is different.
 
-For a rank-$r$ covariant tensor $T_{i_1 \dots i_r}$ in an $n$-dimensional space, each index runs from $1$ to $n$. The full tensor space $T^0_r(V)$ where every index is chosen independently, gives $n^r$ independent components.
+For a rank-$r$ covariant tensor $T_{i_1 \dots i_r}$ in an $n$-dimensional space, each of the $r$ slots can take any value from $1$ to $n$, there are $n^r$ total components, and all $n^r$ can be chosen independently.
 
-Now consider the totally antisymmetric space $\Lambda^r V^*$ within this full space. Here, swapping any two indices flips the sign, which means any component with a repeated index is $0$, and reordering distinct indices only changes the sign. We only need to choose $r$ distinct indices without regard to order: $\binom{n}{r}$.
+Now if we want the tensor to be totally antisymmetric, it means no two slots can have the same input index. Thus, the number of ways in which we can create a totally antisymmetric tensor is to choose any of the $r$ dimensions out of the $n$ and place them in the $r$ input slots, which can be done in $\binom{n}{r}$ ways.
 
-Now consider the totally symmetric space $\operatorname{Sym}^r V^*$ of symmetric $(0, r)$-tensors. Reordering indices does not change the component, and repeated indices are allowed. Counting unordered choices of $r$ indices from $n$ with repetition (stars and bars) gives $\binom{n+r-1}{r}$.
+Similarly for a totally symmetric tensor, indices can repeate and the order of the indexes does not matter. There are two equivalent ways to count this out. 
 
-So we have
+**Method A: Reducing directly to the antisymmetric count:** In the antisymmetric case, you needed strictly increasing indices ($1 \le j_1 < j_2 < \dots < j_r \le n$), which gave $\binom{n}{r}$.
+
+Take any weakly increasing sequence $1 \le i_1 \le i_2 \le \dots \le i_r \le n$ and shift each index upward to force strict separation:
+
+$$j_1 = i_1, \quad j_2 = i_2 + 1, \quad j_3 = i_3 + 2, \quad \dots, \quad j_r = i_r + (r - 1).$$
+
+Now the shifted indices are guaranteed to be **distinct** and strictly increasing, with a maximum possible value of $n + r - 1$:
+
+$$1 \le j_1 < j_2 < \dots < j_r \le n + r - 1.$$
+
+This map is a one-to-one correspondence. Counting weakly increasing choices from $\{1, \dots, n\}$ is therefore identical to choosing $r$ **distinct** numbers from $\{1, \dots, n+r-1\}$, which is $\binom{n+r-1}{r}$.
+
+**Method B: Stars and bars:** Instead of listing which index goes in each slot, just count _how many times_ each of the $n$ index values appears across the $r$ slots.
+
+-   Represent the $r$ slots as $r$ identical stars ($\star$).
+    
+-   Separate the $n$ index values using $n - 1$ dividers ($\vert{}$).
+    
+
+For example, with $n = 3$ and $r = 4$, the string $\star\star\,\vert{}\,\star\,\vert{}\,\star$ means "index $1$ appears twice, index $2$ appears once, index $3$ appears once"—representing the component $T_{1123}$.
+
+There are $r + (n - 1) = n + r - 1$ total positions in the string, and choosing which $r$ positions are stars gives $\binom{n+r-1}{r}$.
+
+So we have:
 
 $$\dim(\Lambda^r V^*) = \binom{n}{r}, \qquad \dim(\operatorname{Sym}^r V^*) = \binom{n + r - 1}{r}, \qquad \dim(T^0_r(V)) = n^r.$$
 
