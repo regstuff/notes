@@ -1,5 +1,7 @@
 # Quantum Theory 1 - Quantum Physics
 
+Quantum mechanics is a linear theory. The Schrödinger equation is a linear equation that determines the time evolution of the wave function. The wave function is the dynamical variable in quantum mechanics. Note that the dynamical variaables are the minimal set of variables, which if defined for one instant of time, allow us to arrive at the trajectory over all time. For example, in classical mechanics, if you know the value of position and momentum at a moment in time, you can figure out the position of the object for all time. To see that Schrödinger equation is linear, note that both the partial derivative and the Hamiltonian operator which is essentially what makes up the Schrödinger equation, are both linear.
+
 ## States and Measurement
 
 A state (pure states for the moment) represents the current status of some property of an object, e.g. spin. For mathematical manipulation, states are represented by ket and bra vectors (single-column and single-row matrices over a complex vector space).

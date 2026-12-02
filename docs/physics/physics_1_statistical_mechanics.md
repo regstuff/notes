@@ -533,6 +533,83 @@ $$S = -\left(\frac{\partial F}{\partial T}\right)_{V,N} = Nk \left[\ln \left(\fr
 
 $$\mu = \left(\frac{\partial F}{\partial N}\right)_{T,V} = -kT \ln \left(\frac{V Z_{\text{int}}}{N v_Q}\right)$$
 
+### Examples & Gotchas
+#### Example 1
+Let's take a look at deriving the specific heat capacities, $C_P$ and $C_V$, i.e. the rate of increase in heat input with respect to the rate of increase in temperature. We start with the first law. You might be tempted to do this:  
+
+$$U = Q + W \implies dU = \delta Q + P\,dV \implies \frac{dU}{dT} = \frac{\delta Q}{dT} + P\frac{dV}{dT}$$
+
+Then apply constant volume or constant pressure constraints and get the final expression. But then you will not get the right answer, which is given by:  
+
+$$C_V = \left(\frac{\partial U}{\partial T}\right)_V, \quad C_P = \left(\frac{\partial (U + PV)}{\partial T}\right)_P = \left(\frac{\partial H}{\partial T}\right)_P$$
+
+Or maybe you are supposed to apply the chain rule:  
+
+$$U = Q + W \implies \left(\frac{\partial U}{\partial V}\right)dV + \left(\frac{\partial U}{\partial P}\right)dP = \delta Q + P\,dV$$
+
+Now for $C_V$, the first term in the LHS is zero, so we have $dU = \delta Q + P\,dV$. For $C_P$, the second term in LHS is zero so we have $\left(\frac{\partial U}{\partial V} - P\right)dV = \delta Q$  
+
+What? Where do we go from here??? So the trouble is, $U = Q + W$ is not an equation of state. A gas does not possess an amount of "heat" $Q$ or "work" $W$; those are energy transfers during a process, not state functions. You cannot start from $U = Q + W$ and differentiate it. The First Law is defined directly for changes:  
+
+$$\Delta U = Q + W \quad \text{or infinitesimally,} \quad dU = \delta Q + \delta W$$
+
+If $W$ is work done _on_ the gas, $\delta W = -P\,dV$. Thus:  
+
+$$dU = \delta Q - P\,dV \implies \delta Q = dU + P\,dV$$
+
+Because $U$ is a state function, you are free to write $U = U(P, V)$ and take its total differential. So taking the chain rule was on the right track after all:  
+
+$$dU = \left(\frac{\partial U}{\partial V}\right)_P dV + \left(\frac{\partial U}{\partial P}\right)_V dP$$
+
+Substitute this into $\delta Q = dU + P\,dV$:  
+
+$$\delta Q = \left[\left(\frac{\partial U}{\partial V}\right)_P + P\right]dV + \left(\frac{\partial U}{\partial P}\right)_V dP$$
+
+Now apply the two constraints consistently to both sides:  
+
+**Constant volume ($dV = 0$):** Every $dV$ term vanishes (including $P\,dV$, which you accidentally left in):  
+
+$$\delta Q_V = \left(\frac{\partial U}{\partial P}\right)_V dP$$
+
+Dividing by $dT$ at constant $V$ and using the chain rule gives: 
+
+$$C_V = \left(\frac{\delta Q}{dT}\right)_V = \left(\frac{\partial U}{\partial P}\right)_V \left(\frac{\partial P}{\partial T}\right)_V = \left(\frac{\partial U}{\partial T}\right)_V$$
+
+**Constant pressure ($dP = 0$):** The $dP$ term vanishes:  
+
+$$\delta Q_P = \left[\left(\frac{\partial U}{\partial V}\right)_P + P\right]dV$$
+
+Dividing by $dT$ at constant $P$ and using the chain rule gives:  
+
+$$C_P = \left(\frac{\delta Q}{dT}\right)_P = \left(\frac{\partial U}{\partial V}\right)_P \left(\frac{\partial V}{\partial T}\right)_P + P\left(\frac{\partial V}{\partial T}\right)_P = \left(\frac{\partial U}{\partial T}\right)_P + P\left(\frac{\partial V}{\partial T}\right)_P$$
+
+Since $P$ is constant, you can pull it inside the derivative:
+
+$$C_P = \left(\frac{\partial (U + PV)}{\partial T}\right)_P = \left(\frac{\partial H}{\partial T}\right)_P$$
+
+
+Note that the equation of state $f(P, V, T) = 0$ means that one variable is dependant on the other two, so any independent pair—$(T, V)$, $(T, P)$, or $(P, V)$—is a valid coordinate system for $U$. The choice of coordinates is purely strategic, depending on which partial derivatives you want to isolate. For example, you could take our above example and do this:
+
+**Write the total differential of $U(T, V)$:** Treating $U$ as a function of $T$ and $V$ gives:
+    
+$$dU = \left(\frac{\partial U}{\partial T}\right)_V dT + \left(\frac{\partial U}{\partial V}\right)_T dV$$
+    
+**Differentiate with respect to $T$ at constant $p$:** Since $V = V(T, p)$, dividing through by $dT$ while holding $p$ constant (equivalently, applying the multivariable chain rule to $U[T, V(T, p)]$) yields:
+    
+ $$\left(\frac{\partial U}{\partial T}\right)_p = \left(\frac{\partial U}{\partial T}\right)_V \left(\frac{\partial T}{\partial T}\right)_p + \left(\frac{\partial U}{\partial V}\right)_T \left(\frac{\partial V}{\partial T}\right)_p$$
+    
+Since $\left(\frac{\partial T}{\partial T}\right)_p = 1$:
+    
+$$\left(\frac{\partial U}{\partial T}\right)_p = \left(\frac{\partial U}{\partial T}\right)_V + \left(\frac{\partial U}{\partial V}\right)_T \left(\frac{\partial V}{\partial T}\right)_p$$
+    
+**Substitute into the first line:** Replacing $\left(\frac{\partial U}{\partial T}\right)_p$ in the first equation gives:
+    
+$$\left(\frac{\partial H}{\partial T}\right)_p = \left(\frac{\partial U}{\partial T}\right)_V + \left(\frac{\partial U}{\partial V}\right)_T \left(\frac{\partial V}{\partial T}\right)_p + p\left(\frac{\partial V}{\partial T}\right)_p$$
+    
+**Factor out $\left(\frac{\partial V}{\partial T}\right)_p$:** Grouping the last two terms produces the second line:
+    
+$$\left(\frac{\partial H}{\partial T}\right)_p = \left(\frac{\partial U}{\partial T}\right)_V + \left[p + \left(\frac{\partial U}{\partial V}\right)_T\right]\left(\frac{\partial V}{\partial T}\right)_p$$
+
 ## Fermi-Dirac & Bose-Einstein Distributions
 
 In the previous Boltzmann distribution, if we consider that new particles are being added to the system or exchanged with a reservoir, the relative probability of two states becomes:
