@@ -2,6 +2,37 @@
 
 Quantum mechanics is a linear theory. The Schrödinger equation is a linear equation that determines the time evolution of the wave function. The wave function is the dynamical variable in quantum mechanics. Note that the dynamical variaables are the minimal set of variables, which if defined for one instant of time, allow us to arrive at the trajectory over all time. For example, in classical mechanics, if you know the value of position and momentum at a moment in time, you can figure out the position of the object for all time. To see that Schrödinger equation is linear, note that both the partial derivative and the Hamiltonian operator which is essentially what makes up the Schrödinger equation, are both linear.
 
+## How Do We Arrive at Wave Functions in Quantum Mechanics?
+Let's talk about a free article, which will have a single momentum eigenstate i.e. a free particle has one exact momentum $p=\hbar k$ and one exact energy $E=\hbar\omega$. Functions that are not periodic have no wavelength $\lambda=2\pi/k$ and no frequency $\omega/2\pi$ to match de Broglie ($p=\hbar k$) and Planck–Einstein ($E=\hbar\omega$). Thus, we must look at periodic functions. But non-sinusoidal periodic functions contain multiple momenta and energies.Suppose you try a periodic traveling wave, such as a square wave, triangle wave, or $\cos^3(kx-\omega t)$. By Fourier's theorem, any periodic function of $\theta=kx-\omega t$ decomposes into harmonics:$$f(kx-\omega t)=\sum_{n=-\infty}^{\infty} c_n\, e^{in(kx-\omega t)}$$The $n$-th term has wavenumber $k_n=nk$ and frequency $\omega_n=n\omega$, corresponding to momentum $np$ and energy $nE$. A particle described by $f(kx-\omega t)$ therefore does not have a definite momentum $p$ or definite energy $E$—it is a superposition of infinitely many momenta.
+
+But we can arrive at this even more directly because matter-wave dispersion destroys arbitrary $f(kx-\omega t)$ shapes, meaning, for light in vacuum, $\omega=ck$ is linear in $k$, so every harmonic travels at the same speed $c$ and any shape $f(kx-\omega t)=f(k(x-ct))$ satisfies the wave equation $\partial_t^2 f=c^2\partial_x^2 f$. For a non-relativistic massive particle, the dispersion relation is quadratic:
+
+$$\omega(k)=\frac{\hbar k^2}{2m}$$
+
+Here, the $n$-th harmonic with wavenumber $nk$ must oscillate at frequency $\omega(nk)=\frac{\hbar(nk)^2}{2m}=n^2\omega$, not $n\omega$. Consequently, no function $f(kx-\omega t)$ containing more than a single $\vert{}n\vert{}=1$ harmonic can even maintain the rigid form $f(kx-\omega t)$ as time evolves.Restricting to a single $(k,\omega)$ pair leaves only the two-dimensional space spanned by $e^{i(kx-\omega t)}$ and $e^{-i(kx-\omega t)}$—equivalently, $\sin(kx-\omega t)$ and $\cos(kx-\omega t)$. That is the hidden reason textbooks only list those four.
+
+But we can arrive at this even more directly and the "even more directly" above! You do not need to assume $\psi$ is a function of $kx-\omega t$ at all. Start with a completely arbitrary complex function $\psi(x,t)$ representing a free particle of definite momentum $p=\hbar k$ and energy $E=\hbar\omega$.
+
+**Space- and time-translation invariance:** Empty space looks identical at every point and every instant, and a state of definite momentum and energy is invariant under spatial shifts $x\to x+a$ and time shifts $t\to t+\tau$. In quantum mechanics, two wavefunctions represent the exact same physical state if and only if they differ by a constant factor independent of $(x,t)$:
+
+$$\psi(x+a,t)=c(a)\psi(x,t), \qquad \psi(x,t+\tau)=d(\tau)\psi(x,t)$$
+
+**Exponentials are the only continuous solutions:** Applying two successive shifts gives $c(a_1+a_2)=c(a_1)c(a_2)$ and $d(\tau_1+\tau_2)=d(\tau_1)d(\tau_2)$. The only continuous solutions to Cauchy's exponential functional equation are $c(a)=e^{\alpha a}$ and $d(\tau)=e^{\beta \tau}$ for some complex constants $\alpha,\beta\in\mathbb{C}$. Setting $x=0$ and $t=0$ forces:
+
+$$\psi(x,t)=\psi(0,0)\,e^{\alpha x+\beta t}$$
+
+**Uniform probability density (and boundedness) forces pure imaginary exponents:** Since shifting a free particle cannot change the probability of finding it, $\vert{}\psi(x,t)\vert{}^2$ must be constant everywhere in space and time (equivalently, $\vert{}c(a)\vert{}=\vert{}d(\tau)\vert{}=1$). Writing $\alpha=\alpha_R+i\alpha_I$ gives $\vert{}e^{\alpha x}\vert{}=e^{\alpha_R x}$, which is constant (and bounded as $x\to\pm\infty$) if and only if $\alpha_R=0$. The same holds for $\beta_R=0$. Thus $\alpha=i\kappa$ and $\beta=i\Omega$ with $\kappa,\Omega\in\mathbb{R}$:
+
+$$\psi(x,t)=A\,e^{i(\kappa x+\Omega t)}$$
+
+ **Matching de Broglie, Planck, and propagation direction:** Matching spatial periodicity $\lambda=2\pi/k$ and temporal periodicity $T=2\pi/\omega$ sets $\vert{}\kappa\vert{}=k$ and $\vert{}\Omega\vert{}=\omega$. Requiring lines of constant phase ($\kappa x+\Omega t=\text{const}$) to move in the $+x$ direction as $t$ increases requires $\kappa$ and $\Omega$ to have opposite signs. Exactly two solutions survive:
+
+$$\psi(x,t)=A\,e^{i(kx-\omega t)} \qquad \text{or} \qquad \psi(x,t)=A\,e^{-i(kx-\omega t)}$$
+
+Choosing between these two is purely a sign convention for $i$ (replacing $i\to -i$ everywhere turns the Schrödinger equation $i\hbar\partial_t\psi=\hat{H}\psi$ into $-i\hbar\partial_t\psi=\hat{H}\psi$ and leaves all physical predictions unchanged).
+
+Note that the wave function for a localized particle _does_ involve a Fourier series of superpositions. But there is no contradiction, because the argument is for free particles, while the wave-packet construction is solving for a localized particle confined to some space for example.
+
 ## States and Measurement
 
 A state (pure states for the moment) represents the current status of some property of an object, e.g. spin. For mathematical manipulation, states are represented by ket and bra vectors (single-column and single-row matrices over a complex vector space).
@@ -253,6 +284,104 @@ So if the measurement shows up as $\vert{}0\rangle$, we started off with $\vert{
 The catch is the scalar multiplier $c$ of each operator, and the fact that since these two operators are not orthogonal, we need to define a new catch-all operator $I - c\vert{}0\rangle\langle0\vert{} - c\vert{}-\rangle\langle-\vert{}$ to satisfy the completeness theorem, which accounts for the indecisive outcomes. If we were to calculate the percentage of time with which we can claim an outcome with absolute certainty, it works out to $0.5(c/2 + c/2) = c/2$. 
 
 From the completeness theorem requirement (ensuring the catch-all operator remains positive semi-definite), we can calculate $c$ to be $\frac{\sqrt{2}}{1+\sqrt{2}}$. So the certainty here works out to approximately $0.29$, which is better than the $0.25$ we had earlier. The downside is we cannot determine the post-measurement state when the catch-all indecisive outcome occurs.
+
+
+## Deriving the Momentum and Energy Operators
+First, note that apart from the variables of position and time, both $k$ and $\omega$ are variables unless specified, but are related to each other by the momentum-energy relation. If we fix the momentum, then we get a wave function for that specific momentum with the values of $k$ and $\omega$ fixed. We denote such a wave function as  $\Psi_p(x,t)$, which indicates that this is wave function for a specific momentum $p$. Because $k = \frac{p}{\hbar}$ and $\omega = \frac{E}{\hbar} = \frac{p^2}{2m\hbar}$ are fixed once $p$ is chosen, the equation is really a shorthand for:
+
+$$\Psi_p(x,t) = \exp\!\left[\frac{i}{\hbar}\left(px - \frac{p^2}{2m}t\right)\right]$$
+
+Each different value of $p$ produces a different function of $(x,t)$.
+
+Similarly we have $\Psi_x$, which is the wave function at a specific position $x$ of the particle. By the uncertainty principle, knowing the exact position of the particle means the momentum becomes a plane wave $\Phi_{x_0}(p) \propto e^{-ipx_0/\hbar}$, and vice versa, knowing the exact momentum means the position becomes the plane wave above. 
+
+We now look for an operator that extracts the value of the momentum from the wave function. The operator, to be called the momentum operator, must involve a derivative with respect to $x$, as this would bring down a factor of $k$ from the exponential. More precisely, we can see that
+
+$$\frac{\hbar}{i}\frac{\partial}{\partial x}\Psi_p(x, t) = \frac{\hbar}{i}(ik)\Psi_p(x, t) = \hbar k\,\Psi_p(x, t) = p\,\Psi_p(x, t),$$
+
+where the $p$ factor in the last right-hand side is in fact the momentum of the state. We thus identify the operator $\frac{\hbar}{i}\frac{\partial}{\partial x}$ as the momentum operator $\hat{p}$:
+
+$$\hat{p} \equiv \frac{\hbar}{i}\frac{\partial}{\partial x}.$$
+
+We have verified that acting on the wave function $\Psi_p(x, t)$ describing a particle of momentum $p$, the operator $\hat{p}$ gives precisely the number $p$ times the wave function:
+
+$$\hat{p}\Psi_p = p\Psi_p.$$
+
+The hat in $\hat{p}$ tells us that this is the momentum operator, not the value of the momentum.
+
+Acting on general wave functions—that is, on general functions of $x$ and $t$—the momentum operator gives us another function of $x$ and $t$. But acting on the special wave function $\Psi_p$, it gives the number $p$ times $\Psi_p$. We say that $\Psi_p$ is an eigenstate of $\hat{p}$ with eigenvalue $p$. We also say that $\Psi_p$ is a state of definite momentum. The implication of this statement is that an ideal measurement of the momentum in the state $\Psi_p$ will always give the value $p$.
+
+This terminology is analogous to that used in matrix algebra. Matrices act by multiplication on column vectors to give new column vectors. An eigenvector of a matrix is a special column vector. The matrix acting on an eigenvector gives a number, called the eigenvalue, times the eigenvector. Operators like $\hat{p}$ are analogous to matrices, and wave functions, or states, are analogous to column vectors. The special wave functions that are eigenstates are the analogs of the special column vectors that are eigenvectors. We thus have the following correspondences:
+
+$$\begin{aligned} \text{operators} &\leftrightarrow \text{matrices} \\ \text{wave functions} &\leftrightarrow \text{column vectors} \\ \text{eigenstates} &\leftrightarrow \text{eigenvectors} \end{aligned}$$
+
+Let us now consider defining an energy operator $\hat{E}$ for the free particle. Since the energy of a free particle is given in terms of its momentum, we will find that the energy operator can be written in terms of the momentum operator. While the energy of the free-particle wave function can be extracted using a time derivative, we do not follow that approach to define the energy operator. Instead, as we will see below, we use time derivatives to find a differential equation for the wave function.
+
+Begin with the product of the energy times the wave function $\Psi_p$:
+
+$$E\Psi_p = \frac{p^2}{2m}\Psi_p = \frac{p}{2m}(p\Psi_p) = \frac{p}{2m}\frac{\hbar}{i}\frac{\partial}{\partial x}\Psi_p,$$
+
+where we used $\hat{p}\Psi_p = p\Psi_p$ to write $p\Psi_p$ as the momentum operator acting on $\Psi_p$. Since the remaining $p$ on the last expression is a constant, we can move it across the derivative until it is close to the wave function, at which point we replace it by the momentum operator:
+
+$$E\Psi_p = \frac{1}{2m}\frac{\hbar}{i}\frac{\partial}{\partial x}(p\Psi_p) = \frac{1}{2m}\frac{\hbar}{i}\frac{\partial}{\partial x}\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\Psi_p\right).$$
+
+This can be written as
+
+$$E\Psi_p = \frac{1}{2m}\hat{p}\hat{p}\Psi_p = \frac{\hat{p}^2}{2m}\Psi_p,$$
+
+which suggests the following definition of the energy operator $\hat{E}$:
+
+$$\hat{E} \equiv \frac{\hat{p}^2}{2m} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}.$$
+
+Indeed, with this definition, the preceding relation shows that
+
+$$\hat{E}\Psi_p = E\Psi_p,$$
+
+as befits the energy operator. The state $\Psi_p$ is a state of definite energy $E$, the eigenvalue of the energy operator.
+
+Let us now find a differential equation for which our de Broglie wave function is a solution. First, we note that a suitable time derivative also extracts the energy eigenvalue from $\Psi_p$. Using $\Psi_p(x, t) = e^{i(kx - \omega t)}$, we find that
+
+$$i\hbar\frac{\partial}{\partial t}\Psi_p(x, t) = i\hbar(-i\omega)\Psi_p(x, t) = \hbar\omega\,\Psi_p(x, t) = E\Psi_p(x, t).$$
+
+We can now replace the final right-hand side $E\Psi_p$ by $\hat{E}\Psi_p$, giving us a differential equation satisfied by $\Psi_p$:
+
+$$i\hbar\frac{\partial}{\partial t}\Psi_p(x, t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\Psi_p(x, t).$$
+
+Since the momentum $p$ appears only in the wave function, we are inspired by this differential equation to think of it more generally as an equation for general wave functions $\Psi(x, t)$ of a free particle:
+
+$$i\hbar\frac{\partial}{\partial t}\Psi(x, t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\Psi(x, t).$$
+
+This inspired guess is the free-particle Schrödinger equation. Schematically, using the energy operator, it can be written as
+
+$$i\hbar\frac{\partial}{\partial t}\Psi(x, t) = \hat{E}\Psi(x, t).$$
+
+It is worth rechecking that our de Broglie wave function satisfies the Schrödinger equation. Indeed, for $\Psi_p = e^{i(kx - \omega t)}$ we find that
+
+$$i\hbar(-i\omega)\Psi_p = -\frac{\hbar^2}{2m}(ik)^2\Psi_p.$$
+
+This is a solution since the $\Psi_p$ factors cancel, and all that is needed is the equality
+
+$$\hbar\omega = \frac{\hbar^2 k^2}{2m},$$
+
+which is recognized as the familiar relation $E = \frac{p^2}{2m}$, assumed to hold when writing $\Psi_p$.
+
+Note that the Schrödinger equation admits solutions that are more general than the de Broglie wave function for a particle of definite momentum and energy. This often happens in physics. Limited evidence leads to some equation that happens to contain much more physics than the unsuspecting inventor ever imagined. Since the equation we wrote is linear, any superposition of plane wave solutions with different values of $k$ is a solution. Take, for example,
+
+$$\Psi(x, t) = a_1 e^{i(k_1 x - \omega_1 t)} + a_2 e^{i(k_2 x - \omega_2 t)},$$
+
+where $a_1$ and $a_2$ are arbitrary complex numbers, and $k_1 \neq k_2$. This is a solution provided the pairs $(k_1, \omega_1)$ and $(k_2, \omega_2)$ each satisfy $\hbar\omega = \frac{\hbar^2 k^2}{2m}$. While each summand is a state of definite momentum, the total solution is not a state of definite momentum. Indeed,
+
+$$\hat{p}\Psi(x, t) = a_1 \hbar k_1 e^{i(k_1 x - \omega_1 t)} + a_2 \hbar k_2 e^{i(k_2 x - \omega_2 t)},$$
+
+and the right-hand side cannot be written as a number times $\Psi(x, t)$. The full state is not a state of definite energy either. The general solution of the free Schrödinger equation is the most general superposition of plane waves:
+
+$$\Psi(x, t) = \int_{-\infty}^{\infty} dk\,\Phi(k) e^{i(kx - \omega(k)t)},$$
+
+where $\Phi(k)$ is an arbitrary function of $k$ that controls the superposition, and we have written $\omega(k)$ to emphasize that $\omega$ is a function of the momentum, satisfying $\hbar\omega(k) = \frac{\hbar^2 k^2}{2m}$. The momentum eigenstate plane waves $\Psi_p$ are not localized in space; they are nowhere vanishing. General superpositions, as in the above expression, can be made to represent localized solutions by choosing a suitable $\Phi(k)$. In that case they are said to describe wave packets.
+
+The Schrödinger equation is a first order differential equation in time. This means that as an initial condition it suffices to know the wave function completely at some initial time $t_0$, and the Schrödinger equation then determines the wave function for all times. This can be understood very explicitly. If we know $\psi (x, t_0)$ for all $x$, then the right-hand side of the Schrödinger equation, which just involves $x$ derivatives and multiplication, can be evaluated at any point $x$. This means that at any point $x$ we know the time derivative of the wave function (left-hand side of the Schrödinger equation), and this allows us to calculate the wave function a little later.
+
+The equation is also a linear equation for complex wave functions. Therefore, given two solutions $\psi_1$ and $\psi_2$ we can form new solutions as linear combinations with complex scaling coefficients.
 
 ## State Change Via Unitary Operators
 In general, a superposition of states can be transformed into another superposition by applying a unitary operator $U(t)$. $U(t)$ is unitary means:
