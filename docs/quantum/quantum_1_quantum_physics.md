@@ -1149,64 +1149,35 @@ Eigenvectors corresponding to distinct eigenvalues are orthogonal.
 
 **Reading Order**
 
-Use Zwiebach as the primary textbook and Ballentine to deepen the theoretical foundations once you have encountered the relevant physical problems.
+Z = Zwiebach, S = Shankar, B = Ballentine, L = Littlejohn's numbered lecture notes.
 
-**Notation:** Z = Zwiebach, B = Ballentine, S = Shankar.
+| Order | Primary reading | Supplement                           | Purpose                                          |
+| ----- | --------------- | ------------------------------------ | ------------------------------------------------ |
+| 1     | **Z 6–12**      | None                                 | Develop physical and computational intuition     |
+| 2     | **Z 13–17**     | S 11                                 | General formalism and symmetry principles        |
+| 3     | **Z 18–20**     | L 19–22                              | Tensor operators and discrete symmetries         |
+| 4     | **Z 21**        | Murayama's second quantization notes | Fock space and many-particle operators           |
+| 5     | **Z 22**        | None                                 | Decoherence and open quantum systems             |
+| 6     | **Z 24–25**     | L 28, 30, 32                         | Variational applications and interacting atoms   |
+| 7     | **Z 26–28**     | None                                 | Semiclassical physics and time-dependent systems |
+| 8     | **Z 29–30**     | L 37                                 | Scattering and Green's functions                 |
+| 9     | —               | S 8                                  | Path integral formulation                        |
+| 10    | —               | B §§19.1–19.5 **or** L 40–42         | Quantized radiation and spontaneous emission     |
+| 11    | —               | L 45–48                              | Relativistic QM                                  |
+| 12    | —               | Begin QFT                            | Quantum fields and particle physics              |
 
-**Phase I — Physical and mathematical foundations**
+Skip Zwiebach Chapter 23 and skim the familiar QIT material in Chapter 18.
 
-| Order | Primary reading | Supplementary reading | Purpose |
-|---|---|---|---|
-| 1 | Z 1–2 | — | Physical origins of QM and wave-particle duality |
-| 2 | Z 3–5 | B 1.3–1.4 | Wave functions, probability currents, momentum space and infinite-dimensional operators |
-| 3 | — | **B 2–3** | Motivate quantum dynamics through postulates and spacetime symmetries |
-| 4 | Z 6–8 | B 4.3, 4.5 | Bound states, potentials, tunnelling and elementary scattering |
-| 5 | **Z 9** | B 6, if needed | Harmonic oscillator |
-| 6 | Z 10–12 | — | Three-dimensional systems, hydrogen and spin |
+## **5. What should be deferred until later?**
 
-Ballentine Chapter 3 is particularly important for motivated exposition. Reading it after encountering the Schrödinger equation allows you to understand why the theory has its particular dynamical structure.
+| Material                                                                  | Learn when studying                                          |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Bogoliubov transformations                                                | QFT and QFT in curved spacetime                              |
+| Squeezed states and time-dependent oscillators                            | Inflationary cosmology                                       |
+| Wigner functions — Ballentine Ch. 15                                      | Quantum-to-classical transitions and continuous-variable QIT |
+| Hartree–Fock, correlations and BCS pairing — Ballentine Ch. 18 or Schwabl | Neutron stars and dense matter                               |
+| Euclidean path integrals                                                  | Thermal QFT and black hole thermodynamics                    |
+| Entanglement entropy and relative entropy                                 | Quantum information and holography                           |
+| Nuclear reaction rates and resonances                                     | Nuclear astrophysics                                         |
 
-**Phase II — General structure of quantum mechanics**
-
-| Order | Primary reading | Supplementary reading | Purpose |
-|---|---|---|---|
-| 7 | Z 13–17 | B 2–3 as reference | General formalism, quantum dynamics and composite systems |
-| 8 | Z 18–20 | B 7.5–7.8 | Rotations, angular momentum and tensor operators |
-| 9 | — | **B 13** | Parity and time reversal |
-| 10 | Z 21 | **B 17** | Identical particles and second quantization |
-| 11 | Z 22 | B 8–9, selectively | Mixed states, measurement and decoherence |
-| 12 | — | B 14–15 | Classical limit and phase-space formulations |
-
-This phase is particularly relevant to particle physics, black hole entropy and the quantum-to-classical transition of cosmological perturbations.
-
-**Phase III — Physical applications and computational techniques**
-
-| Order | Primary reading | Supplementary reading | Purpose |
-|---|---|---|---|
-| 13 | Z 24 | B 11.4 | Electromagnetic interactions and gauge potentials |
-| 14 | Z 25 | B 10.6 | Perturbation theory and variational techniques |
-| 15 | Z 26 | B 14 as reference | WKB, tunnelling and semiclassical physics |
-| 16 | Z 27–28 | B 12.2–12.3, 12.6–12.7 | Transitions, decay, radiation and adiabatic evolution |
-| 17 | Z 29 | B 16.3–16.6 | Advanced scattering theory |
-
-This phase is indispensable for astrophysics. In particular, WKB, radiative transitions and scattering will recur in stellar structure, nuclear astrophysics and radiative transfer.
-
-**Phase IV — Bridge to QFT and advanced astrophysics**
-
-| Order | Reading | Purpose |
-|---|---|---|
-| 18 | **B 18** | Many-fermion systems, correlations and BCS pairing |
-| 19 | **B 19.1–19.5, 19.7–19.8** | Electromagnetic field quantization, vacuum fluctuations, coherent and squeezed states, spontaneous emission |
-| 20 | **S 8** | Introduction to path integrals |
-| 21 | **S 20** | Relativistic QM and the Dirac equation |
-| 22 | **S 21**, selectively | Advanced path integral methods |
-
-These are the most important additions beyond Zwiebach.
-
-**What you can skip or defer**
-
-- **Zwiebach Chapter 23:** Quantum computation.
-- **Ballentine Chapters 20–21:** Bell's theorem and quantum information, unless interested in his particular interpretation.
-- **Ballentine Chapters 4–6 and 10–12 in full:** Much of this overlaps with Zwiebach; only the selected sections above are necessary.
-- **Most of Shankar:** Zwiebach and Ballentine already cover the material.
-- **Advanced portions of Shankar Chapter 21:** You can revisit these while studying QFT.
+These topics are important, but they need not become prerequisites for everything else. For example, Baumann's *TASI Lectures on Inflation* explicitly develops the connection between quantum oscillators and primordial fluctuations.
