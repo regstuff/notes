@@ -1,52 +1,56 @@
 # Quantum Theory 1 - Quantum Physics
 
-The postulates of quantum mechanics regarding quantization and wave functions were arrived at based on experimental observations and deduction in roughly the following flow.  
+## How the Postulates Arose
 
-The photoelectric effect, where incident light on certain materials causes the flow of electric current in the material, was noticed to have three rather odd properties: the current did not start unless the light was above a certain threshold frequency; above this threshold, the current magnitude depended on the intensity of the light; and the maximum kinetic energy of the emitted electrons depended on the frequency of the light (not its intensity). This led Einstein to propose that light was made of quantized "particles" called photons, each carrying energy $E = h\nu = \hbar\omega$, which explained these properties of the photoelectric effect thusly:  
+The postulates of quantum mechanics regarding quantization and wave functions were arrived at based on experimental observations and deduction in roughly the following flow.
+
+The photoelectric effect, where incident light on certain materials causes the flow of electric current in the material, was noticed to have three rather odd properties: the current did not start unless the light was above a certain threshold frequency; above this threshold, the current magnitude depended on the intensity of the light; and the maximum kinetic energy of the emitted electrons depended on the frequency of the light (not its intensity). This led Einstein to propose that light was made of quantized "particles" called photons, each carrying energy $E = h\nu = \hbar\omega$, which explained these properties of the photoelectric effect thusly:
 
 **Threshold frequency:** An electron requires a minimum energy (the work function $\phi$) to escape the material. A single photon can only eject an electron if $h\nu \ge \phi$, setting a sharp threshold frequency $\nu_0 = \phi / h$.
-    
+
 **Intensity dependence:** Increasing light intensity at a fixed frequency increases the number of photons arriving per second, which ejects more electrons and increases the current magnitude.
-    
-**Frequency dependence of kinetic energy:** Any photon energy above the work function goes into the electron's maximum kinetic energy, $K_{\max} = h\nu - \phi$, which depends linearly on frequency and is independent of intensity.   
 
-Thus, light, which was seen as a wave, was now considered a particle. However, experiments such as Young's double-slit experiment showed that even when photons are passed through the double slit one by one, after enough photons have passed through the slits, one starts to see the interference patterns traditionally associated with waves. Thus, light was seen to be both wave and particle, i.e., wave-particle duality.  
+**Frequency dependence of kinetic energy:** Any photon energy above the work function goes into the electron's maximum kinetic energy, $K_{\max} = h\nu - \phi$, which depends linearly on frequency and is independent of intensity.
 
-A few years later, de Broglie conjectured that if a light wave (photon) can have momentum, why can't a particle such as an electron have a wavelength? From the relativistic 4-vector for momentum and the 4-vector for a plane wave, he derived the now-famous de Broglie equation in the following manner:  
+Thus, light, which was seen as a wave, was now considered a particle. However, later versions of Young's double-slit experiment, with light so faint that the photons pass through the slits one at a time, showed that after enough photons have passed through the slits, one starts to see the interference patterns traditionally associated with waves. Thus, light was seen to be both wave and particle, i.e., wave-particle duality.
+
+Nearly two decades later, in 1924, de Broglie conjectured that if a light wave (photon) can have momentum, why can't a particle such as an electron have a wavelength? From the relativistic 4-vector for momentum and the 4-vector for a plane wave, he derived the now-famous de Broglie equation in the following manner:
 
 In special relativity, a particle's energy $E$ and momentum $\mathbf{p}$ form the energy–momentum 4-vector:
-    
+
 $$p^\mu = \left(\frac{E}{c},\, \mathbf{p}\right)$$
-    
+
 A plane wave $\psi(\mathbf{r}, t) \propto e^{i(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ has phase $\phi = \mathbf{k}\cdot\mathbf{r} - \omega t = -k_\mu x^\mu$. Because all inertial observers must agree on the number of wave crests between two spacetime events, $\phi$ must be a Lorentz scalar, which forces the angular frequency $\omega = 2\pi\nu$ and wavevector $\mathbf{k}$ (with $\vert{}\mathbf{k}\vert{} = \frac{2\pi}{\lambda}$) to form the wave 4-vector:
-    
+
 $$k^\mu = \left(\frac{\omega}{c},\, \mathbf{k}\right)$$
-    
-The Planck–Einstein relation $E = \hbar\omega$ (which was known via experiemental observations initially) equates the time components of these two 4-vectors ($p^0 = \hbar k^0$). Because a Lorentz boost mixes time and space components, $p^0 = \hbar k^0$ can hold in all inertial frames only if the entire 4-vectors are equal:
-    
+
+The Planck–Einstein relation $E = \hbar\omega$ (which was known via experimental observations initially) equates the time components of these two 4-vectors ($p^0 = \hbar k^0$). Because a Lorentz boost mixes time and space components, $p^0 = \hbar k^0$ can hold in all inertial frames only if the entire 4-vectors are equal:
+
 $$p^\mu = \hbar k^\mu \implies \mathbf{p} = \hbar\mathbf{k}$$
-    
+
 Taking magnitudes gives $p = \hbar\left(\frac{2\pi}{\lambda}\right) = \frac{h}{\lambda}$, or: $\lambda = \frac{h}{p}$.
 
-Experiments showed that electrons can also result in diffraction patterns when passed through the double slit. If electrons interfere and diffract, their state cannot be described by a single point in space. It requires a spatially extended field—a wave function $\Psi(x,t)$—capable of passing through multiple paths and interfering with itself.
+Experiments showed that electrons can also result in diffraction patterns when passed through the double slit. If electrons interfere and diffract, their state cannot be described by a single point in space. It requires a spatially extended field, a wave function $\Psi(x,t)$, capable of passing through multiple paths and interfering with itself.
 
-Furthermore, heated gases emit light only at sharp, discrete frequencies (such as the Balmer series for hydrogen). Classical electrodynamics predicted that an orbiting electron should radiate continuously and spiral into the nucleus. But this is obviously untrue since atoms are pretty damn stable. Discrete frequencies naturally arise as the eigenvalues of standing waves (like the harmonics of a vibrating string or drumhead). This gave further backing to the wave function as a solution for the new quantized perspective. 
+Furthermore, heated gases emit light only at sharp, discrete frequencies (such as the Balmer series for hydrogen). Classical electrodynamics predicted that an orbiting electron should radiate continuously and spiral into the nucleus. But this is obviously untrue since atoms are pretty damn stable. Discrete frequencies naturally arise as the eigenvalues of standing waves (like the harmonics of a vibrating string or drumhead). This gave further backing to the wave function as a solution for the new quantized perspective.
 
-This also led to the inevitabiliyt of complex numbers in quantum mechanics. Combining $E=\hbar\omega$ and $p=\hbar k$ with the classical kinetic energy $E=p^2/(2m)$ gives:
+This also led to the inevitability of complex numbers in quantum mechanics. Combining $E=\hbar\omega$ and $p=\hbar k$ with the classical kinetic energy $E=p^2/(2m)$ gives:
 
 $$\hbar\omega=\frac{\hbar^2 k^2}{2m}$$
 
-Notice that $\omega$ is first-order, while $k$ is second-order. For a plane wave $e^{i(kx-\omega t)}$, bringing down $k^2$ requires a second spatial derivative ($\partial_x^2$), while bringing down $\omega$ requires a first time derivative ($\partial_t$). Multiplying $\partial_t\Psi$ by $i$ cancels the $-i$ from differentiating $e^{-i\omega t}$, yielding real $\omega$ and oscillatory wave solutions:
+Notice that $\omega$ appears to the first power, while $k$ appears squared. For a plane wave $e^{i(kx-\omega t)}$, bringing down $k^2$ requires a second spatial derivative ($\partial_x^2$), while bringing down $\omega$ requires a first time derivative ($\partial_t$). Multiplying $\partial_t\Psi$ by $i$ cancels the $-i$ from differentiating $e^{-i\omega t}$, yielding real $\omega$ and oscillatory wave solutions:
 
 $$i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2}$$
 
+Without the $i$, the equation $\partial_t\Psi = D\,\partial_x^2\Psi$ (with $D$ real) is the diffusion (heat) equation: a plane wave then needs $-i\omega = -Dk^2$, so $\omega = -iDk^2$ is imaginary and the solutions decay instead of oscillating.
+
 But why linearity? Linearity was postulated primarily to account for interference and intensity independence. Just as in Maxwell's equations for light, the interference pattern of electrons passing through two slits is accurately predicted by adding the waves from each slit: $\Psi=\Psi_1+\Psi_2$. If the governing equation were nonlinear, the sum of two valid solutions would generally not be a valid solution.
 
-Similarly, the interference pattern does not change shape when we lower the beam intensity—even when particles are sent one at a time. A nonlinear equation (with terms like $\vert{}\Psi\vert{}^2\Psi$) would cause the wave's behavior to depend on its amplitude, distorting the interference pattern as intensity changed.
+Similarly, the interference pattern does not change shape when we lower the beam intensity, even when particles are sent one at a time. A nonlinear equation (with terms like $\vert{}\Psi\vert{}^2\Psi$) would cause the wave's behavior to depend on its amplitude, distorting the interference pattern as intensity changed.
 
-Where did the Born Rule i.e. $\vert{}\Psi\vert{}^2$ for probability come from? Schrödinger originally hoped $\vert{}\Psi(x,t)\vert{}^2$ represented the actual physical charge density of a smeared-out electron. Experiments immediately ruled this out because while a free electron's wave function spreads out continuously in space (like a spherical wave after scattering off an atom), a detector always registers a single, localized dot—never a fraction of an electron smeared across the screen.
+Where did the Born Rule i.e. $\vert{}\Psi\vert{}^2$ for probability come from? Schrödinger originally hoped $\vert{}\Psi(x,t)\vert{}^2$ represented the actual physical charge density of a smeared-out electron. Experiments immediately ruled this out because while a free electron's wave function spreads out continuously in space (like a spherical wave after scattering off an atom), a detector always registers a single, localized dot, never a fraction of an electron smeared across the screen.
 
-There is an analogy to electromagnetic intensity. In Maxwell's theory, the intensity (energy density) of a light wave is proportional to $\vert{}\mathbf{E}\vert{}^2$. Once light was understood to consist of photons, the intensity had to be proportional to the number of photons arriving at a point—or, for a single photon, the probability of detecting it there.
+There is an analogy to electromagnetic intensity. In Maxwell's theory, the intensity (energy density) of a light wave is proportional to $\vert{}\mathbf{E}\vert{}^2$. Once light was understood to consist of photons, the intensity had to be proportional to the number of photons arriving at a point (or, for a single photon, to the probability of detecting it there).
 
 Analyzing an electron scattering off an atom, Max Born realized the outgoing spherical wave $\Psi(\mathbf{r})$ could not be a split electron. By analogy with optical intensity, he proposed that $\vert{}\Psi(\mathbf{r})\vert{}^2$ gives the probability density of detecting the whole particle at $\mathbf{r}$.
 
@@ -222,9 +226,9 @@ Because the spectral decomposition theorem states that any Hermitian operator ca
 
 **In short:**
 
--   Calculate the eigenvalues and eigenkets of the measurement operator. Project the initial state $\psi$ onto each eigenvector via $\langle x_j\vert{}\psi\rangle$, and take the squared magnitude to get the probability of the measurement collapsing to that eigenstate. Equivalently, write the initial ket as a superposition (linear combination) of the operator's eigenkets; the squared magnitudes of the components are the probabilities.
--   The corresponding eigenvalue of each eigenket will be the measured value if the state collapses to that eigenstate. The eigenvalue is also the expectation value of a measurement along that eigenstate $\langle x_i\vert{}A\vert{}x_i\rangle$ (because it is the only value associated with that component state).
--   To get the expectation value, take the weighted average of the eigenvalues.
+- Calculate the eigenvalues and eigenkets of the measurement operator. Project the initial state $\psi$ onto each eigenvector via $\langle x_j\vert{}\psi\rangle$, and take the squared magnitude to get the probability of the measurement collapsing to that eigenstate. Equivalently, write the initial ket as a superposition (linear combination) of the operator's eigenkets; the squared magnitudes of the components are the probabilities.
+- The corresponding eigenvalue of each eigenket will be the measured value if the state collapses to that eigenstate. The eigenvalue is also the expectation value of a measurement along that eigenstate $\langle x_i\vert{}A\vert{}x_i\rangle$ (because it is the only value associated with that component state).
+- To get the expectation value, take the weighted average of the eigenvalues.
 
 **Aside:** $\langle x_i\vert{}A\vert{}x_j\rangle$ is a matrix element of $A$ (a transition amplitude) and represents how much of the state $\vert{}x_j\rangle$ maps into the state $\vert{}x_i\rangle$ after the operator $A$ is applied. Note that we can also construct an operator that transforms an initial state $\vert{}\psi\rangle$ into a final state $\vert{}\phi\rangle$, given by $\vert{}\phi\rangle\langle\psi\vert{}$. To see why, simply apply this operator to $\vert{}\psi\rangle$. This yields $\vert{}\phi\rangle\langle\psi\vert{}\psi\rangle$. Assuming $\vert{}\psi\rangle$ is a normalized state, the inner product $\langle\psi\vert{}\psi\rangle$ equals $1$, leaving exactly the state $\vert{}\phi\rangle$.
 
@@ -362,7 +366,7 @@ Since the momentum $p$ appears only in the wave function, we are inspired by thi
 
 $$i\hbar\frac{\partial}{\partial t}\Psi(x, t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\Psi(x, t).$$
 
-This inspired guess is the free-particle Schrödinger equation. Schematically, using the energy operator, it can be written as
+This inspired guess is the free-particle Schrödinger equation, the same equation we reached in [How the Postulates Arose](#how-the-postulates-arose) by matching the powers of $\omega$ and $k$. Schematically, using the energy operator, it can be written as
 
 $$i\hbar\frac{\partial}{\partial t}\Psi(x, t) = \hat{E}\Psi(x, t).$$
 
@@ -531,10 +535,10 @@ $$\alpha_j(t) = \alpha_j(0)e^{-iE_jt/\hbar}$$
 
 **In short:** To determine how a quantum state evolves over time:
 
-1.  Determine the state ket at the initial time, $\vert{}\psi(0)\rangle$.
-2.  Define the system's Hamiltonian $H$ and determine its energy eigenvalues $E_j$ and eigenstates $\vert{}E_j\rangle$.
-3.  Decompose the initial state into the energy eigenbasis by calculating the initial probability amplitude for each component: $\alpha_j(0) = \langle E_j\vert{}\psi(0)\rangle$.
-4.  Determine the state $\vert{}\psi(t)\rangle$ at a future time $t$ by multiplying each initial amplitude by its corresponding time-evolution phase factor, $e^{-iE_jt/\hbar}$, and summing the resulting components:
+1. Determine the state ket at the initial time, $\vert{}\psi(0)\rangle$.
+2. Define the system's Hamiltonian $H$ and determine its energy eigenvalues $E_j$ and eigenstates $\vert{}E_j\rangle$.
+3. Decompose the initial state into the energy eigenbasis by calculating the initial probability amplitude for each component: $\alpha_j(0) = \langle E_j\vert{}\psi(0)\rangle$.
+4. Determine the state $\vert{}\psi(t)\rangle$ at a future time $t$ by multiplying each initial amplitude by its corresponding time-evolution phase factor, $e^{-iE_jt/\hbar}$, and summing the resulting components:
 
 $$\vert{}\psi(t)\rangle = \sum_j \alpha_j(0)e^{-iE_jt/\hbar}\vert{}E_j\rangle$$
 
@@ -1000,6 +1004,39 @@ Choosing between these two is purely a sign convention for $i$ (replacing $i\to 
 
 Note that the wave function for a localized particle _does_ involve a Fourier series of superpositions. But there is no contradiction, because the argument is for a particle of definite momentum and energy, while a wave packet (even for a free particle) is a superposition of many momenta.
 
+### Plane Wave Velocity Formulas
+A single wave of the form $f(kx - \omega t)$, where $f$ is some arbitrary function, has a well-defined phase velocity. This velocity is the velocity with which any peak, any zero, or in fact any point in the wave moves. It is computed by finding the relation between $x$ and $t$ that makes the phase $kx - \omega t$ of the wave constant. Indeed, one has that
+
+$$k\,dx - \omega\,dt = 0 \rightarrow v_p = \frac{dx}{dt} = \frac{\omega}{k}.$$
+
+To understand group velocity, we form wave packets and investigate how fast they move. For generality, we will assume that $\omega(k)$ is some arbitrary function of $k$. Consider a superposition of plane waves $e^{i(kx - \omega(k)t)}$ obtained by adding contributions with different values of $k$ weighted with a function $\Phi(k)$:
+
+$$\psi(x, t) = \int dk\,\Phi(k)e^{i(kx - \omega(k)t)}.$$
+
+We assume that the function $\Phi(k)$ is real, continuous, and smooth and has a sharp peak at some wave number $k = k_0$. This means that the nonvanishing contributions to the integral occur only for values of $k$ near $k_0$.
+
+Since $\Phi(k)$ is real, the phase $\phi$ of the integrand arises solely from the exponential:
+
+$$\phi(k) = kx - \omega(k)t.$$
+
+We wish to understand the values of $x$ and $t$ for which the quantity $\vert{}\psi(x, t)\vert{}$, representing the packet, takes large values. If the packet describes a particle, those values of $x$ and $t$ where $\vert{}\psi(x, t)\vert{}$ is large define the location $x$ of the particle at time $t$.
+
+Since only for $k \sim k_0$ does the integral over $k$ have a chance to give a large contribution, the phase factor must be stationary at $k = k_0$, that is, the derivative of the phase must vanish at $k = k_0$.
+
+The idea is intuitively plausible: if a slowly varying function of $k$ is multiplied by a phase that is a rapidly varying function of $k$, the integral over $k$ largely cancels out; contributions can only accumulate if the phase slows down. Certainly, $\Phi(k)$ is slowly varying near $k_0$; in fact, it peaks at $k = k_0$. The application of the stationary phase principle to our integral requires that we find the derivative of the phase $\phi(k)$ and set it equal to zero at $k_0$:
+
+$$\left.\frac{d\phi}{dk}\right\vert_{k_0} = x - \left.\frac{d\omega}{dk}\right\vert_{k_0} t = 0.$$
+
+This means that $\vert{}\psi(x, t)\vert{}$ is appreciable when $x$ and $t$ are related by
+
+$$x = \left.\frac{d\omega}{dk}\right\vert_{k_0} t,$$
+
+showing that the packet moves with group velocity
+
+$$v_g = \left.\frac{d\omega}{dk}\right\vert_{k_0}.$$
+
+For the free matter wave, $\omega(k) = \hbar k^2/2m$ (as we saw in [Why Wave Functions in the First Place?](#why-wave-functions-in-the-first-place)), so $v_g = \hbar k_0/m = p/m$, the classical velocity of the particle, while the phase velocity $v_p = \hbar k_0/2m$ is only half of it. The crests drift through the packet, but the packet itself moves at the particle's speed.
+
 ### Position and Momentum Operators
 Though position and momentum are continuous observables, they are represented by operators, denoted as $\hat{X}$ and $\hat{P}$. Just as operators in the discrete regime act on state vectors (whose components represent complex probability amplitudes), in the continuous regime, operators act directly on the wavefunction.
 
@@ -1071,6 +1108,52 @@ The exact mathematical symmetric counterpart exists. It is the inner product $\l
 
 $$\phi_x(p) = \langle p\vert{}x\rangle = \frac{1}{\sqrt{2\pi\hbar}}e^{\frac{-ipx}{\hbar}}$$
 
+### Expectation Value & Time Dependence of General Operators
+
+As we saw in [Time Evolution of Expectation Values](#time-evolution-of-expectation-values), the rate of change of an expectation value is set by the commutator with the Hamiltonian. Here we redo that derivation with wave functions.
+
+For the expectation value of a general operator, we have the formula:
+
+$$\langle \hat{Q} \rangle \equiv \int_{-\infty}^{\infty} dx\,\Psi^*(x, t)\,\hat{Q}\,\Psi(x, t).$$
+
+For operators $\hat{Q}$ that have no explicit time dependence (the time variable $t$ does not appear in them, and neither do time derivatives), we investigate the time dependence of expectation values and calculate their time derivative. Using the time independence of $\hat{Q}$, we find that the time derivatives only act on the wave functions:
+
+$$\begin{aligned} i\hbar\frac{d}{dt}\langle \hat{Q} \rangle &= i\hbar\frac{d}{dt}\int_{-\infty}^{\infty} dx\,\Psi^*(x, t)\hat{Q}\Psi(x, t) \\ &= \int_{-\infty}^{\infty} dx\left(i\hbar\frac{\partial \Psi^*}{\partial t}\hat{Q}\Psi + \Psi^*\hat{Q}\,i\hbar\frac{\partial \Psi}{\partial t}\right). \end{aligned}$$
+
+We use the Schrödinger equation to evaluate the time derivatives:
+
+$$i\hbar\frac{d}{dt}\langle \hat{Q} \rangle = \int_{-\infty}^{\infty} dx\left(-(\hat{H}\Psi)^*\hat{Q}\Psi + \Psi^*\hat{Q}\hat{H}\Psi\right).$$
+
+Since $\hat{H}$ is Hermitian, $\int (\hat{H}\Psi)^*(\hat{Q}\Psi)\,dx = \int \Psi^*\hat{H}\hat{Q}\Psi\,dx$, so that
+
+$$\begin{aligned} i\hbar\frac{d}{dt}\langle \hat{Q} \rangle &= \int_{-\infty}^{\infty} dx\left(-\Psi^*\hat{H}\hat{Q}\Psi + \Psi^*\hat{Q}\hat{H}\Psi\right) \\ &= \int_{-\infty}^{\infty} dx\,\Psi^*\big(\hat{Q}\hat{H} - \hat{H}\hat{Q}\big)\Psi \\ &= \int_{-\infty}^{\infty} dx\,\Psi^*[\hat{Q}, \hat{H}]\Psi, \end{aligned}$$
+
+$$\implies i\hbar\frac{d}{dt}\langle \hat{Q} \rangle = \big\langle [\hat{Q}, \hat{H}] \big\rangle.$$
+
+Thus, an operator that commutes with the Hamiltonian has a constant expectation value: the observable is conserved.
+
+Note that in deriving this equation, we did not have to assume that $\hat{Q}$ is a Hermitian operator: the equation holds for any time-independent operator. For a Hermitian $\hat{Q}$, the statement that $[\hat{Q}, \hat{H}] = 0$ makes $\hat{Q}$ conserved is the quantum version of Noether's theorem, which we met in [Symmetries in Quantum Mechanics](#symmetries-in-quantum-mechanics).
+
+Why does commutativity with the Hamiltonian imply time independence for an operator $\hat{Q}$ with no explicit time dependence? Commutativity implies that two observables can be simultaneously observed without disturbing each other. Thus, acting with the Hamiltonian $\hat{H}$ does not disturb $\hat{Q}$ (and vice versa). Energy (specifically the Hamiltonian $\hat{H}$) is fundamentally related to time, because $\hat{H}$ is the generator of time translation, and only through differences in energy is change possible. And only if change is possible does the notion of time make any sense. Thus, an observable that is undisturbed by $\hat{H}$ (and leaves the system's energy unchanged) is conserved.
+
+The Quantum Noether's Theorem can be read two ways because observables act both as measurable quantities and as generators of transformations.
+
+**$\hat{H}$ doesn't disturb $\hat{Q}$:** Shifting the system forward in time leaves $\hat{Q}$ unchanged (conservation law).
+
+**$\hat{Q}$ doesn't disturb $\hat{H}$:** Performing the transformation generated by $\hat{Q}$ (e.g., spatial translation for $\hat{p}$, rotation for $\hat{L}$) leaves the energy unchanged (symmetry).
+
+Note that, for a Hermitian $\hat{Q}$, commuting with $\hat{H}$ means $\hat{Q}$ and $\hat{H}$ share a complete basis of simultaneous eigenstates $\vert{}E_n, q_n\rangle$ (as we saw in [Mechanics of Commutativity and Simultaneous Observation](#mechanics-of-commutativity-and-simultaneous-observation)). Under time evolution, each basis state only picks up a phase $e^{-iE_n t/\hbar}$, whose modulus squared is $1$. So not only is $\langle \hat{Q} \rangle$ constant, the entire probability distribution of $\hat{Q}$ is frozen in time.
+
+#### Properties of Hermitian Operators
+
+Let $\hat{Q}_1$ and $\hat{Q}_2$ be two Hermitian operators. The sum $\alpha\hat{Q}_1 + \beta\hat{Q}_2$, with $\alpha, \beta \in \mathbb{R}$, is a Hermitian operator. The product $\hat{Q}_1\hat{Q}_2$ is not Hermitian unless the operators commute.
+
+The expectation value and eigenvalues of a Hermitian operator are real. The eigenfunctions of a Hermitian operator $\hat{Q}$ can be chosen to be orthonormal. The orthonormal eigenfunctions of a Hermitian operator $\hat{Q}$ form a complete set of basis functions: any reasonable $\Psi$ can be written as a superposition of $\hat{Q}$ eigenfunctions. Note that most of this follows from basic linear algebra (see [Hermitian Matrices](../maths/maths_0_linear_and_abstract_algebra.md#hermitian-matrices) in Maths 0).
+
+Even when $[\hat{Q}_1, \hat{Q}_2] \neq 0$, two combinations are always Hermitian: the symmetrized product (anticommutator) $\frac{1}{2}(\hat{Q}_1\hat{Q}_2 + \hat{Q}_2\hat{Q}_1)$ and $i[\hat{Q}_1, \hat{Q}_2]$. This is why classical products like $xp$ are quantized as $\frac{1}{2}(\hat{x}\hat{p} + \hat{p}\hat{x})$.
+
+Note that in finite dimensions, every Hermitian matrix has a complete orthonormal eigenbasis. In infinite-dimensional Hilbert spaces, operators with continuous spectra (like $\hat{x}$ and $\hat{p}$) have non-normalizable generalized eigenfunctions (Dirac deltas / plane waves), and completeness strictly requires the operator to be self-adjoint (having matching domains for $\hat{Q}$ and $\hat{Q}^\dagger$), not merely Hermitian.
+
 ### The Uncertainty Principle
 To evaluate the compatibility of position and momentum, we calculate the action of their commutator $[\hat{X}, \hat{P}]$ on an arbitrary test wavefunction $\psi(x)$:
 
@@ -1120,6 +1203,57 @@ The only difference is the mathematical machinery you use to solve them:
 
 Both equations will yield the exact same physical energy eigenvalues $E$. If you solve for $\psi_E(x)$ and take its Fourier transform, you will get exactly $\phi_E(p)$. The physics is identical; only the coordinate axis has changed.
 
+Note that we can also get the uncertainty bound by noting that
+
+$$(\Delta Q)^2 = \langle Q^2 \rangle - \langle Q \rangle^2$$
+
+and, for a Hermitian operator $\hat{Q}$,
+
+$$(\Delta \hat{Q})^2 = \left\langle \left(\hat{Q} - \langle \hat{Q} \rangle\right)^2 \right\rangle,$$
+
+and evaluating these for the position and momentum operators, as follows.
+
+Define the shifted states (using the Hermiticity of $\hat{x}$ and $\hat{p}$):
+
+$$f = \left(\hat{x} - \langle \hat{x} \rangle\right)\Psi, \qquad g = \left(\hat{p} - \langle \hat{p} \rangle\right)\Psi$$
+
+so that
+
+$$(\Delta x)^2 = \langle f \vert{} f \rangle, \qquad (\Delta p)^2 = \langle g \vert{} g \rangle.$$
+
+By the Cauchy–Schwarz inequality, $\langle f \vert{} f \rangle\langle g \vert{} g \rangle \ge \vert{}\langle f \vert{} g \rangle\vert{}^2$:
+
+$$(\Delta x)^2(\Delta p)^2 \ge \left\vert{}\langle f \vert{} g \rangle\right\vert^2 = \left\vert{}\left\langle \left(\hat{x} - \langle \hat{x} \rangle\right)\left(\hat{p} - \langle \hat{p} \rangle\right) \right\rangle\right\vert^2.$$
+
+Since $\vert{}z\vert{}^2 = (\operatorname{Re} z)^2 + (\operatorname{Im} z)^2 \ge (\operatorname{Im} z)^2 = \left(\frac{z - z^*}{2i}\right)^2$ for any complex number $z$, setting $z = \langle f \vert{} g \rangle$ gives:
+
+$$z - z^* = \langle f \vert{} g \rangle - \langle g \vert{} f \rangle = \left\langle \left[\hat{x} - \langle \hat{x} \rangle,\, \hat{p} - \langle \hat{p} \rangle\right] \right\rangle = \left\langle [\hat{x}, \hat{p}] \right\rangle = i\hbar.$$
+
+Substituting this back into the inequality:
+
+$$(\Delta x)^2(\Delta p)^2 \ge \left(\frac{1}{2i}\left\langle [\hat{x}, \hat{p}] \right\rangle\right)^2 = \left(\frac{i\hbar}{2i}\right)^2 = \frac{\hbar^2}{4}.$$
+
+Taking the square root yields the Heisenberg uncertainty relation:
+
+$$\Delta x\,\Delta p \ge \frac{\hbar}{2}.$$
+
+Notice that the steps above never used anything special about $\hat{x}$ and $\hat{p}$ until the very last substitution $[\hat{x}, \hat{p}] = i\hbar$. For _any_ two Hermitian operators $\hat{A}$ and $\hat{B}$, the exact same proof gives:
+
+$$\Delta A\,\Delta B \ge \frac{1}{2}\left\vert{}\left\langle [\hat{A}, \hat{B}] \right\rangle\right\vert{}.$$
+
+This is the generalized uncertainty principle we stated in [Uncertainty Principle](#uncertainty-principle).
+
+To turn the two inequalities into equalities ($\Delta x\,\Delta p = \frac{\hbar}{2}$), two conditions must hold simultaneously:
+
+1. Cauchy–Schwarz saturates: $g = c f$ for some constant $c$.
+2. $\operatorname{Re}\langle f \vert{} g \rangle = 0$, which forces $c$ to be purely imaginary ($c = i\alpha$ with $\alpha \in \mathbb{R}$). Solving $\left(\hat{p} - \langle \hat{p} \rangle\right)\Psi = i\alpha\left(\hat{x} - \langle \hat{x} \rangle\right)\Psi$ gives a Gaussian wave packet (normalizable only for $\alpha > 0$), which is the unique family of minimum-uncertainty states for position and momentum.
+
+Keeping the $(\operatorname{Re} z)^2$ term that we dropped above gives the stronger Schrödinger uncertainty relation, which includes the anticommutator (covariance) term $\frac{1}{2}\langle \{\Delta\hat{A}, \Delta\hat{B}\} \rangle$:
+
+$$(\Delta A)^2(\Delta B)^2 \ge \left(\frac{1}{2}\left\langle \{\Delta\hat{A}, \Delta\hat{B}\} \right\rangle\right)^2 + \left(\frac{1}{2i}\left\langle [\hat{A}, \hat{B}] \right\rangle\right)^2.$$
+
+Here $\Delta\hat{A} = \hat{A} - \langle\hat{A}\rangle$ and $\Delta\hat{B} = \hat{B} - \langle\hat{B}\rangle$.
+
 ### Example: Solving the Hamiltonian for a Free Particle
 
 For a free particle (which we met in [Deriving the Momentum and Energy Operators](#deriving-the-momentum-and-energy-operators)), the potential energy is zero, so the Hamiltonian consists strictly of kinetic energy:
@@ -1165,7 +1299,7 @@ $$\Psi(x,t) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \phi(p) e^{\fra
 The term $\frac{1}{\sqrt{2\pi\hbar}}$ is exactly the constant $A$ from the individual momentum eigenstate.
 
 ### Linearity of Wave Functions
-Quantum mechanics is a linear theory. The Schrödinger equation is a linear equation that determines the time evolution of the wave function. The wave function is the dynamical variable in quantum mechanics, unlike classical mechanics, where the position is one of the dynamical variables. Note that the dynamical variables are the minimal set of variables, which if defined for one instant of time, allow us to arrive at the trajectory over all time. For example, in classical mechanics, if you know the value of position and momentum at a moment in time, you can figure out the position of the object for all time. Since the potential energy function includes the position as a variable, and the potential energy function could be of any form, for example cubic in $x$, we cannot claim linearity. But in quantum mechanics, the potential function does not include the dynamical variable i.e. the wave function. Also note that both the partial derivative and the Hamiltonian operator which is essentially what makes up the Schrödinger equation, are both linear.
+Quantum mechanics is a linear theory (we saw in [How the Postulates Arose](#how-the-postulates-arose) why linearity was postulated). The Schrödinger equation is a linear equation that determines the time evolution of the wave function. The wave function is the dynamical variable in quantum mechanics, unlike classical mechanics, where the position is one of the dynamical variables. Note that the dynamical variables are the minimal set of variables, which if defined for one instant of time, allow us to arrive at the trajectory over all time. For example, in classical mechanics, if you know the value of position and momentum at a moment in time, you can figure out the position of the object for all time. Since the potential energy function includes the position as a variable, and the potential energy function could be of any form, for example cubic in $x$, we cannot claim linearity. But in quantum mechanics, the potential function does not include the dynamical variable i.e. the wave function. Also note that both the partial derivative and the Hamiltonian operator which is essentially what makes up the Schrödinger equation, are both linear.
 
 As an example, consider a classical situation with $V(x) = ax^4$. Newton's second law is $m\frac{d^2 x}{dt^2} = -V'(x)$. For $V(x) = ax^4$, the derivative is $V'(x) = 4ax^3$, so the equation of motion is:
 
@@ -1176,6 +1310,334 @@ This is clearly not linear in the dynamical variable $x$. Now for the quantum me
 $$i\hbar\frac{\partial \Psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2 \Psi}{\partial x^2} + (ax^4)\,\Psi$$
 
 Notice the crucial shift: $x$ is no longer the unknown function you are solving for; $\Psi(x, t)$ is. $x^4$ is nonlinear in $x$, but it is just a known coefficient multiplying $\Psi^1$. The unknown function $\Psi$ and its derivatives ($\frac{\partial \Psi}{\partial t}$ and $\frac{\partial^2 \Psi}{\partial x^2}$) only ever appear to the first power (there is no $\Psi^2$, $\Psi^3$, or $\vert{}\Psi\vert{}^2\Psi$). Thus the equation is linear in the variable we are trying to solve for.
+
+### Probability Density and Probability Current
+
+In the discrete eigenstates situation, the norm squared of the probability amplitude (expansion coefficient) for an eigenstate is the probability of the wave function collapsing to that eigenstate. In the continuous case, the norm squared of the wave function is the probability density, not the probability. We consider probability over an infinitesimal range of position (or momentum, or whatever other observable we may care about) as
+
+$$dP = \rho(x, t)\,dx, \quad \text{where } \rho(x, t) \equiv \Psi^*(x, t)\Psi(x, t) = \vert{}\Psi(x, t)\vert{}^2.$$
+
+If we write normalization over time as
+
+$$N(t) \equiv \int_{-\infty}^{\infty} \rho(x, t)\,dx,$$
+
+then the normalization requirement is an initial condition on the value of $N$: $N(t_0) = 1$.
+
+Note that if you normalize $\Psi(x, t)$ at $t = 0$ so that $\int \vert{}\Psi(x, 0)\vert{}^2\,dx = 1$, you do not need to re-normalize it at later times. As long as $V(x, t)$ is real (making $\hat{H}$ Hermitian), the Schrödinger equation implies a continuity equation $\frac{\partial}{\partial t}\vert{}\Psi\vert{}^2 + \frac{\partial J}{\partial x} = 0$ (derived below), which guarantees that $\frac{d}{dt}\int \vert{}\Psi\vert{}^2\,dx = 0$ for all $t$.
+
+The condition that it remain normalized for all later times is $N(t) = 1$. This would be guaranteed if we showed that for all times $\frac{dN(t)}{dt} = 0.$ We call this conservation of probability.
+
+Our goal is to understand how the Schrödinger equation ensures conservation of probability. For this we begin by computing the time derivative of $N$:
+
+$$\frac{dN(t)}{dt} = \int_{-\infty}^{\infty} \frac{\partial \rho(x, t)}{\partial t}\,dx = \int_{-\infty}^{\infty} \left(\frac{\partial \Psi^*}{\partial t}\Psi(x, t) + \Psi^*(x, t)\frac{\partial \Psi}{\partial t}\right)dx.$$
+
+Evaluating the derivatives of the wave function with the Schrödinger equation:
+
+$$\frac{dN(t)}{dt} = \int_{-\infty}^{\infty} \frac{\partial \rho(x, t)}{\partial t}\,dx = \frac{i}{\hbar}\left(\int_{-\infty}^{\infty} (\hat{H}\Psi)^*\Psi\,dx - \int_{-\infty}^{\infty} \Psi^*(\hat{H}\Psi)\,dx\right).$$
+
+Since $\hat{H}$ is Hermitian, this vanishes (i.e., $\frac{dN}{dt} = 0$). As you can see, a Hermitian operator can be switched from acting on the first wave function, under the conjugation, to acting on the second wave function. We saw the discrete versions of both facts already: moving a Hermitian $H$ across the inner product in [Time Evolution of Expectation Values](#time-evolution-of-expectation-values), and conservation of the norm in [Why Unitarity](#why-unitarity).
+
+We will now demonstrate the existence of a probability current:
+
+$$\frac{\partial \rho}{\partial t} = \frac{i}{\hbar}\Big((\hat{H}\Psi)^*\Psi - \Psi^*(\hat{H}\Psi)\Big)$$
+
+Substituting $\hat{H} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V$, the $V$ terms cancel because $V$ is real, and the second-derivative terms combine into a total derivative, since $\Psi^*\frac{\partial^2\Psi}{\partial x^2} - \frac{\partial^2\Psi^*}{\partial x^2}\Psi = \frac{\partial}{\partial x}\left(\Psi^*\frac{\partial\Psi}{\partial x} - \frac{\partial\Psi^*}{\partial x}\Psi\right)$:
+
+$$\begin{aligned} \frac{\partial \rho}{\partial t} &= -\frac{\partial}{\partial x}\left[\frac{\hbar}{2im}\left(\Psi^*\frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^*}{\partial x}\Psi\right)\right] = -\frac{\partial}{\partial x}\left[\frac{\hbar}{2im}\,2i\,\operatorname{Im}\left(\Psi^*\frac{\partial \Psi}{\partial x}\right)\right] \\ &= -\frac{\partial}{\partial x}\left[\frac{\hbar}{m}\,\operatorname{Im}\left(\Psi^*\frac{\partial \Psi}{\partial x}\right)\right], \end{aligned}$$
+
+where we used that $z - z^* = 2i\,\operatorname{Im}(z)$. The result obtained so far implies that
+
+$$\frac{\partial \rho}{\partial t} + \frac{\partial}{\partial x}\left[\frac{\hbar}{m}\,\operatorname{Im}\left(\Psi^*\frac{\partial \Psi}{\partial x}\right)\right] = 0.$$
+
+As we will discuss further below, this equation actually encodes the statement of probability conservation. The equation is of the type known as a conservation equation:
+
+$$\frac{\partial \rho}{\partial t} + \frac{\partial J}{\partial x} = 0,$$
+
+where
+
+$$J(x, t) \equiv \frac{\hbar}{m}\,\operatorname{Im}\left(\Psi^*\frac{\partial \Psi}{\partial x}\right) = \frac{\hbar}{2im}\left(\Psi^*\frac{\partial \Psi}{\partial x} - \Psi\frac{\partial \Psi^*}{\partial x}\right).$$
+
+We can finally show very easily that the time derivative of $N$ is zero. This was, after all, our goal from the beginning. Indeed, using the conservation equation above we have
+
+$$\frac{dN}{dt} = \int_{-\infty}^{\infty} dx\,\frac{\partial \rho}{\partial t} = -\int_{-\infty}^{\infty} \frac{\partial J}{\partial x}\,dx = -\big(J(\infty, t) - J(-\infty, t)\big).$$
+
+The derivative of $N$ vanishes if the probability current vanishes at infinity. Recalling the explicit formula for the current, we see that it vanishes because we restrict ourselves to wave functions that vanish and spatial derivatives that remain bounded as $x \to \pm\infty$. We therefore have, as we wanted to show, $\frac{dN}{dt} = 0.$
+
+Note also that as long as $\int \vert{}\Psi\vert{}^2\,dx < \infty$, the wave function is said to be normalizable, or square integrable. For a wave function to be normalizable, its amplitude must tend to $0$ as $x$ approaches plus or minus infinity. If this does not happen, but the wave function is still bounded at plus and minus infinity, i.e., its amplitude stays within some finite value, the wave function is non-normalizable. It could represent a momentum eigenstate for example, where the particle is said to have a definite momentum, which by the uncertainty principle means it has infinite uncertainty in position, i.e., it is equally probable to be anywhere. Such a wave function cannot represent a particle, but a superposition of such wave functions can. These states are called unbound states because they can reach $x = \pm\infty$, i.e., they are not positionwise bound to a certain range of $x$ coordinates. Note that this is different from unbounded, which means the amplitude of the wave function tends to infinity. If a wave function happens to be unbounded, that does not represent a physical situation at all.
+
+Here's a quick mental distinction: bound states decay to $0$ at $\pm\infty$ (normalizable), unbound scattering states stay bounded at $\pm\infty$ (non-normalizable, e.g., $e^{ikx}$), and unbounded solutions blow up to $\infty$ (unphysical, e.g., $e^{+\kappa x}$).
+
+### Particle in a Potential
+For a particle in a potential $V(x, t)$, the Schrödinger equation keeps the free-particle form from [Deriving the Momentum and Energy Operators](#deriving-the-momentum-and-energy-operators), with the free energy operator $\hat{E} = \hat{p}^2/2m$ replaced by the full energy operator $\hat{p}^2/2m + V(x, t)$:
+
+$$i\hbar\frac{\partial}{\partial t}\Psi(x, t) = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x, t)\right)\Psi(x, t).$$
+
+This energy operator is the Hamiltonian $\hat{H}$ (see [The Hamiltonian](#the-hamiltonian)), so one has
+
+$$\hat{H} \equiv -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x, t),$$
+
+and the Schrödinger equation takes the form
+
+$$i\hbar\frac{\partial}{\partial t}\Psi(x, t) = \hat{H}\Psi(x, t).$$
+
+For the 3-dimensional case, in order to write the general Schrödinger equation, we need to consider the energy operator, or Hamiltonian:
+
+$$\hat{H} = \frac{\hat{\mathbf{p}}^2}{2m} + V(\mathbf{x}, t).$$
+
+This time we have that
+
+$$\hat{\mathbf{p}}^2 = \hat{\mathbf{p}} \cdot \hat{\mathbf{p}} = \frac{\hbar}{i}\nabla \cdot \frac{\hbar}{i}\nabla = -\hbar^2\nabla^2,$$
+
+where $\nabla^2$ is the Laplacian operator:
+
+$$\nabla^2 \equiv \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}.$$
+
+The Schrödinger equation finally takes the following form:
+
+$$i\hbar\frac{\partial}{\partial t}\Psi(\mathbf{x}, t) = \left(-\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{x}, t)\right)\Psi(\mathbf{x}, t).$$
+
+In 3D, the normalization condition becomes a volume integral over all space: $\int_{\mathbb{R}^3} \vert{}\Psi(\mathbf{x}, t)\vert{}^2\,d^3x = 1$, which means $\Psi(\mathbf{x}, t)$ has units of $\text{length}^{-3/2}$ (compared to $\text{length}^{-1/2}$ in 1D).
+
+### Particle in a Linear Potential
+
+Linear potentials are interesting because they give the quantum mechanical version of a particle under a gravitational potential. For a potential $V(x) = gx$, where $g > 0$ is the constant force on the particle (for gravity near the Earth's surface, $g$ here stands for $mg$), the energy eigenfunctions (solutions of $\hat{H}\psi = E\psi$) are given by the Airy function:
+
+$$\psi(x) \propto \operatorname{Ai}\!\left(\frac{1}{L}\left(x - \frac{E}{g}\right)\right), \quad \text{with } L = \left(\frac{\hbar^2}{2mg}\right)^{1/3} \text{ and } \operatorname{Ai}(u) \equiv \frac{1}{\pi}\int_0^\infty dw\,\cos\!\left(\frac{1}{3}w^3 + uw\right).$$
+
+The Airy function $\operatorname{Ai}(u)$ decays quickly as $u$ turns positive, with an inflection point at $u = 0$. For negative $u$ the function oscillates ever more rapidly and with slowly decreasing amplitude.
+
+We do not expect bound states for this potential since for any value of $E$ the region to the left of $x = E/g$ is allowed, and the wave function will not be normalizable. As $u \to -\infty$, the Airy function oscillates with an envelope decaying only as $\vert{}u\vert{}^{-1/4}$, so $\vert{}\operatorname{Ai}(u)\vert{}^2 \sim \vert{}u\vert{}^{-1/2}$, whose integral $\int_{-\infty}^0 \vert{}u\vert{}^{-1/2}\,du$ diverges. This confirms that there are no bound states.
+
+Note that at the classical turning point $x = E/g$, the wave function evaluates to a number proportional to $\operatorname{Ai}(0)$, and $u = 0$ is indeed the inflection point of the Airy function $\operatorname{Ai}(u)$.
+
+Now, in keeping with what we observe in reality and gravitation (for example, there might be a floor at $x = 0$), we add an infinite wall for $x < 0$. This will help us drop the non-normalizable portion and get an actual realistic wave function. The part of the solution for $x < 0$ is then simply discarded.
+
+Thus, we need
+
+$$\psi(0) \propto \operatorname{Ai}\!\left(-\frac{E}{gL}\right) = 0.$$
+
+The bound state energies should be positive, since the potential is never negative in the allowed region $x \ge 0$. Happily, this works out since all the zeroes of $\operatorname{Ai}(u)$ are for negative $u$. Ordered by increasing absolute value, the zeroes are listed as $a_1, a_2, \dots$. The energies $E_n$ are therefore
+
+$$E_n = -gL\,a_n = \frac{\hbar^2}{2mL^2}\vert{}a_n\vert{} = \left(\frac{\hbar^2 g^2}{2m}\right)^{1/3}\vert{}a_n\vert{} > 0, \qquad n = 1, 2, \dots.$$
+
+For reference, $a_1 \approx -2.338107$ and $a_2 \approx -4.087949$ are the first two zeroes of the Airy function $\operatorname{Ai}$. The ground state wave function in the linear potential is displaced by $\vert{}a_1\vert{} \approx 2.34$ (in units of $L$) to the right. Higher-energy eigenstates of the linear potential are found by displacing the Airy function to the right by $\vert{}a_n\vert{}$ with $n \ge 2$.
+
+#### Physical Intuition of Quantum Picture
+
+So we have one eigenstate, and one eigenvalue, for each zero of the Airy function. The eigenvalues are the allowed energy levels of the particle: each zero $a_n$ of $\operatorname{Ai}(u)$ ($n = 1, 2, 3, \dots$) gives the bound-state energy $E_n = gL\,\vert{}a_n\vert{}$ found above. The eigenvalue $E_n$ is one of the discrete energies you can obtain if you measure the particle's energy.
+
+The associated eigenfunction $\psi_n(x)$ is the normalized position-space wave function of a particle that has definite energy $E_n$:
+
+$$\psi_n(x) = N_n\,\operatorname{Ai}\!\left(\frac{x}{L} + a_n\right) \qquad (x \ge 0)$$
+
+(and $\psi_n(x) = 0$ for $x < 0$), where $N_n$ is the normalization constant fixed by $\int_0^\infty \vert{}\psi_n(x)\vert{}^2\,dx = 1$.
+
+When the particle is in energy level $E_n$, $\psi_n(x)$ is its position probability amplitude, so $\vert{}\psi_n(x)\vert{}^2\,dx$ is the probability of finding it between $x$ and $x + dx$.
+
+Expand $\Psi(x)$ as a superposition of the energy eigenstates:
+
+$$\Psi(x) = \sum_{n=1}^{\infty} c_n\,\psi_n(x).$$
+
+Each complex number $c_n$ is the probability amplitude for the particle to have energy $E_n$, given by $c_n = \int_0^\infty \psi_n^*(x)\,\Psi(x)\,dx$.
+
+Once you have the coefficients $c_n$ at $t = 0$, you get the full time evolution for free by attaching each energy's phase factor, as we saw in [The Hamiltonian](#the-hamiltonian):
+
+$$\Psi(x, t) = \sum_{n=1}^{\infty} c_n\,\psi_n(x)\,e^{-iE_n t/\hbar}.$$
+
+Energy probabilities stay constant: $\vert{}c_n e^{-iE_n t/\hbar}\vert{}^2 = \vert{}c_n\vert{}^2$ never changes with time (energy is conserved).
+
+Because different $E_n$ terms rotate at different frequencies, cross-terms in $\vert{}\Psi(x, t)\vert{}^2$ interfere over time, producing a quantum "bouncing ball" that falls toward the wall at $x = 0$ and bounces back up.
+
+Note that like in classical mechanics where someone has to tell you the starting position $x_0$ and velocity $v_0$ before you can predict the motion, in quantum mechanics someone (or your experimental setup) specifies the initial wave function $\Psi(x, 0)$.
+
+As we said, every energy eigenstate uses the exact same Airy function curve $\operatorname{Ai}(u)$, just shifted by a different zero $a_n$ and chopped off at the wall $x = 0$:
+
+$$\psi_n(x) = N_n\,\operatorname{Ai}\!\left(\frac{x}{L} + a_n\right) \qquad (x \ge 0).$$
+
+Every $\psi_n$ starts at $0$ at the wall. For the ground state, the graph then rises to a single hump and decays to $0$ past the turning point. For other states, picture the full graph of $\operatorname{Ai}(u)$: it oscillates endlessly to the left ($u < 0$) and decays smoothly to $0$ to the right ($u > 0$). To get $\psi_n(x)$, you simply slide the $n$-th zero $a_n$ onto the wall at $x = 0$ and discard everything to the left of $x = 0$:
+
+- **Ground state $\psi_1(x)$ (zero $a_1 \approx -2.34$):** Putting the 1st zero at $x = 0$ leaves 1 hump (0 interior nodes) before it hits its turning point at $x_1 = \vert{}a_1\vert{}L \approx 2.34\,L$ and decays to $0$.
+
+- **First excited state $\psi_2(x)$ (zero $a_2 \approx -4.09$):** Putting the 2nd zero at $x = 0$ exposes **2 humps** (1 interior node: one hump up, one hump down) before its turning point at $x_2 \approx 4.09\,L$, where it decays to $0$.
+
+- **$n$-th state $\psi_n(x)$ (zero $a_n$):** Putting the $n$-th zero at $x = 0$ exposes **$n$ humps** ($n - 1$ interior nodes). Notice that as you move right toward the turning point $x_n = \vert{}a_n\vert{}L = \frac{E_n}{g}$, the humps get wider and taller, peaking right before $x_n$ and then decaying to $0$ for $x > x_n$.
+
+Now take as your initial wave packet $\Psi(x, 0)$ a smooth Gaussian bump centered at a specific height, say $h = 10\,L$, for a particle held at rest there, and compute its overlap $c_n = \int_0^\infty \psi_n^*(x)\,\Psi(x, 0)\,dx$ with each eigenstate one by one:
+
+- **Low-energy states (small $n$, e.g., $a_1, a_2, a_3$):** Their turning points ($x_1 \approx 2.3\,L,\; x_2 \approx 4.1\,L,\; x_3 \approx 5.5\,L$) are all well below $h = 10\,L$. By the time you reach $x = 10\,L$, those wave functions are deep in their exponentially decaying tails ($\psi_n(10L) \approx 0$), so their overlap with the packet at $h$ is tiny.
+
+- **Classical-energy states (middle $n$, where $\vert{}a_n\vert{}L \approx 10\,L$, around $n = 7$):** Here the turning point $x_n = E_n/g$ sits right at $h = 10\,L$. Because $\psi_n(x)$ has its **tallest, broadest hump** right next to its turning point, it matches the wave packet at $h$ strongly, giving the largest probabilities $\vert{}c_n\vert{}^2$.
+
+- **High-energy states (large $n$, e.g., $n = 50$, where $\vert{}a_n\vert{}L \gg 10\,L$):** The turning point is far above $h$. At $x = 10\,L$, $\psi_n(x)$ is deep inside its oscillatory region, wiggling rapidly positive and negative across the width of your packet, so the positive and negative parts cancel inside the integral and $\vert{}c_n\vert{}^2$ drops back down.
+
+So the ground state $\psi_1$ only has a single hump, while the full ladder $\{\psi_1, \psi_2, \psi_3, \dots\}$ reaches higher and higher up the linear ramp as $n$ increases, with each state's turning point sitting at $x_n = \vert{}a_n\vert{}L$.
+
+Note that there are a few gotchas. So, when the oscillations are rapid compared to less rapid, does it mean that even in a small interval of $x$, there are many oscillations that would cancel out and thus the probability of finding it would be low in that interval? For slow oscillation you would find it a little more likely. This is akin to a rapid ball spending less time per interval compared to a slow ball.
+
+Now here's another thing. For a rapid oscillation, let's say I take an interval that fits one oscillation, then there is some probability. But if I take 2 oscillations, does the probability actually become less due to the positive–negative cancellation? So it looks like a larger interval has less probability than a smaller interval.
+
+Also, even for rapid oscillations, if I take a very large interval, there is still some reasonable probability of finding it there. Is that because the oscillations' amplitude increases gradually per oscillation in the Airy function, so the probability accumulates even though the positive and negative oscillations cancel out a little?
+
+And the answers to these:
+
+First, the 1-oscillation vs. 2-oscillation paradox comes from mixing up **two different integrals**: one where positive and negative oscillations _never_ cancel, and one where they _do_ cancel:
+
+- **Position probability** in an eigenstate $\psi_n$ over an interval $[a, b]$ is $P(a \le x \le b) = \int_a^b \vert{}\psi_n(x)\vert{}^2\,dx$. Because $\vert{}\psi_n(x)\vert{}^2 \ge 0$ everywhere, positive and negative halves of an oscillation **never cancel**: both add positively. An interval covering 2 oscillations therefore has roughly twice the probability of 1 oscillation (a larger interval can never have less probability). The reason a fast-moving particle has lower position probability per unit length near the bottom is **not** cancellation, but because the **amplitude** of $\psi_n(x)$ is smaller where the particle moves fast ($\overline{\vert{}\psi_n(x)\vert{}^2} \propto 1/v(x)$) and taller near the turning point where it moves slowly.
+
+- **Energy probability** $P(E_n) = \vert{}c_n\vert{}^2 = \left\vert{}\int_0^\infty \psi_n^*(x)\,\Psi(x, 0)\,dx\right\vert^2$ _does_ involve cancellation, because you integrate the signed amplitudes $\psi_n^*(x)\Psi(x, 0)$ _before_ squaring.
+
+This also settles the third question: the probability over a large interval builds up simply because $\vert{}\psi_n(x)\vert{}^2 \ge 0$ everywhere, so there is no cancellation to overcome. The growth of the Airy amplitude toward the turning point only makes the density larger there.
+
+Second, the rapid oscillation between positive and negative values **does** have a direct physical meaning: it is how the wave function encodes **high momentum and high kinetic energy**.
+
+You would be right that the _overall_ sign of a wave function is meaningless ($\psi$ and $-\psi$ give the exact same probability $\vert{}\psi\vert{}^2$). What is physically real is **how fast the sign (or phase) changes from one point $x$ to the next**.
+
+Regarding the rapid sign flips = short wavelength = huge speed: at height $x = 10L$, a high-energy state with $E_n \gg gh$ still has a huge amount of leftover kinetic energy: $K = E_n - gh$.
+
+Because $K = \frac{p^2}{2m}$, that means the particle has a huge local momentum $p = \sqrt{2m(E_n - gh)}$, and therefore a very short de Broglie wavelength: $\lambda = \frac{h}{p}$.
+
+A short wavelength literally _is_ a wave function that flips from positive to negative over a tiny distance. Remember that the momentum operator is a spatial derivative ($\hat{p} = -i\hbar\frac{d}{dx}$) and kinetic energy is a second derivative ($-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}$), so **steep, rapid wiggles are literally what momentum and kinetic energy look like in position space**.
+
+Even if you square it to look at the probability density $\vert{}\psi_n(x)\vert{}^2$, those oscillations don't vanish: they appear as tightly packed peaks and zero-probability nodes around $x = 10L$, caused by the upward-moving and downward-moving parts of the bouncing wave interfering with each other.
+
+Now let's understand why the cancellation in the overlap integral is physical. When we said the positive and negative wiggles of $\psi_n(x)$ cancel out inside
+
+$$c_n = \int_0^\infty \psi_n^*(x)\,\Psi(x, 0)\,dx,$$
+
+that cancellation is not just a meaningless mathematical quirk: it is quantum mechanics enforcing a **momentum mismatch**:
+
+- Your smooth, non-oscillating Gaussian packet $\Psi(x, 0)$ centered at $x = 10L$ represents a particle **dropped from rest** (average momentum $p = 0$, only small momenta present).
+
+- The high-energy eigenstate $\psi_n(x)$ at $x = 10L$ represents a particle **zooming past $10L$ at huge speed** ($\pm p$ very large).
+
+- Because a stationary particle at height $10L$ has almost nothing in common with a high-speed particle passing through $10L$, the probability $\vert{}c_n\vert{}^2$ of finding it in that high-energy level _must_ be nearly zero. The positive and negative cancellation in the integral is the exact mechanism that produces that physical answer.
+
+Now here's the Acid Test: suppose instead of dropping the particle from rest at $h = 10L$, you launch it upward or downward with a big initial momentum $p_0 = \hbar k_0$. Its initial wave function is now:
+
+$$\Psi(x, 0) \propto e^{-\frac{(x - 10L)^2}{4\sigma^2}}\,e^{ik_0 x}.$$
+
+Notice that **its position probability density $\vert{}\Psi(x, 0)\vert{}^2$ hasn't changed at all**. It is still the exact same Gaussian bump at $10L$. The _only_ thing that changed is that $\Psi(x, 0)$ now oscillates rapidly positive and negative (and complex) at wavenumber $k_0$.
+
+Now look at what happens in the overlap integral $c_n = \int_0^\infty \psi_n^*(x)\,\Psi(x, 0)\,dx$:
+
+- Against the middle-energy state ($E_n \approx gh$, slow/no oscillation at $10L$), the rapid wiggles of $\Psi(x, 0)$ now cancel out, so $\vert{}c_n\vert{}^2$ drops to near zero.
+
+- Against the high-energy state whose local oscillation matches $k_0$ (specifically $E_n \approx gh + \frac{p_0^2}{2m}$), the wiggles of $\psi_n^*(x)$ and $\Psi(x, 0)$ **sync up in phase** (negative times negative = positive), stop canceling, and produce a huge probability $\vert{}c_n\vert{}^2$.
+
+So the rapid positive-and-negative oscillation isn't "non-physical": it is the exact piece of information that distinguishes a particle sitting still at $10L$ from a particle flying through $10L$ at high speed.
+
+### Stationary States
+Stationary states are a class of simple and useful solutions of the Schrödinger equation. They give us intuition and help us build up general solutions of this equation. The signature property of a stationary state is that the position and the time dependence of the wave function factorize, which means that
+
+$$\Psi(x, t) = g(t)\psi(x)$$
+
+for some function $g$ depending only on time and a function $\psi$ depending only on position. To see if such a factorization is possible, let us substitute this in the Schrödinger equation for the wave function $\Psi(x, t)$, assuming that the potential energy is time independent and thus written as $V(x)$. We then find
+
+$$\left(i\hbar\frac{dg(t)}{dt}\right)\psi(x) = g(t)\hat{H}\psi(x).$$
+
+We can then divide this equation by $\Psi(x, t) = g(t)\psi(x)$ to obtain
+
+$$i\hbar\frac{1}{g(t)}\frac{dg(t)}{dt} = \frac{1}{\psi(x)}\hat{H}\psi(x).$$
+
+The left-hand side is manifestly a function of $t$ only, while the right-hand side is a function of $x$ only because $\hat{H}$ contains no time-dependent potential.
+
+The only way the two sides can equal each other for all values of $t$ and $x$ is for both sides to be equal to a constant $E$ with units of energy. We therefore get two separate equations. The first equation, from the left-hand side, reads
+
+$$i\hbar\frac{dg}{dt} = Eg.$$
+
+This is solved by
+
+$$g(t) = e^{-iEt/\hbar},$$
+
+and the most general solution is a constant times this, which can be absorbed into $\psi(x)$. The second equation, from the $x$-dependent side of the equality, is
+
+$$\hat{H}\psi(x) = E\psi(x).$$
+
+This equation is an eigenvalue equation for the Hermitian operator $\hat{H}$. A $\psi(x)$ solving this equation is called an energy eigenstate; it is an eigenstate of the energy operator $\hat{H}$. As we saw in [Properties of Hermitian Operators](#properties-of-hermitian-operators), the eigenvalues of Hermitian operators are real, so the constant $E$ must be real. The equation above is called the time-independent Schrödinger equation. More explicitly, it reads:
+
+$$\left(-\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\right)\psi(x) = E\psi(x).$$
+
+Note that this equation does not determine the overall normalization of the energy eigenstate $\psi$: if $\psi$ is a solution, so is $a\psi$, with $a$ a constant. The full solution of the Schrödinger equation associated with $\psi(x)$, called a stationary state, is obtained from the factorized form using the $g(t)$ obtained above:
+
+$$\text{stationary state: } \Psi(x, t) = e^{-iEt/\hbar}\psi(x), \quad \text{with } E \in \mathbb{R} \text{ and } \hat{H}\psi = E\psi.$$
+
+A stationary state is the time-dependent solution associated with an energy eigenstate. It is the single-energy case of the time evolution we saw in [The Hamiltonian](#the-hamiltonian), where each energy component picks up the phase $e^{-iE_jt/\hbar}$. It is worth noting that not only is $\psi(x)$ an $\hat{H}$ eigenstate, the associated stationary state is also an $\hat{H}$ eigenstate,
+
+$$\hat{H}\Psi(x, t) = E\Psi(x, t),$$
+
+since the time-dependent function in $\Psi$ cancels out.
+
+The expectation value of any time-independent operator $\hat{Q}$ on a stationary state $\Psi$ is time independent because the time component only appears as a unit-norm complex phase. Thus, while a stationary state wave function $\Psi(x, t) = e^{-iEt/\hbar}\psi(x)$ depends on time, it is physically time independent. This is, in fact, the content of the observation above; no expectation value shows time dependence.
+
+So "stationary" does not mean "motionless". Even though $\vert{}\Psi(x, t)\vert{}^2$ is frozen in time, a stationary state can still have nonzero momentum and a steady, nonzero probability current $J$ (for example, a plane wave $e^{i(px - Et)/\hbar}$ represents a steady flow, like a uniform river).
+
+The superposition of stationary states with different energies is not stationary. This is clear because a stationary state is a product of a function of time and a function of position: two such states with different energies have different functions of time. It is worth noting the converse: if two distinct eigenstates $\psi_1(x)$ and $\psi_2(x)$ share the same energy $E$, then $c_1\Psi_1 + c_2\Psi_2 = e^{-iEt/\hbar}\big(c_1\psi_1(x) + c_2\psi_2(x)\big)$ still factorizes cleanly and remains a stationary state.
+
+#### Properties of Stationary States
+
+There are no energy eigenstates with energy $E < \min_x V(x)$. This is easy to see. Plug a situation like this into the Schrödinger equation and you will see that the wave function becomes unbounded (diverging as $x \to +\infty$ or $x \to -\infty$), because $\psi$ and $\psi''$ have the same sign everywhere. For example, with constant $V_0 > E$, both $e^{+\kappa x}$ and $e^{-\kappa x}$ blow up at one of the infinities.
+
+If $V(-x) = V(x)$, the energy eigenstates can be chosen to be symmetric or antisymmetric under $x \to -x$. In fact, any bound state of a one-dimensional even potential is either even or odd, because one-dimensional bound states are nondegenerate: $\psi(-x)$ has the same energy as $\psi(x)$, so it must be a multiple $c\,\psi(x)$, and applying $x \to -x$ twice gives $c^2 = 1$.
+
+Let’s examine the behavior of an energy eigenstate for the case of a general potential $V(x)$. We rewrite the time-independent Schrödinger equation by dividing by $\psi$ to get
+
+$$\frac{\psi''(x)}{\psi(x)} = -\frac{2m}{\hbar^2}\big(E - V(x)\big),$$
+
+which is convenient because there is no wave function on the right-hand side.
+
+**$E - V(x) < 0$:** This condition defines the classically forbidden region because the total energy is smaller than the potential. In this case the right-hand side of the equation above is positive. This means that the wave function and its second derivative have the same sign: both $\psi$ and $\psi''$ are positive, or both $\psi$ and $\psi''$ are negative. Such possible behaviors are summarized by saying that the wave function is convex toward the axis. Exponential functions with negative real exponents that tend to $0$ as $x \to \infty$ are examples. This represents how quantum mechanically, a particle has some probability of being found in what is a forbidden range of positions by classical mechanics, but the probability dies out the further we get into the classically forbidden region.
+
+**$E - V(x) > 0$:** This condition defines the classically allowed region because the energy is larger than the potential. In this case the right-hand side of the equation above is negative. This means that the wave function and its second derivative have opposite signs: either $\psi > 0$ and $\psi'' < 0$, or $\psi < 0$ and $\psi'' > 0$. Both options are summarized by saying that the wave function is concave toward the axis.
+
+**$V(x_0) = E$:** At $x_0$ the potential energy $V(x_0)$ is equal to the total energy $E$, making the kinetic energy zero. If $E - V(x)$ changes sign at $x_0$ (as is usually the case), then $x_0$ is, by definition, a turning point. A turning point, we claim, is an inflection point in the graph of $\psi(x)$, a point where the second derivative of $\psi$ changes sign. Not all inflection points are turning points. In fact, nodes of the wave function are inflection points.
+
+It is important to emphasize that while there are points where the wave function vanishes and there are points where its derivative vanishes, having both $\psi$ and $\psi'$ vanishing at any point in the domain of the wave function is not allowed. This is because the Schrödinger equation is a second-order linear differential equation. Assume $\psi = \psi' = 0$ at some point $x_0$ such that all derivatives of $V(x)$ exist at $x_0$. One can then use the differential equation to show that all higher derivatives of $\psi$ vanish at $x_0$ (since differentiating $\psi'' = \frac{2m}{\hbar^2}(V(x) - E)\psi$ via the product rule gives $\psi''' = \frac{2m}{\hbar^2}\big(V'\psi + (V - E)\psi'\big)$, which vanishes at $x_0$ because $\psi(x_0) = \psi'(x_0) = 0$, and repeating this shows all higher derivatives vanish at $x_0$). Assuming the wave function has a Taylor expansion around $x_0$, we conclude that the wave function must vanish identically in some neighborhood of $x_0$, and then (by the uniqueness of solutions of the differential equation) everywhere. So such a $\psi$ is not a state at all.
+
+Note that we require $\psi$ to be continuous everywhere, and $\psi'$ to be continuous wherever $V(x)$ is finite. At an infinite wall (as in the linear potential above) or a delta-function potential, $\psi'$ can jump.
+
+An $n$th excited state $\psi(x)$ must have $n$ nodes (the ground state, with no nodes, counts as the zeroth). Here a zero at a hard wall is not a node, nor do we count as nodes $\pm\infty$ when $\lim_{x\to\pm\infty} \psi(x) = 0$. When sketching $\psi$, put inflection points at the turning points and at the nodes.
+
+In the classically forbidden region, as we saw, the wave function must be convex toward the axis. The rate of decay of the wave function as we move into the forbidden region correlates with $V(x) - E$: the larger this value, the faster the decay.
+
+In the classically allowed region, the wave function is oscillatory and concave toward the axis. Its local de Broglie wavelength is $\lambda(x) = 2\pi\hbar/p(x)$, where $p(x) = \sqrt{2m(E - V(x))}$ is the local momentum. For slowly varying potentials, or high-energy bound states, the amplitude of the wave function is proportional to $\sqrt{\lambda(x)}$, so $\vert{}\psi\vert{}^2 \propto 1/p \propto 1/v$, as we saw for the [linear potential](#particle-in-a-linear-potential).
+
+For even potentials, the eigenstates are even if the number of nodes is even or odd if the number of nodes is odd.
+
+Not every energy gives an energy eigenstate. For most energy values, the solution grows without bound as $x \to \pm\infty$, so it is unphysical and therefore not a valid state. Only for particular energies are all these conditions satisfied at once, giving a normalizable wave function. This is why bound-state energies are quantized.
+
+#### Variational Principle and Hellmann–Feynman Lemma
+
+We define the energy ground state, i.e., the lowest energy level that yields a normalizable wave function. This means it satisfies the following inequality:
+
+$$E_{\text{gs}} \le \langle \psi, \hat{H}\psi \rangle, \quad \text{for any normalized } \psi.$$
+
+Here $\langle \psi, \hat{H}\psi \rangle = \int \psi^*\hat{H}\psi\,dx$ is Zwiebach's notation for $\langle\psi\vert{}\hat{H}\vert{}\psi\rangle$.
+
+The proof is quite simple. Expand any normalized trial state $\psi$ in the complete orthonormal energy eigenbasis $\{\psi_n\}$ as $\psi = \sum_n c_n \psi_n$ (with $\sum_n \vert{}c_n\vert{}^2 = 1$). Then:
+
+$$\langle \psi, \hat{H}\psi \rangle = \sum_n \vert{}c_n\vert{}^2 E_n \ge E_{\text{gs}}\sum_n \vert{}c_n\vert{}^2 = E_{\text{gs}},$$
+
+with equality if and only if $\psi$ is the exact ground state $\psi_{\text{gs}}$ (up to a phase; if the ground level is degenerate, any state in that level).
+
+This inequality gives us the variational principle, which essentially amounts to using some clever wave function, depending on the problem, to arrive at some rough upper bound of the ground state. A crude lower bound on the ground state is given by the minimum of the potential.
+
+In practice, you usually pick a trial function $\psi(x; \alpha)$ with one or more adjustable parameters $\alpha$ (like the width of a Gaussian), compute $E(\alpha) = \frac{\langle \psi, \hat{H}\psi \rangle}{\langle \psi, \psi \rangle}$ (the Rayleigh quotient, which avoids normalizing $\psi$ upfront), and minimize $E(\alpha)$ by setting $\frac{dE}{d\alpha} = 0$ to get the tightest upper bound.
+
+Variational energy estimates are surprisingly accurate. Because $E_{\text{gs}}$ is a _minimum_ of $\langle \hat{H} \rangle$, the first-order variation vanishes around $\psi_{\text{gs}}$, so an error of order $\epsilon$ in your trial wave function only produces an error of order $\epsilon^2$ in the estimated ground-state energy.
+
+In the Hellmann–Feynman lemma, the Hamiltonian $\hat{H}(\lambda)$ depends on a parameter $\lambda$. As a result, the normalized energy eigenstates $\psi_n(\lambda)$, with $n = 1, 2, \dots$, depend on $\lambda$, and their energies $E_n(\lambda)$ also depend on $\lambda$. One finds a simple expression for the rate of change of the energies with respect to $\lambda$:
+
+$$\frac{dE_n(\lambda)}{d\lambda} = \left\langle \psi_n(\lambda),\, \frac{d\hat{H}(\lambda)}{d\lambda}\psi_n(\lambda) \right\rangle.$$
+
+To arrive at this, differentiate $E_n(\lambda) = \langle \psi_n, \hat{H}\psi_n \rangle$ using the product rule:
+
+$$\frac{dE_n}{d\lambda} = \left\langle \frac{d\psi_n}{d\lambda}, \hat{H}\psi_n \right\rangle + \left\langle \psi_n, \frac{d\hat{H}}{d\lambda}\psi_n \right\rangle + \left\langle \psi_n, \hat{H}\frac{d\psi_n}{d\lambda} \right\rangle.$$
+
+Using $\hat{H}\psi_n = E_n\psi_n$ and the Hermiticity of $\hat{H}$, the first and third terms combine into $E_n \frac{d}{d\lambda}\langle \psi_n, \psi_n \rangle = E_n \frac{d}{d\lambda}(1) = 0$, leaving only the middle term.
+
+The reason $\frac{d\psi_n}{d\lambda}$ drops out here is the exact same reason first-order errors in a variational trial wave function drop out: energy eigenstates are stationary points of the expectation value $\langle \psi, \hat{H}\psi \rangle$ under small norm-preserving variations of $\psi$.
+
+This lemma is pretty useful because if you already know $E_n$ as a function of a parameter in $\hat{H}$ (like mass $m$, frequency $\omega$, or nuclear charge $Z$), you can extract expectation values by differentiating $E_n$ instead of integrating $\vert{}\psi_n\vert{}^2$. For example, in the harmonic oscillator ($E_n = \hbar\omega(n + \frac{1}{2})$), differentiating with respect to $\omega$ or $m$ immediately gives $\langle \hat{V} \rangle = \langle \hat{K} \rangle = \frac{1}{2}E_n$, and in hydrogen ($E_n \propto -e^4$), differentiating with respect to $e^2$ gives $\langle 1/r \rangle = \frac{1}{n^2 a_0}$ in one line.
 
 ## Useful Formulas
 From R Shankar's Book, Ch 01
@@ -1209,13 +1671,9 @@ Eigenvectors corresponding to distinct eigenvalues are orthogonal.
 
 ## References
 - Quantum Mechanics: The Theoretical Minimum by Leonard Susskind (As a primer only. Skip if you want serious depth)
-
 - Mastering Quantum Mechanics by Barton Zwiebach
-
 - Robert Littlejohn's [Lecture Notes](https://bohr.physics.berkeley.edu/classes/221/2021/221.html)
-
 - Quantum Mechanics: A Modern Development by Ballentine (1998 ed.)
-
 - Principles of Quantum Mechanics by R. Shankar (2nd ed.)
 
 **Reading Order**
