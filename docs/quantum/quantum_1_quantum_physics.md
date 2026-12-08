@@ -147,15 +147,15 @@ Our generic Hermitian matrix can then be explicitly written as a linear combinat
 
 $$\begin{pmatrix} c & a - ib \\ a + ib & d \end{pmatrix} = \left( \frac{c+d}{2} \right) \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + a \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + b \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} + \left( \frac{c-d}{2} \right) \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
 
-The three non-identity matrices are the Pauli matrices, representing the $\sigma_x$, $\sigma_y$, and $\sigma_z$ spin operators. While an infinite set of basis matrices exists for the 2x2 Hermitian matrix space, the ones derived here are conventionally chosen because they are mutually orthogonal under the trace inner product and also have a trace of zero. A trace of zero implies that the sum of their eigenvalues (the sum of the possible measurement outcomes) is exactly zero. This suits us when measuring spin-1/2 states, where the possible values are $+1$ and $-1$.
+The three non-identity matrices are the Pauli matrices, representing the $\sigma_x$, $\sigma_y$, and $\sigma_z$ spin operators. While an infinite set of basis matrices exists for the 2x2 Hermitian matrix space, the ones derived here are conventionally chosen because they are mutually orthogonal under the trace inner product and also have a trace of zero. A trace of zero implies that the sum of their eigenvalues (the sum of the possible measurement outcomes) is exactly zero. This suits us when measuring spin-1/2 states, where the possible values are $+1$ and $-1$. The Pauli matrixes aquare to the identity matrix, and have determinant equal to $1$. They also anticommute.
 
 The above matrices are written in the "$z$-basis", i.e., the basis where the spin-up or $+1$ state when measured along the $z$-axis is written as the column vector
 
-\begin{pmatrix} 1 \\ 0 \end{pmatrix},
+$$\begin{pmatrix} 1 \\ 0 \end{pmatrix},$$
 
 while a spin-down or $-1$ state is written as:
 
-\begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+$$\begin{pmatrix} 0 \\ 1 \end{pmatrix}.$$
 
 The states along the $x$ and $y$ axes become:
 
@@ -1254,7 +1254,9 @@ $$(\Delta A)^2(\Delta B)^2 \ge \left(\frac{1}{2}\left\langle \{\Delta\hat{A}, \D
 
 Here $\Delta\hat{A} = \hat{A} - \langle\hat{A}\rangle$ and $\Delta\hat{B} = \hat{B} - \langle\hat{B}\rangle$.
 
-### Example: Solving the Hamiltonian for a Free Particle
+## Particles in Potentials
+
+### The Hamiltonian for a Free Particle
 
 For a free particle (which we met in [Deriving the Momentum and Energy Operators](#deriving-the-momentum-and-energy-operators)), the potential energy is zero, so the Hamiltonian consists strictly of kinetic energy:
 
