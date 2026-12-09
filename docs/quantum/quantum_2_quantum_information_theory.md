@@ -29,6 +29,7 @@ If we set $\theta = \pi$, we get a $-1$ in the bottom right and the phase gate b
 - $HSH$ represents the square root of NOT gate (denoted $\sqrt{X}$), which squares to the Pauli $X$ NOT gate. Any matrix that squares to $X$ must contain complex entries. This is because the determinant of $X$ is $-1$; if a matrix with only real entries squared to $X$, its determinant squared would need to equal $-1$, which is mathematically impossible for real numbers.
 
 - **SWAP gate:** In a two-qubit system, we can define the SWAP gate, which switches the two inputs with each other, i.e., $\vert{}\psi\phi\rangle$ becomes $\vert{}\phi\psi\rangle$. We can construct this gate using outer products (given by the $\vert{}\text{final}\rangle\langle\text{initial}\vert{}$ transition operator) and writing out the transition operators for each computational basis state combination.
+
 $$\text{SWAP} = \vert{}00\rangle\langle00\vert{} + \vert{}10\rangle\langle01\vert{} + \vert{}01\rangle\langle10\vert{} + \vert{}11\rangle\langle11\vert{}$$
 
 We can also construct the matrix for SWAP (and any other permutation operation) by remembering the following rule:
@@ -71,7 +72,7 @@ $\vert{}10\rangle$ maps to $\frac{1}{\sqrt{2}}(\vert{}00\rangle - \vert{}11\rang
 $\vert{}11\rangle$ maps to $\frac{1}{\sqrt{2}}(\vert{}01\rangle - \vert{}10\rangle)$ or $\vert{}\Psi^-\rangle$.
 
 ---
-Note that there is nothing different going in all these gates compared to what has already been seen. The gates, such as the Pauli matrices, simply act on the column vectors as unitary operators and create new column vectors via matrix multiplication. However, care must be taken regarding phase. For example, the $\sigma_x$ gate acts as a NOT gate in the $z$-basis, but in the $x$-basis, it does **not** function as a bit flip on $\vert{}+\rangle$ and $\vert{}-\rangle$. This is because these are its eigenvectors. However, since the eigenvalue of $\vert{}-\rangle$ is $-1$, $\sigma_x$ keeps \vert{}+\rangle$ unchanged but converts $\vert{}-\rangle$ to -$\vert{}-\rangle$.
+Note that there is nothing different going in all these gates compared to what has already been seen. The gates, such as the Pauli matrices, simply act on the column vectors as unitary operators and create new column vectors via matrix multiplication. However, care must be taken regarding phase. For example, the $\sigma_x$ gate acts as a NOT gate in the $z$-basis, but in the $x$-basis, it does **not** function as a bit flip on $\vert{}+\rangle$ and $\vert{}-\rangle$. This is because these are its eigenvectors. However, since the eigenvalue of $\vert{}-\rangle$ is $-1$, $\sigma_x$ keeps $\vert{}+\rangle$ unchanged but converts $\vert{}-\rangle$ to $-\vert{}-\rangle$.
 
 If $\vert{}-\rangle$ exists in isolation, this minus sign is a global phase and can be mathematically dropped without altering observable physics. However, when it is part of a larger superposition (a relative phase), it governs quantum interference and must be rigorously tracked.  
 
@@ -267,9 +268,11 @@ An easy way take the reduced density matrix of $A$ in $A \otimes B$ i.e. if we w
 $$\rho =\left (\frac{1}{2}\vert{}0\rangle\langle0\vert{} \otimes \vert{}0\rangle\langle0\vert{} + \frac{1}{2}\vert{}1\rangle\langle1\vert{} \otimes \vert{}+\rangle\langle+\vert{} \right)$$
 
 To get $\rho_A$, we must trace out $B$, i.e. both $\vert{}0\rangle\langle0\vert$ and $\vert{}+\rangle\langle+\vert$. Taking the trace of an outer product is the same as calculating the inner product, which is $1$ for both of these. Thus, we have:
+
 $$\rho_A = \frac{1}{2}\vert{}0\rangle\langle0\vert{} + \frac{1}{2}\vert{}1\rangle\langle1\vert{}$$
 
 Similarly, 
+
 $$\rho_B = \frac{1}{2}\vert{}0\rangle\langle0\vert{} + \frac{1}{2}\vert{}+\rangle\langle+\vert{}$$
 
 ## Closed vs Open Systems
@@ -370,7 +373,7 @@ Entangling the system and environment qubits via a CNOT gate sets the system qub
 
 We can write this out in the Stinespring representation. Let the initial system state be a superposition $\vert{}\psi\rangle = \alpha\vert{}0\rangle + \beta\vert{}1\rangle$. Its density matrix $\rho_s$ is:
 
-$$\rho_s = \vert{}\alpha\vert{}^2\vert{}0\rangle\langle0\vert{} + \alpha\beta^\*\vert{}0\rangle\langle1\vert{} + \alpha^*\beta\vert{}1\rangle\langle0\vert{} + \vert{}\beta\vert{}^2\vert{}1\rangle\langle1\vert{}$$
+$$\rho_s = \vert{}\alpha\vert{}^2\vert{}0\rangle\langle0\vert{} + \alpha\beta^*\vert{}0\rangle\langle1\vert{} + \alpha^*\beta\vert{}1\rangle\langle0\vert{} + \vert{}\beta\vert{}^2\vert{}1\rangle\langle1\vert{}$$
 
 The combined initial state of the joint system is $\rho_s \otimes \vert{}0\rangle\langle0\vert{}_e$.
 
@@ -380,7 +383,7 @@ $$U = \vert{}00\rangle\langle00\vert{} + \vert{}01\rangle\langle01\vert{} + \ver
 
 Applying the unitary evolution to the joint initial state $U (\rho_s \otimes \vert{}0\rangle\langle0\vert{}_e) U^\dagger$ yields the entangled density matrix:  
 
-$$\rho_{total} = \vert{}\alpha\vert{}^2\vert{}00\rangle\langle00\vert{} + \alpha\beta^\*\vert{}00\rangle\langle11\vert{} + \alpha^\*\beta\vert{}11\rangle\langle00\vert{} + \vert{}\beta\vert{}^2\vert{}11\rangle\langle11\vert{}$$
+$$\rho_{total} = \vert{}\alpha\vert{}^2\vert{}00\rangle\langle00\vert{} + \alpha\beta^*\vert{}00\rangle\langle11\vert{} + \alpha^*\beta\vert{}11\rangle\langle00\vert{} + \vert{}\beta\vert{}^2\vert{}11\rangle\langle11\vert{}$$
 
 To find the output state of the system $\rho_o$, we trace out the environment:
 
@@ -716,6 +719,7 @@ $$1 - F(\vert{}\psi\rangle, \sigma)^2 \leq D(\vert{}\psi\rangle, \sigma).$$
 In keeping with the statement above that the distance between two systems corresponds to the best possible distinction one can make between them via POVMs, we can also write
 
 $$D(\rho, \sigma) = \max_{\{E_m\}} D(p_m, q_m)$$
+
 $$F(\rho, \sigma) = \min_{\{E_m\}} F(p_m, q_m),$$
 
 where the maximum and minimum is over all POVMs $\{E_m\}$, and $p_m \equiv \text{tr}(\rho E_m)$, $q_m \equiv \text{tr}(\sigma E_m)$ are the probability distributions for $\rho$ and $\sigma$ corresponding to the POVM $\{E_m\}$. This represents the optimal measurement strategy that provides the best possible statistical distinction between the two quantum states.

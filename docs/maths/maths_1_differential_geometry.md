@@ -961,6 +961,7 @@ Scalar densities (like mass density $\rho\,ds$, charge density $\lambda\,ds$, or
 Differential forms (like work $\omega=F_x\,dx+F_y\,dy$ or magnetic circulation) transform with the signed Jacobian ($\varphi_1'(a)$ or $\det(D\varphi)$). Traversing the semicircle from left to right ($a:-1\to 1$) versus right to left ($a:1\to -1$) must negate the work done by the field, and it is this exact sign flip without absolute value bars that allows shared interior boundaries to cancel out in Stokes' Theorem.
 
 ---
+
 ### 2-Forms
 
 Now instead of working with curves, we may want to integrate over surfaces or more generally over k-dimensional surfaces. You can only integrate a $k$-form over a $k$-dimensional domain. A 1-form can only be integrated over a 1D curve, and only a 2-form can be integrated over a 2D surface (like a hemisphere).
@@ -1250,9 +1251,37 @@ Every exterior derivative uses the exact same recipe: integrate the $k$-form ove
 
 **You can convert the 1-form to a flux 2-form (using the 3D metric / Hodge star).** Physically, a 1-form $\omega=F_x\,dx+F_y\,dy+F_z\,dz$ represents work/circulation along a path, whereas integrating a vector field across a surface measures flux. Our $\omega = x\,dy$ is the work 1-form of $\mathbf{F}=(0,x,0)$. To compute the flux of that same vector field through the hemisphere, you replace the 1-form with its [Hodge dual](#hodge-hodge-duals) 2-form $\star\omega=x\,dz\wedge dx$, which takes two tangent vectors and integrates cleanly over $M$. This computes a different quantity. The flux of $(0, x, 0)$ through the hemisphere is $0$, because the contributions from $x > 0$ and $x < 0$ cancel, not the $\pi$ of the first two options.
 
+### Differential Forms As An Inner Product
+It is useful to see that the domain of integration and the $p$-form being integrated act as "an inner product" (actually a bilinear pairing, but more on that in a little while) over the real field. After all, integration of a form over a domain results in a scalar, so this shouldn't feel so odd. We can therefore write:
+
+$$\langle S, \omega \rangle = \int_S \omega.$$
+
+Now consider
+
+$$\langle S, d\omega \rangle = \int_S d\omega.$$
+
+In keeping with the adjoint property from linear algebra ($\langle u, Av \rangle = \langle A^\dagger u, v \rangle$), moving the operator $d$ from the right slot to the left slot turns it into its adjoint, which is the boundary operator $\partial$:
+
+$$\langle S, d\omega \rangle = \langle \partial S, \omega \rangle.$$
+
+So the boundary operator $\partial$ is the adjoint of the exterior derivative $d$ (and vice versa). This adjoint relation is not an extra assumption: it is Stokes' theorem, written in the pairing notation:
+
+$$\langle S, d\omega \rangle = \langle \partial S, \omega \rangle \quad \Longleftrightarrow \quad \int_S d\omega = \int_{\partial S} \omega.$$
+
+**"inner product" vs. "bilinear pairing":** Strictly speaking, $\langle S, \omega \rangle = \int_S \omega$ is a bilinear (dual) pairing, not an inner product. An inner product takes two vectors from the same vector space (and is symmetric and positive-definite), whereas here $S$ (an oriented domain / chain) and $\omega$ (a differential form) live in two different spaces. It is also different from the inner product of two forms built with the Hodge star in [Stuff You Can Do With A Metric](#stuff-you-can-do-with-a-metric), under which $d$ has a different adjoint, the codifferential $d^\dagger$.
+
+We can do a 1D check with the Fundamental Theorem of Calculus. For a 1D interval $S = [a, b]$ and a $0$-form (function) $f$, the oriented boundary $\partial [a, b]$ is the point $b$ counted with a plus sign and the point $a$ counted with a minus sign, and pairing a $0$-form with a point means evaluating it there. So $\langle [a, b], df \rangle = \langle \partial[a, b], f \rangle$ immediately becomes $\int_a^b f'(x)\,dx = f(b) - f(a)$.
+
+Now restrict the pairing to cycles (chains $Z$ with $\partial Z = 0$) and closed forms ($d\omega = 0$). A boundary $\partial S$ pairs to zero with every closed form, since $\langle \partial S, \omega \rangle = \langle S, d\omega \rangle = 0$, and an exact form $d\eta$ pairs to zero with every cycle, since $\langle Z, d\eta \rangle = \langle \partial Z, \eta \rangle = 0$. So adding a boundary to a cycle, or an exact form to a closed form, leaves the pairing unchanged, and it descends to a pairing between homology (cycles modulo boundaries: holes in the space, measured by $\partial$) and de Rham cohomology (closed forms modulo exact forms: closed forms that fail to be exact, measured by $d$). De Rham's theorem says this pairing is an exact duality. We look at cohomology in more detail in [de Rham Cohomology](#de-rham-cohomology).
+
+Based on this "inner product" picture, we also see why $d^2 = 0$ is the mirror image of $\partial^2 = 0$. Applying this adjoint relation twice gives a two-line proof connecting geometry to calculus. Since the boundary of a boundary is always empty ($\partial(\partial S) = \emptyset$), we have:
+
+$$\langle S, d(d\omega) \rangle = \langle \partial S, d\omega \rangle = \langle \partial(\partial S), \omega \rangle = \langle \emptyset, \omega \rangle = 0$$
+
+for every domain $S$, which forces $d^2\omega = 0$ identically.
 ### Cells, Chains and Stokes' Theorem
 
-[The subsection above](#stokes-theorem-but-more-profound) proved Stokes' theorem on one tiny parallelogram, where $d\omega$ is the signed circulation around its four edges per unit area. Extending that to a whole curve, surface or solid takes two pieces of bookkeeping: which regions we integrate over, and how to write "the boundary" with signs so shared interior faces cancel. Cells, chains and $\partial$ provide that bookkeeping, turning the classical integral theorems into one formula and most of the [Common Identities](#common-identities) into two rules of $d$.
+[Stokes' Theorem But More Profound!](#stokes-theorem-but-more-profound) proved Stokes' theorem on one tiny parallelogram, where $d\omega$ is the signed circulation around its four edges per unit area. Extending that to a whole curve, surface or solid takes two pieces of bookkeeping: which regions we integrate over, and how to write "the boundary" with signs so shared interior faces cancel. Cells, chains and $\partial$ provide that bookkeeping, turning the classical integral theorems into one formula and most of the [Common Identities](#common-identities) into two rules of $d$.
 
 To integrate over a curved patch or solid, we start from a flat parameter box $[a_1, b_1]\times\dots\times[a_n, b_n]$, which rescales linearly to the unit cube $I^n = [0, 1]^n$ with faces at $x_i = 0$ and $x_i = 1$. An $n$-cell $\sigma$ in $\mathbb{R}^m$ (or singular cube) is the image of a smooth map $\varphi: I^n \to \mathbb{R}^m$ with a chosen orientation, an ordering of $(x_1, \dots, x_n)$ that fixes the Jacobian's sign. A $0$-cell is a point, and $-\sigma$ reverses the orientation. For example, $\varphi(r, \theta) = (r\cos\pi\theta,\, r\sin\pi\theta)$ maps $I^2$ onto the upper unit half-disc and collapses $r = 0$ to $(0, 0)$, so discs and balls are single cells.
 
@@ -1266,7 +1295,7 @@ The boundary $\partial\sigma$ of an $n$-cell is an $(n - 1)$-chain whose signs r
 
 $$\partial\sigma = \varphi(1, t) - \varphi(0, t) - \varphi(t, 1) + \varphi(t, 0)$$
 
-These signs walk counterclockwise around $I^2$ (Figure 16(a)), matching the tiny parallelogram in [the subsection above](#stokes-theorem-but-more-profound). For a general $n$-cell $\varphi: I^n \to \mathbb{R}^m$, signs alternate across the $n$ coordinate pairs:
+These signs walk counterclockwise around $I^2$ (Figure 16(a)), matching the tiny parallelogram in [Stokes' Theorem But More Profound!](#stokes-theorem-but-more-profound). For a general $n$-cell $\varphi: I^n \to \mathbb{R}^m$, signs alternate across the $n$ coordinate pairs:
 
 $$\partial\sigma = \sum_{i=1}^n (-1)^{i+1}\left(\varphi\big|_{x_i = 1} - \varphi\big|_{x_i = 0}\right)$$
 
@@ -1290,7 +1319,7 @@ Generalized Stokes' theorem says that for a smooth $(n - 1)$-form $\omega$ on $\
 
 $$\int_{\partial C}\omega = \int_C d\omega$$
 
-Applied twice, this pairs $\partial\partial = \emptyset$ with $d^2 = 0$: $\int_{\partial(\partial C)}\omega = \int_{\partial C} d\omega = \int_C d(d\omega) = 0$. We prove the theorem in three stages: unit cube, cell, chain.
+Applied twice, this pairs $\partial\partial = \emptyset$ with $d^2 = 0$, as we saw in [Differential Forms As An Inner Product](#differential-forms-as-an-inner-product): $\int_{\partial(\partial C)}\omega = \int_{\partial C} d\omega = \int_C d(d\omega) = 0$. We prove the theorem in three stages: unit cube, cell, chain.
 
 On $I^3 \subset \mathbb{R}^3$, take one basis term $\omega = a(x_1, x_2, x_3)\,dx_2\wedge dx_3$, so $d\omega = \frac{\partial a}{\partial x_1}\,dx_1\wedge dx_2\wedge dx_3$, and cut $I^3$ into small boxes of side $t$:
 

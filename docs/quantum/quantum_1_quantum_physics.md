@@ -100,6 +100,19 @@ $$\sum_m M_m^\dagger M_m = I$$
 
 Measurements cascade sequentially. If we perform a measurement corresponding to operator $M$ followed immediately by a measurement corresponding to operator $L$, the successive state updates are $L(M\vert{}\psi\rangle)$. The combined, effective measurement operator is therefore $LM$.
 
+Before going further, note a property of the complex spaces that quantum mechanics uses: if $\langle v \vert{}T\vert{} v \rangle = 0$ for all vectors $v$ in the vector space, then $T = 0$. This need not hold in a real vector space, where the scalar components of vectors and operators are real numbers: there $T$ may simply be a rotation by ninety degrees. With complex scalar components it does hold. Applied to $T = A - B$, it means that if $\langle v \vert{}A\vert{} v \rangle = \langle v \vert{}B\vert{} v \rangle$ for all vectors $v$, then $A = B$: an operator is fixed by its expectation values in all states, which establishes uniqueness of operators.
+
+The rotation counterexample works over the reals but not over the complex numbers because over $\mathbb{R}$, the $90^\circ$ rotation $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ has no eigenvectors: every vector gets turned away from itself by $90^\circ$, so $Rv$ is always orthogonal to $v$ and $\langle v, Rv \rangle = 0$, although $R \neq 0$. Over $\mathbb{C}$, the Fundamental Theorem of Algebra guarantees that every operator on a finite-dimensional complex space has at least one eigenvector $v$ ($Tv = \lambda v$).
+
+For $R$, that eigenvector is literally $v = \begin{pmatrix} 1 \\ i \end{pmatrix}$, since $R\begin{pmatrix} 1 \\ i \end{pmatrix} = -i\begin{pmatrix} 1 \\ i \end{pmatrix}$. In $\mathbb{C}^2$, $R$ does not rotate $v$ by $90^\circ$: it leaves $v$ pointing along the exact same complex line, just scaled by $-i$. Because $Rv$ is parallel to $v$ rather than orthogonal to it, $\langle v, Rv \rangle = -i\Vert{}v\Vert{}^2 \neq 0$.
+
+An eigenvector alone does not prove the claim, though. It only shows that every eigenvalue of such a $T$ is $0$, since $\langle v, Tv \rangle = \lambda\Vert{}v\Vert{}^2$, and $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ has only the eigenvalue $0$ without being the zero matrix. The proof uses the freedom to multiply vectors by $i$. With the inner product linear in its second slot, expanding gives, for any vectors $u$ and $w$,
+
+$$\langle u + w, T(u + w)\rangle - \langle u - w, T(u - w)\rangle = 2\big(\langle u, Tw\rangle + \langle w, Tu\rangle\big),$$
+
+$$\langle u + iw, T(u + iw)\rangle - \langle u - iw, T(u - iw)\rangle = 2i\big(\langle u, Tw\rangle - \langle w, Tu\rangle\big).$$
+
+If every $\langle v, Tv\rangle$ vanishes, both left sides are $0$, so both brackets on the right are $0$. Adding them gives $\langle u, Tw\rangle = 0$ for all $u$ and $w$, so $T = 0$. Over $\mathbb{R}$ only the first identity is available, and it forces only $\langle u, Tw\rangle = -\langle w, Tu\rangle$: $T$ is antisymmetric, as the rotation is.
 ### Positive Operator-Valued Measures (POVM)
 
 If we define a new operator $E_m = M_m^\dagger M_m$, then $E_m$ is automatically a positive semidefinite Hermitian operator, since $\langle\psi\vert{}M_m^\dagger M_m\vert{}\psi\rangle = \Vert{}M_m\vert{}\psi\rangle\Vert{}^2 \ge 0$. The set of operators $\{E_m\}$ constitutes a Positive Operator-Valued Measure (POVM).
@@ -147,7 +160,7 @@ Our generic Hermitian matrix can then be explicitly written as a linear combinat
 
 $$\begin{pmatrix} c & a - ib \\ a + ib & d \end{pmatrix} = \left( \frac{c+d}{2} \right) \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + a \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + b \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} + \left( \frac{c-d}{2} \right) \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
 
-The three non-identity matrices are the Pauli matrices, representing the $\sigma_x$, $\sigma_y$, and $\sigma_z$ spin operators. While an infinite set of basis matrices exists for the 2x2 Hermitian matrix space, the ones derived here are conventionally chosen because they are mutually orthogonal under the trace inner product and also have a trace of zero. A trace of zero implies that the sum of their eigenvalues (the sum of the possible measurement outcomes) is exactly zero. This suits us when measuring spin-1/2 states, where the possible values are $+1$ and $-1$. The Pauli matrixes aquare to the identity matrix, and have determinant equal to $1$. They also anticommute.
+The three non-identity matrices are the Pauli matrices, representing the $\sigma_x$, $\sigma_y$, and $\sigma_z$ spin operators. While an infinite set of basis matrices exists for the 2x2 Hermitian matrix space, the ones derived here are conventionally chosen because they are mutually orthogonal under the trace inner product and also have a trace of zero. A trace of zero implies that the sum of their eigenvalues (the sum of the possible measurement outcomes) is exactly zero. This suits us when measuring spin-1/2 states, where the possible values are $+1$ and $-1$. Each Pauli matrix squares to the identity matrix and has determinant $-1$, the product of its eigenvalues $+1$ and $-1$. Any two different Pauli matrices anticommute: $\sigma_x\sigma_y = -\sigma_y\sigma_x$, and likewise for the other pairs.
 
 The above matrices are written in the "$z$-basis", i.e., the basis where the spin-up or $+1$ state when measured along the $z$-axis is written as the column vector
 
@@ -287,6 +300,10 @@ $$\vert{}\psi\rangle = \cos\left(\frac{\theta}{2}\right)\vert{}0\rangle + e^{i\p
 
 Comparing this with the ratio form yields $z = \frac{\beta}{\alpha} = e^{i\phi}\tan\left(\frac{\theta}{2}\right)$, which is the stereographic projection of the Bloch sphere onto the complex plane.
 
+![Meridian cross-section of the unit Bloch sphere showing stereographic projection from the South pole onto the equatorial complex plane.](figures/quantum1_bloch_stereographic.png)
+
+*Figure 1. Meridian cross-section of the unit Bloch sphere showing stereographic projection from the South pole $\vert{}1\rangle$ onto the equatorial complex plane ($Z = 0$). A ray from $\vert{}1\rangle$ through a state at polar angle $\theta = 60^\circ$ subtends the inscribed half-angle $\theta/2 = 30^\circ$ and crosses the equator at radius $\vert{}z\vert{} = \tan(\theta/2) \approx 0.58$. On this slice, the North pole $\vert{}0\rangle$ maps to $0$, the equator states $\vert{}\pm x\rangle$ map to $\pm 1$, and the South pole $\vert{}1\rangle$ maps to infinity.*
+
 ### How General POVMs Help
 
 Taking the example from earlier, let us say we are given a state that is either $\vert{}1\rangle$ (spin down along z) or $\vert{}+\rangle$ (spin up along x). These are not orthogonal, so we cannot measure or distinguish between the two with certainty.
@@ -300,6 +317,10 @@ So if the measurement shows up as $\vert{}0\rangle$, we started off with $\vert{
 The catch is the scalar multiplier $c$ of each operator, and the fact that since these two operators are not orthogonal, we need to define a new catch-all operator $I - c\vert{}0\rangle\langle0\vert{} - c\vert{}-\rangle\langle-\vert{}$ to satisfy the completeness relation, which accounts for the indecisive outcomes. If we were to calculate the percentage of time with which we can claim an outcome with absolute certainty, it works out to $0.5(c/2 + c/2) = c/2$.
 
 From the completeness requirement (ensuring the catch-all operator remains positive semi-definite), we can calculate $c$ to be $\frac{\sqrt{2}}{1+\sqrt{2}}$. So the certainty here works out to approximately $0.29$, which is better than the $0.25$ we had earlier. The downside is we cannot determine the post-measurement state when the catch-all indecisive outcome occurs.
+
+![Two-panel diagram showing the real ket-plane directions of a three-outcome POVM and the positivity ceiling on its unambiguous identification rate.](figures/quantum1_povm_discrimination.png)
+
+*Figure 2. Unambiguous discrimination of an equal mixture of the non-orthogonal states $\vert{}1\rangle$ and $\vert{}+\rangle = (\vert{}0\rangle + \vert{}1\rangle)/\sqrt{2}$. (a) In the real $(\vert{}0\rangle, \vert{}1\rangle)$ ket plane, $E_1 = c\vert{}0\rangle\langle 0\vert{}$ is orthogonal to $\vert{}1\rangle$ and $E_2 = c\vert{}-\rangle\langle -\vert{}$ is orthogonal to $\vert{}+\rangle$, while the catch-all operator $E_3 = I - E_1 - E_2$ points along the $67.5^\circ$ bisector at its positivity limit. (b) As the weight $c$ increases, the unambiguous success probability $P(c) = c/2$ rises past the projective ceiling of $0.25$ until the smaller eigenvalue $\lambda_{\min}(E_3) = 1 - c(1 + 1/\sqrt{2})$ reaches $0$ at $c_{\max} = \sqrt{2}/(1 + \sqrt{2}) \approx 0.586$, giving $P(c_{\max}) \approx 0.293$.*
 
 ## Deriving the Momentum and Energy Operators
 We start from the de Broglie plane wave of a free particle, $\Psi(x, t) = e^{i(kx - \omega t)}$, with $p = \hbar k$ and $E = \hbar\omega$. Note that apart from the variables of position and time, both $k$ and $\omega$ are variables unless specified, but are related to each other by the momentum-energy relation. If we fix the momentum, then we get a wave function for that specific momentum with the values of $k$ and $\omega$ fixed. We denote such a wave function as $\Psi_p(x,t)$, which indicates that this is wave function for a specific momentum $p$. Because $k = \frac{p}{\hbar}$ and $\omega = \frac{E}{\hbar} = \frac{p^2}{2m\hbar}$ are fixed once $p$ is chosen, this wave function is really a shorthand for:
@@ -432,6 +453,66 @@ Another physical requirement for this operator is perfect reversibility. Time ev
 
 Determinism in both directions does not mean we can determine the exact value upon measurement of the state. The measurement will still yield values according to probabilities. Unitarity instead means the probability distribution, the expectation value, and the superposition of states will evolve deterministically with time.
 
+### Relating Unitary and Hermitian Operators
+
+Note that the exponentiation of $i$ times certain Hermitian operators gives a unitary operator:
+
+$$\hat{M} \text{ Hermitian} \implies e^{i\hat{M}} \text{ is unitary}.$$
+
+The proof uses the power series $e^{i\hat{M}} = \sum_{n=0}^{\infty} \frac{(i\hat{M})^n}{n!}$. Taking the Hermitian conjugate term by term flips $i \to -i$ and $\hat{M} \to \hat{M}^\dagger = \hat{M}$, giving $\big(e^{i\hat{M}}\big)^\dagger = e^{-i\hat{M}^\dagger} = e^{-i\hat{M}}$. Since $\hat{M}$ commutes with itself, $\big(e^{i\hat{M}}\big)^\dagger e^{i\hat{M}} = e^{-i\hat{M}} e^{i\hat{M}} = I$.
+
+This identity is the bridge in quantum mechanics between observables (Hermitian operators, which have real eigenvalues) and physical transformations (unitary operators, which preserve inner products and total probability):
+
+**Time evolution:** $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ (generated by the Hamiltonian $\hat{H}$)
+
+**Spatial translation:** $\hat{T}(a) = e^{-i\hat{p}a/\hbar}$ (generated by momentum $\hat{p}$)
+
+**Spatial rotation:** $\hat{R}_{\hat{\mathbf{n}}}(\theta) = e^{-i\theta\,\hat{\mathbf{n}}\cdot\hat{\mathbf{L}}/\hbar}$ (generated by angular momentum $\hat{\mathbf{L}}$)
+
+Note that in finite-dimensional spaces, every Hermitian matrix $\hat{M}$ produces a unitary $e^{i\hat{M}}$. In infinite-dimensional Hilbert spaces, $\hat{M}$ must strictly be self-adjoint (not merely Hermitian/symmetric) for $e^{i\hat{M}}$ to be a well-defined unitary operator.
+
+In finite-dimensional spaces, Hermitian and self-adjoint mean the exact same thing. In infinite-dimensional Hilbert spaces, they split apart because of one crucial issue: domains (the caveat we met in [The Adjoint (Not the Adjugate)](../maths/maths_0_linear_and_abstract_algebra.md#the-adjoint-not-the-adjugate) in Maths 0).
+
+An unbounded operator like $\hat{p} = -i\hbar\frac{d}{dx}$ or $\hat{x}$ cannot act on every vector in $L^2(\mathbb{R})$. For instance, a square-integrable function might not be differentiable, or $x\psi(x)$ might no longer be square-integrable. Therefore, an operator in infinite dimensions is never just a formula; it is a formula paired with a specific domain $D(A) \subset \mathcal{H}$ of allowed functions.
+
+| Property | Mathematical Condition | Domain Relation |
+| --- | --- | --- |
+| **Hermitian** | $\langle \phi, A\psi \rangle = \langle A\phi, \psi \rangle$ for all $\phi, \psi \in D(A)$ | $D(A) \subseteq D(A^\dagger)$ (so $A \subseteq A^\dagger$) |
+| **Self-Adjoint** | Hermitian and $A^\dagger$ has the exact same domain as $A$ | $D(A) = D(A^\dagger)$ (so $A = A^\dagger$) |
+
+In finite dimensions, every operator is defined on the entire space ($D(A) = V$), so $D(A) \subseteq D(A^\dagger) \subseteq V$ automatically forces $D(A) = D(A^\dagger)$. In infinite dimensions, $D(A)$ can be strictly smaller than $D(A^\dagger)$, making $A$ Hermitian without being self-adjoint.
+
+Momentum is a classic example. Take $\hat{p} = -i\hbar\frac{d}{dx}$ on the Hilbert space $L^2([0, L])$. To find $\hat{p}^\dagger$, integrate by parts:
+
+$$\langle \phi, \hat{p}\psi \rangle = \int_0^L \phi^*(x)\left(-i\hbar\frac{d\psi}{dx}\right)dx = \langle \hat{p}\phi, \psi \rangle - i\hbar\Big[\phi^*(L)\psi(L) - \phi^*(0)\psi(0)\Big]$$
+
+Whether $\hat{p}$ is merely Hermitian or genuinely self-adjoint depends entirely on the boundary conditions you put in $D(\hat{p})$:
+
+With hard-wall boundary conditions $\psi(0) = \psi(L) = 0$, $\hat{p}$ is Hermitian but not self-adjoint. If every $\psi \in D(\hat{p})$ vanishes at both endpoints, the boundary term $\phi^*(L)\psi(L) - \phi^*(0)\psi(0)$ is automatically $0$ for **every** differentiable $\phi$, regardless of $\phi(0)$ and $\phi(L)$.
+
+That means $\hat{p}^\dagger$ has no boundary conditions at all: $D(\hat{p}) \subsetneq D(\hat{p}^\dagger)$.
+
+$\hat{p}$ has no eigenfunctions at all: the only solutions to $-i\hbar\psi' = p\psi$ are $C e^{ipx/\hbar}$, and enforcing $\psi(0) = 0$ forces $C = 0$.
+
+Meanwhile, $\hat{p}^\dagger$ (which has no boundary conditions) has every complex number $p \in \mathbb{C}$ as an eigenvalue, because $e^{ipx/\hbar}$ is square-integrable on the finite interval $[0, L]$ for any complex $p$.
+
+With periodic boundary conditions $\psi(L) = e^{i\theta}\psi(0)$, for a fixed real phase $\theta$ ($\theta = 0$ is ordinary periodicity, other values twist it), $\hat{p}$ is self-adjoint. Now $\psi(0)$ can be any number. Plugging the condition into the boundary term, the term must vanish:
+
+$$\phi^*(L)e^{i\theta}\psi(0) - \phi^*(0)\psi(0) = \psi(0)\Big(\phi^*(L)e^{i\theta} - \phi^*(0)\Big) = 0$$
+
+Because $\psi(0)$ is arbitrary, this vanishes if and only if $\phi^*(L)e^{i\theta} = \phi^*(0)$, which (taking the complex conjugate) forces $\phi(L) = e^{i\theta}\phi(0)$, the **exact same boundary condition** on $\phi$.
+
+Now $D(\hat{p}) = D(\hat{p}^\dagger)$: $\hat{p}$ is **self-adjoint**, and it has a complete, orthonormal eigenbasis $\psi_n(x) = \frac{1}{\sqrt{L}}e^{i(2\pi n + \theta)x/L}$ with real eigenvalues $p_n = \frac{\hbar(2\pi n + \theta)}{L}$, for every integer $n$.
+
+Every major theorem that quantum mechanics relies on for physical observables requires **self-adjointness**, not just Hermiticity:
+
+**Completeness (The Spectral Theorem):** Only a self-adjoint operator is guaranteed to have a complete set of real eigenvalues and spectral projectors $\int \lambda\,dE(\lambda)$. As the hard-wall case showed, a merely Hermitian operator can have an empty set of eigenstates.
+
+**Unitary Evolution & Symmetries (Stone's Theorem):** $U(t) = e^{-iAt/\hbar}$ is a well-defined unitary group (preserving probability for all $t$) **if and only if** $A$ is self-adjoint. For example, on the half-line $[0, \infty)$, the reason $\hat{p}$ has no self-adjoint extension is physically transparent: $\hat{p}$ generates spatial translations $e^{-ia\hat{p}/\hbar}$, and you cannot smoothly translate a wave packet to the left past the hard wall at $x = 0$ without losing probability.
+
+**No Probability Leakage:** For a Hamiltonian $\hat{H}$, choosing a self-adjoint domain is mathematically equivalent to specifying the physical boundary conditions (reflecting wall, periodic ring, etc.) that prevent probability current from leaking out of the system.
+
+In short, Hermiticity only guarantees that expectation values $\langle \psi, A\psi \rangle$ are real on $D(A)$; self-adjointness is what ensures the operator actually has a complete real spectrum and generates valid unitary physics.
 ### Measurement vs State Change
 In the case of Hermitian operators and observables, we say that multiplying the operator matrix by a state vector does not represent the physical state of the system during or after the measurement. It is just a mathematical operation.
 
@@ -472,6 +553,8 @@ $$i\epsilon (K^\dagger - K) = 0$$
 Which requires that:
 
 $$K = K^\dagger$$
+
+This is the converse of what we saw in [Relating Unitary and Hermitian Operators](#relating-unitary-and-hermitian-operators), where a Hermitian operator in the exponent gave a unitary one.
 
 ## Time Dependence
 ### The Time-Dependent Schrödinger Equation
@@ -1037,6 +1120,10 @@ $$v_g = \left.\frac{d\omega}{dk}\right\vert_{k_0}.$$
 
 For the free matter wave, $\omega(k) = \hbar k^2/2m$ (as we saw in [Why Wave Functions in the First Place?](#why-wave-functions-in-the-first-place)), so $v_g = \hbar k_0/m = p/m$, the classical velocity of the particle, while the phase velocity $v_p = \hbar k_0/2m$ is only half of it. The crests drift through the packet, but the packet itself moves at the particle's speed.
 
+![Dispersion parabola comparing tangent and secant slopes alongside three time snapshots of a free Gaussian wave packet whose envelope outruns a tracked phase crest.](figures/quantum1_phase_group_velocity.png)
+
+*Figure 3. Phase velocity $v_p$ versus group velocity $v_g$ for a free non-relativistic matter wave with $\omega(k) = \hbar k^2/(2m)$. (a) At wavenumber $k_0$, the tangent line hits the horizontal axis at $k_0/2$ and therefore has twice the slope of the secant from the origin, giving $v_g = 2v_p$. (b) Snapshots of a free Gaussian wave packet ($\sigma_0 = 2\,\ell$, $k_0 = 5/\ell$) at $t = 0$, $0.8\,\tau_0$, and $1.6\,\tau_0$ ($\tau_0 = m\ell^2/\hbar$): while the envelope peak advances to $x = 4.0\,\ell$ and $8.0\,\ell$ at speed $v_g$, the individual crest marked at $x = 0$ advances only to $2.0\,\ell$ and $4.0\,\ell$ at speed $v_p = v_g/2$, drifting into the rear of the packet.*
+
 ### Position and Momentum Operators
 Though position and momentum are continuous observables, they are represented by operators, denoted as $\hat{X}$ and $\hat{P}$. Just as operators in the discrete regime act on state vectors (whose components represent complex probability amplitudes), in the continuous regime, operators act directly on the wavefunction.
 
@@ -1048,7 +1135,7 @@ These are not eigenvalue equations, since $x$ and $p$ vary. Every real $x$ is an
 
 We can also represent the momentum operator $\hat{P}$ in the position basis $x$. We met it earlier, from the de Broglie wave, in [Deriving the Momentum and Energy Operators](#deriving-the-momentum-and-energy-operators); here we derive it from translation symmetry. To do this, we recognize that momentum is the physical quantity that generates linear movement. Therefore, momentum is the generator of spatial translation.
 
-In quantum mechanics, symmetries and transformations are governed by Stone's Theorem. This theorem dictates that any continuous, unitary transformation $T(\epsilon)$ parameterized by a continuous real spatial variable $\epsilon$ is constructed by placing a Hermitian operator (the generator $\hat{P}$) into a complex exponential. To ensure dimensional consistency, we divide by $\hbar$:
+As we saw in [Relating Unitary and Hermitian Operators](#relating-unitary-and-hermitian-operators), symmetries and transformations in quantum mechanics are governed by Stone's Theorem. This theorem dictates that any continuous, unitary transformation $T(\epsilon)$ parameterized by a continuous real spatial variable $\epsilon$ is constructed by placing a Hermitian operator (the generator $\hat{P}$) into a complex exponential. To ensure dimensional consistency, we divide by $\hbar$:
 
 $$T(\epsilon) = \exp\left(-\frac{i\epsilon}{\hbar}\hat{P}\right)$$
 
@@ -1152,7 +1239,7 @@ The expectation value and eigenvalues of a Hermitian operator are real. The eige
 
 Even when $[\hat{Q}_1, \hat{Q}_2] \neq 0$, two combinations are always Hermitian: the symmetrized product (anticommutator) $\frac{1}{2}(\hat{Q}_1\hat{Q}_2 + \hat{Q}_2\hat{Q}_1)$ and $i[\hat{Q}_1, \hat{Q}_2]$. This is why classical products like $xp$ are quantized as $\frac{1}{2}(\hat{x}\hat{p} + \hat{p}\hat{x})$.
 
-Note that in finite dimensions, every Hermitian matrix has a complete orthonormal eigenbasis. In infinite-dimensional Hilbert spaces, operators with continuous spectra (like $\hat{x}$ and $\hat{p}$) have non-normalizable generalized eigenfunctions (Dirac deltas / plane waves), and completeness strictly requires the operator to be self-adjoint (having matching domains for $\hat{Q}$ and $\hat{Q}^\dagger$), not merely Hermitian.
+Note that in finite dimensions, every Hermitian matrix has a complete orthonormal eigenbasis. In infinite-dimensional Hilbert spaces, operators with continuous spectra (like $\hat{x}$ and $\hat{p}$) have non-normalizable generalized eigenfunctions (Dirac deltas / plane waves), and completeness strictly requires the operator to be self-adjoint (having matching domains for $\hat{Q}$ and $\hat{Q}^\dagger$), not merely Hermitian, as we saw in [Relating Unitary and Hermitian Operators](#relating-unitary-and-hermitian-operators).
 
 ### The Uncertainty Principle
 To evaluate the compatibility of position and momentum, we calculate the action of their commutator $[\hat{X}, \hat{P}]$ on an arbitrary test wavefunction $\psi(x)$:
@@ -1424,6 +1511,10 @@ $$E_n = -gL\,a_n = \frac{\hbar^2}{2mL^2}\vert{}a_n\vert{} = \left(\frac{\hbar^2 
 
 For reference, $a_1 \approx -2.338107$ and $a_2 \approx -4.087949$ are the first two zeroes of the Airy function $\operatorname{Ai}$. The ground state wave function in the linear potential is displaced by $\vert{}a_1\vert{} \approx 2.34$ (in units of $L$) to the right. Higher-energy eigenstates of the linear potential are found by displacing the Airy function to the right by $\vert{}a_n\vert{}$ with $n \ge 2$.
 
+![Two-panel plot of the ground-state Airy wave function on its energy baseline above a hard wall and its normalized probability density below.](figures/quantum1_airy_ground_state.png)
+
+*Figure 4. Ground state ($n = 1$) of a particle in the linear potential $V(x) = gx$ above an infinite hard wall at $x = 0$, plotted in units of $L = (\hbar^2/2mg)^{1/3}$. (a) Sliding the first Airy zero $a_1 \approx -2.34$ onto the wall and discarding the $x < 0$ oscillations (faint dashed curve) leaves a single hump with no interior nodes and an inflection point at the classical turning point $x_1 = \vert{}a_1\vert{}L \approx 2.34\,L$ (vertical scale of $\psi_1$ arbitrary). (b) Normalized probability density $L\vert{}\psi_1(x)\vert{}^2$, which peaks at $x \approx 1.32\,L$ where $L\vert{}\psi_1\vert{}^2 \approx 0.58$ and carries $13.6\%$ of its total probability in the classically forbidden tunneling tail $x > x_1$.*
+
 #### Physical Intuition of Quantum Picture
 
 So we have one eigenstate, and one eigenvalue, for each zero of the Airy function. The eigenvalues are the allowed energy levels of the particle: each zero $a_n$ of $\operatorname{Ai}(u)$ ($n = 1, 2, 3, \dots$) gives the bound-state energy $E_n = gL\,\vert{}a_n\vert{}$ found above. The eigenvalue $E_n$ is one of the discrete energies you can obtain if you measure the particle's energy.
@@ -1450,6 +1541,10 @@ Energy probabilities stay constant: $\vert{}c_n e^{-iE_n t/\hbar}\vert{}^2 = \ve
 
 Because different $E_n$ terms rotate at different frequencies, cross-terms in $\vert{}\Psi(x, t)\vert{}^2$ interfere over time, producing a quantum "bouncing ball" that falls toward the wall at $x = 0$ and bounces back up.
 
+![Spacetime probability density map and three spatial snapshots of a quantum Gaussian wave packet falling and bouncing above a hard wall.](figures/quantum1_bouncing_ball.png)
+
+*Figure 5. Quantum bouncing ball built by evolving a Gaussian of width $\sigma = L$ released from rest at $h = 10\,L$ in the linear potential $V(x) = gx$ above a hard wall at $x = 0$, in time units $t_0 = \hbar/(gL)$. (a) Spacetime probability density $L\vert{}\Psi(x, t)\vert{}^2$ across two bounces, comparing the quantum expectation value $\langle x(t)\rangle$ (solid red) with the classical bouncing parabola $x_{\mathrm{cl}}(t)$ (dashed amber, fall time $\sqrt{10}\,t_0 \approx 3.16\,t_0$); the dotted vertical lines mark the latter two snapshot times of (b). (b) Spatial profiles at release ($t = 0$), wall bounce ($t = 3.16\,t_0$, where falling and reflected waves interfere to form sharp nodes and fringes), and first rebound apex ($t = 6.32\,t_0$), with dashed red lines marking $\langle x\rangle$ at each time.*
+
 Note that like in classical mechanics where someone has to tell you the starting position $x_0$ and velocity $v_0$ before you can predict the motion, in quantum mechanics someone (or your experimental setup) specifies the initial wave function $\Psi(x, 0)$.
 
 As we said, every energy eigenstate uses the exact same Airy function curve $\operatorname{Ai}(u)$, just shifted by a different zero $a_n$ and chopped off at the wall $x = 0$:
@@ -1463,6 +1558,10 @@ Every $\psi_n$ starts at $0$ at the wall. For the ground state, the graph then r
 - **First excited state $\psi_2(x)$ (zero $a_2 \approx -4.09$):** Putting the 2nd zero at $x = 0$ exposes **2 humps** (1 interior node: one hump up, one hump down) before its turning point at $x_2 \approx 4.09\,L$, where it decays to $0$.
 
 - **$n$-th state $\psi_n(x)$ (zero $a_n$):** Putting the $n$-th zero at $x = 0$ exposes **$n$ humps** ($n - 1$ interior nodes). Notice that as you move right toward the turning point $x_n = \vert{}a_n\vert{}L = \frac{E_n}{g}$, the humps get wider and taller, peaking right before $x_n$ and then decaying to $0$ for $x > x_n$.
+
+![Two-panel plot of the fifth Airy eigenstate with four interior nodes on its energy baseline and its probability density compared with the classical residence density.](figures/quantum1_airy_fifth_state.png)
+
+*Figure 6. Fifth energy eigenstate $\psi_5(x)$ (fourth excited state, $E_5 = \vert{}a_5\vert{}gL \approx 7.94\,gL$) in the linear potential $V(x) = gx$ with a hard wall at $x = 0$. (a) Sliding the fifth Airy zero $a_5 \approx -7.94$ onto $x = 0$ exposes five humps and four interior nodes ($x/L \approx 1.16, 2.42, 3.86, 5.61$) whose spacing and amplitude grow toward the turning point $x_5 \approx 7.94\,L$ (vertical scale of $\psi_5$ arbitrary). (b) Normalized probability density $L\vert{}\psi_5(x)\vert{}^2$, which oscillates around the normalized classical density $L P_{\mathrm{cl}}(x) = L/\big(2\sqrt{x_5(x_5 - x)}\big)$ (dashed navy curve, clipped near $x_5$), peaks at $x \approx 6.93\,L$ where $L\vert{}\psi_5\vert{}^2 \approx 0.32$, and leaves $7.5\%$ of the probability in the tunneling tail $x > x_5$.*
 
 Now take as your initial wave packet $\Psi(x, 0)$ a smooth Gaussian bump centered at a specific height, say $h = 10\,L$, for a particle held at rest there, and compute its overlap $c_n = \int_0^\infty \psi_n^*(x)\,\Psi(x, 0)\,dx$ with each eigenstate one by one:
 
@@ -1527,6 +1626,10 @@ Now look at what happens in the overlap integral $c_n = \int_0^\infty \psi_n^*(x
 - Against the high-energy state whose local oscillation matches $k_0$ (specifically $E_n \approx gh + \frac{p_0^2}{2m}$), the wiggles of $\psi_n^*(x)$ and $\Psi(x, 0)$ **sync up in phase** (negative times negative = positive), stop canceling, and produce a huge probability $\vert{}c_n\vert{}^2$.
 
 So the rapid positive-and-negative oscillation isn't "non-physical": it is the exact piece of information that distinguishes a particle sitting still at $10L$ from a particle flying through $10L$ at high speed.
+
+![Four-cell overlap grid of stationary and momentum-kicked Gaussian wave packets against Airy eigenstates alongside their discrete energy probability distributions.](figures/quantum1_airy_overlap_acid_test.png)
+
+*Figure 7. Energy-eigenstate overlaps for two Gaussian packets at $h = 10\,L$ ($\sigma = L$) that share the same position density $\vert{}\Psi(x, 0)\vert{}^2$: one at rest ($k_0 = 0$) and one launched with wavenumber $k_0 L = 3.5$. (a) Spatial comparison against $\psi_7$ ($E_7 \approx 10.0\,gL$) and $\psi_{21}$ ($E_{21} \approx 21.2\,gL$, the peak mode of the kicked packet): the shading shows the real-part integrand $\psi_n(x)\,\mathrm{Re}\,\Psi(x, 0)$ (positive in teal, negative in light red), while each corner value $\vert{}c_n\vert{}^2$ is computed from the full complex $\Psi(x, 0)$. (b) Full energy distributions $\vert{}c_n\vert{}^2$, shifting from a peak at $n = 7$ ($\vert{}c_7\vert{}^2 = 0.350$) with mean energy $\langle E\rangle = 10.25\,gL$ at rest to a broader peak at $n = 21$ ($\vert{}c_{21}\vert{}^2 = 0.074$) with mean energy $\langle E\rangle = 22.50\,gL$ when kicked.*
 
 ### Stationary States
 Stationary states are a class of simple and useful solutions of the Schrödinger equation. They give us intuition and help us build up general solutions of this equation. The signature property of a stationary state is that the position and the time dependence of the wave function factorize, which means that
@@ -1607,6 +1710,10 @@ For even potentials, the eigenstates are even if the number of nodes is even or 
 
 Not every energy gives an energy eigenstate. For most energy values, the solution grows without bound as $x \to \pm\infty$, so it is unphysical and therefore not a valid state. Only for particular energies are all these conditions satisfied at once, giving a normalizable wave function. This is why bound-state energies are quantized.
 
+![Trial solutions of the Schrödinger equation in a linear potential above a hard wall showing smooth decay at the exact second eigenvalue and divergence to plus or minus infinity for slightly shifted energies.](figures/quantum1_stationary_quantization.png)
+
+*Figure 8. Why bound-state energies are quantized, illustrated with the linear potential with a hard wall from the Airy section near its second eigenvalue $E_2 = \vert{}a_2\vert{}gL \approx 4.09\,gL$. All three curves satisfy $\psi(0) = 0$ with the same wall slope $\psi'(0)$: at the exact eigenvalue $E = E_2$ (solid navy), the solution bends past the turning point $x_2 \approx 4.09\,L$ and decays smoothly to $0$ as $x \to \infty$. Nudging the trial energy $3\%$ lower ($3.97\,gL$, dashed amber) or $3\%$ higher ($4.21\,gL$, dashed red) leaves a small $\mathrm{Bi}$ component that blows up to $-\infty$ or $+\infty$ in the classically forbidden region.*
+
 #### Variational Principle and Hellmann–Feynman Lemma
 
 We define the energy ground state, i.e., the lowest energy level that yields a normalizable wave function. This means it satisfies the following inequality:
@@ -1640,6 +1747,530 @@ Using $\hat{H}\psi_n = E_n\psi_n$ and the Hermiticity of $\hat{H}$, the first an
 The reason $\frac{d\psi_n}{d\lambda}$ drops out here is the exact same reason first-order errors in a variational trial wave function drop out: energy eigenstates are stationary points of the expectation value $\langle \psi, \hat{H}\psi \rangle$ under small norm-preserving variations of $\psi$.
 
 This lemma is pretty useful because if you already know $E_n$ as a function of a parameter in $\hat{H}$ (like mass $m$, frequency $\omega$, or nuclear charge $Z$), you can extract expectation values by differentiating $E_n$ instead of integrating $\vert{}\psi_n\vert{}^2$. For example, in the harmonic oscillator ($E_n = \hbar\omega(n + \frac{1}{2})$), differentiating with respect to $\omega$ or $m$ immediately gives $\langle \hat{V} \rangle = \langle \hat{K} \rangle = \frac{1}{2}E_n$, and in hydrogen ($E_n \propto -e^4$), differentiating with respect to $e^2$ gives $\langle 1/r \rangle = \frac{1}{n^2 a_0}$ in one line.
+
+## Harmonic Oscillator
+The harmonic oscillator has energy:
+
+  
+
+$$E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2.$$
+
+The potential is quadratic in $x$. In such a system, the particle performs oscillatory motion with angular frequency $\omega$ given by
+
+  
+
+$$\omega = \sqrt{\frac{k}{m}} \implies k = m\omega^2.$$
+
+Trading $k$ for $\omega$ and using the momentum to express the kinetic energy, we can rewrite the energy $E$ of the classical oscillator as follows:
+
+  
+
+$$E = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2.$$
+
+The quadratic potential is ubiquitous in physics, as it generally arises to first approximation when we expand an arbitrary potential around a minimum. To show this, consider an arbitrary potential $V(x)$ with a minimum at $x_0$. For $x$ near $x_0$, we can use a Taylor expansion to write
+
+  
+
+$$V(x) = V(x_0) + (x - x_0)V'(x_0) + \frac{1}{2}(x - x_0)^2 V''(x_0) + \mathcal{O}\!\left((x - x_0)^3\right).$$
+
+Since $x_0$ is a critical point, $V'(x_0) = 0$. Dropping the higher-order terms, we find that the potential is approximately quadratic.
+
+### Equation of the Oscillator
+
+The quantum harmonic oscillator is a natural extension of the classical oscillator:
+  
+
+$$\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2, \qquad [\hat{x}, \hat{p}] = i\hbar.$$
+
+Given this quantum system, we begin by finding the energy eigenstates. As usual, we set
+
+  
+
+$$\Psi(x, t) = \phi(x)e^{-iEt/\hbar},$$
+
+where $E$ is the energy of the eigenstate, and we use $\phi(x)$ instead of $\psi(x)$ to denote the spatial wave functions of the oscillator. The time-independent Schrödinger equation then reads
+
+  
+
+$$-\frac{\hbar^2}{2m}\frac{d^2\phi(x)}{dx^2} + \frac{1}{2}m\omega^2 x^2\phi(x) = E\phi(x).$$
+
+Here both $E$ and $\phi(x)$ are unknown.
+
+  
+
+As a first step, we will clean the equation of dimensional constants since this helps us appreciate its structure. We set
+
+  
+
+$$u \equiv \frac{x}{L_0}, \qquad u \text{ unit-free},$$
+
+where $L_0$ must be a constant with units of length. To construct $L_0$ in terms of $\hbar$, $m$, and $\omega$, we equate a characteristic kinetic energy to a characteristic potential energy:
+
+  
+
+$$\frac{\hbar^2}{mL_0^2} = m\omega^2 L_0^2.$$
+
+This fixes $L_0$ to be the oscillator size:
+
+  
+
+$$L_0 = \sqrt{\frac{\hbar}{m\omega}}.$$
+
+The length scale $L_0$, to be called the oscillator size, is as relevant to the harmonic oscillator as the Bohr radius $a_0$ is to the hydrogen atom. As we will see below, the ground state energy of the quantum oscillator is $\hbar\omega/2$, and as it turns out, $L_0$ is precisely the classical oscillation amplitude of an oscillator with that energy.
+
+  
+
+Now we define a unit-free energy $\varepsilon$:
+
+  
+
+$$\varepsilon \equiv \frac{2E}{\hbar\omega} \implies E = \frac{1}{2}\hbar\omega\,\varepsilon.$$
+
+If we know the pure number $\varepsilon$, we know the energy $E$. Rearranging, we reach the cleaned-up, unit-free version of the time-independent Schrödinger equation:
+
+  
+
+$$\frac{d^2\phi}{du^2} = (u^2 - \varepsilon)\phi.$$
+
+What we will do now is to examine solutions for the classically forbidden region, i.e. close to infinity. This allows us to use approximations to arrive at the rough shape of the solution, which we will then plug back into the actual differential equation, to conveniently find that it holds good everywhere.
+ 
+Now we examine solutions for large values of $\vert{}u\vert{}$, particularly those for which $u^2 \gg \varepsilon$. Translating $u^2 \gg \varepsilon$ back into physical units using $L_0 = \sqrt{\frac{\hbar}{m\omega}}$ and $\varepsilon = \frac{2E}{\hbar\omega}$:
+
+$$u^2 \gg \varepsilon \quad \Longleftrightarrow \quad \frac{m\omega}{\hbar}x^2 \gg \frac{2E}{\hbar\omega} \quad \Longleftrightarrow \quad \frac{1}{2}m\omega^2 x^2 \gg E \quad \Longleftrightarrow \quad V(x) \gg E$$
+
+So $u^2 \gg \varepsilon$ simply means looking at the wave function very far from the origin ($\vert{}x\vert{} \to \infty$), deep inside the classically forbidden region. In this limit, $\varepsilon$ can be ignored, and we have the approximate equation  
+
+$$\phi''(u) \approx u^2\phi(u).$$
+
+This equation cannot be solved by any polynomial. If $\phi$ is a polynomial of degree $n$, the degree of the left-hand side would be $n - 2$ and that of the right-hand side would be $n + 2$. This shows that a polynomial does not give a solution. The solution is, in fact,  
+
+$$\phi(u) \approx A u^k e^{-u^2/2} + B u^k e^{u^2/2} \quad \text{as } \vert{}u\vert{} \to \infty.$$
+
+The solution with coefficient $B$ would not yield an energy eigenstate because it diverges as $\vert{}u\vert{} \to \infty$ and would not be normalizable. Also note the $u^k$ factor, which suggests that a polynomial multiplying $e^{-u^2/2}$ could be a solution of the differential equation. In other words, the solution could take the form  
+
+$$\phi(u) = h(u)e^{-u^2/2},$$
+
+where $h(u)$ is a polynomial in $u$. Note that when we take the double derivative of $\phi$, 
+
+$$\phi'(u) = \Big(k u^{k-1} + a u^{k+1}\Big) e^{a u^2 / 2}$$
+
+$$\phi''(u) = \Big[\underbrace{a^2 u^{k+2}}_{\text{both }\frac{d}{du}\text{ hit }e^{au^2/2}} + \underbrace{a(2k + 1) u^k}_{\text{mixed + }\frac{d}{du}(au)} + \underbrace{k(k - 1) u^{k-2}}_{\text{both }\frac{d}{du}\text{ hit }u^k}\Big] e^{a u^2 / 2}$$
+
+when we attempt to set this as proportional to $u^2\phi(u)$, we can get an idea of the relative proportionality by dividing both sides by $\phi(u) = u^k e^{a u^2 / 2}$.
+    
+$$\frac{\phi''(u)}{\phi(u)} = a^2 u^2 + a(2k + 1) + \frac{k(k - 1)}{u^2}$$
+
+The second and third terms drop of compared to large $u$ and so can be ignored. Thus, plugging $\phi(u) = h(u)e^{-u^2/2}$ into $\phi'' = (u^2 - \varepsilon)\phi$ yields a power-series recurrence relation for $h(u)$ that satisfies: 
+
+$$\frac{d^2 h}{du^2} - 2u\frac{dh}{du} + (\varepsilon - 1)h = 0.$$
+
+Now, if the polynomial series does not terminate, $h(u)$ grows like $e^{+u^2}$ at large $\vert{}u\vert{}$, which overwhelms $e^{-u^2/2}$ and turns $\phi(u)$ back into the non-normalizable $e^{+u^2/2}$ blow-up. Forcing the series to terminate at degree $n$ leads to quantization of the energy. Assume that $h(u)$ is a polynomial of degree $j$:  
+
+$$h(u) = u^j + a_1 u^{j-1} + a_2 u^{j-2} + \cdots.$$
+
+For the equation to hold, the contributions to the coefficient of $u^j$ and the coefficient of $u^{j-1}$ must vanish. Plugging the expansion of $h(u)$ into the left-hand side of the differential equation above, one quickly finds the
+
+  
+
+$$\text{coefficient of } u^j:\; -2j + \varepsilon - 1 = 0 \implies \varepsilon = 2j + 1.$$
+
+This is quantization of energy. Thus the harmonic oscillator has discrete energy states. Now consider the subleading term of degree $j - 1$, whose coefficient must also vanish:
+
+  
+
+$$\text{coefficient of } u^{j-1}:\; \big(-2(j - 1) + \varepsilon - 1\big)a_1 = 0 \implies 2a_1 = 0.$$
+
+We must therefore set $a_1 = 0$. Thus, the polynomial is actually of the form
+
+  
+
+$$h(u) = u^j + a_2 u^{j-2} + \cdots.$$
+
+The vanishing of $a_1$ could have been anticipated. Since the harmonic oscillator potential is even, bound states must be either even or odd. Because $e^{-u^2/2}$ is even, the solution $\phi(u)$ will be either even or odd if $h(u)$ is even or odd.
+
+  
+
+Now to find the rest of the coefficients of the polynomial, consider a general power series expansion
+
+  
+
+$$h(u) = \sum_{k=0}^{\infty} a_k u^k = a_0 + a_1 u + a_2 u^2 + \cdots.$$
+
+for which we look at how the differential equation constrains the coefficients $a_k$ is to select from each term in the differential equation the contribution to the coefficient of $u^j$, with $j$ some arbitrary non-negative integer:
+
+  
+
+$$\begin{aligned} \text{contribution from } \frac{d^2 h}{du^2}&:\; (j + 2)(j + 1)a_{j+2}, \\ \text{contribution from } -2u\frac{dh}{du}&:\; -2j a_j, \\ \text{contribution from } (\varepsilon - 1)h&:\; (\varepsilon - 1)a_j. \end{aligned}$$
+
+The total coefficient of $u^j$ on the left-hand side of the differential equation must be set to zero, for all values of $j$, for the differential equation to be satisfied. Therefore,
+
+  
+
+$$(j + 2)(j + 1)a_{j+2} - 2j a_j + (\varepsilon - 1)a_j = 0, \qquad j = 0, 1, 2, \dots.$$
+
+This can be rewritten as
+
+  
+
+$$a_{j+2} = \frac{2j + 1 - \varepsilon}{(j + 2)(j + 1)}\,a_j.$$
+
+This type of equation is called a recursion relation; if you know $a_j$ and $\varepsilon$, it determines $a_{j+2}$ for you. If you choose $a_0 = 1$, you can construct a solution that contains only even-index coefficients, $a_2, a_4, \dots$, as determined recursively by the above relation. That solution, of the form
+
+  
+
+$$h_e(u) = 1 + a_2 u^2 + a_4 u^4 + \cdots,$$
+
+would be even. Another solution is constructed by choosing $a_1 = 1$ and then using the above recursion to find $a_3, a_5, \dots$. That solution, of the form
+
+  
+
+$$h_o(u) = u + a_3 u^3 + a_5 u^5 + \cdots,$$
+
+would be odd. For arbitrary values of $\varepsilon$, both even and odd solutions exist. The general solution $h(u)$ to the differential equation with arbitrary $\varepsilon$ is a superposition of the even and odd solutions with arbitrary coefficients $\beta_0$ and $\beta_1$:
+
+  
+
+$$\begin{aligned} h(u) &= \beta_0 h_e(u) + \beta_1 h_o(u) \\ &= \beta_0(1 + a_2 u^2 + a_4 u^4 + \cdots) + \beta_1(u + a_3 u^3 + a_5 u^5 + \cdots). \end{aligned}$$
+
+However, to actually find the eigenstates of the energy, we set $\varepsilon_n = 2n + 1$, giving $E_n = \hbar\omega\!\left(n + \frac{1}{2}\right)$ and the Hermite polynomials $H_n(u)$.
+    
+
+
+We must choose $\varepsilon$ such that
+
+  
+
+$$2j + 1 - \varepsilon = 0 \rightarrow \varepsilon = 2j + 1, \qquad j = 0, 1, 2, \dots.$$
+
+The solution will then take the form
+
+  
+
+$$\begin{aligned} h(u) &= a_j u^j + a_{j-2} u^{j-2} + \cdots + a_0, && \text{if } j \text{ is even,} \\ h(u) &= a_j u^j + a_{j-2} u^{j-2} + \cdots + a_1 u, && \text{if } j \text{ is odd,} \end{aligned}$$
+
+with powers decreasing in steps of two because this is what the recursion relation demands for having a solution. The solution will therefore be automatically even (if $j$ is even) or odd (if $j$ is odd). Say $j$ is even, and the solution is even with energy parameter $\varepsilon = 2j + 1$ as required. The second solution of the differential equation for that value of the energy would be odd, but the energy parameter $\varepsilon = 2j + 1$ that made the even solution terminate will not make the odd solution terminate. This means that the second solution of the differential equation is not an energy eigenstate.
+
+  
+
+Therefore, we say that
+
+  
+
+$$\varepsilon = 2n + 1, \qquad n = 0, 1, 2, \dots$$
+
+corresponds to the polynomial solution
+
+  
+
+$$h_n(u) = a_n u^n + a_{n-2} u^{n-2} + \cdots, \qquad n = 0, 1, 2, \dots$$
+
+that defines the energy eigenstate as
+
+  
+
+$$\phi_n(u) = h_n(u)e^{-u^2/2}.$$
+
+The corresponding physical energies $E_n$ are therefore
+
+  
+
+$$E_n = \frac{\hbar\omega}{2}\varepsilon = \frac{\hbar\omega}{2}(2n + 1).$$
+
+This is a key result, and we write it as
+
+  
+
+$$E_n = \hbar\omega\left(n + \frac{1}{2}\right), \qquad n = 0, 1, 2, \dots.$$
+
+We see that the energies are quantized, and the energy levels are evenly spaced with spacing $\hbar\omega$. The ground state energy $E_0$ is not zero; we have $E_0 = \hbar\omega/2$. We have one energy eigenstate for each value of the energy. The spectrum is nondegenerate, as it should be since all energy eigenstates of the harmonic oscillator are bound states of a one-dimensional potential.
+
+Notice that $E_0 > 0$ even though $V_{\min} = 0$. Squeezing the particle to a width $\Delta x$ forces $\Delta p \ge \frac{\hbar}{2\Delta x}$, so $\langle \hat{H} \rangle \ge \frac{\hbar^2}{8m(\Delta x)^2} + \frac{1}{2}m\omega^2(\Delta x)^2$. Minimizing this with respect to $\Delta x$ gives $\Delta x = \frac{L_0}{\sqrt{2}}$ and $\langle \hat{H} \rangle_{\min} = \frac{1}{2}\hbar\omega$—which is exact because the ground state is a Gaussian (a minimum-uncertainty state).
+
+The polynomial solutions $h_n(u)$ that we have obtained are in fact Hermite polynomials, usually denoted as $H_n(u)$ and normalized with a specific choice of the leading coefficient:
+
+  
+
+$$H_n(u) = 2^n u^n + \cdots.$$
+
+The Hermite polynomials are solutions of our differential equation for $h(u)$ with $\varepsilon = 2n + 1$; therefore, they satisfy the differential equation
+
+  
+
+$$\frac{d^2 H_n}{du^2} - 2u\frac{dH_n}{du} + 2n H_n = 0.$$
+
+
+Including the normalization constant makes the solution complete and ready to use for calculations:
+
+$$\phi_n(x) = \frac{1}{\sqrt{2^n n!}}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4} H_n\!\left(\frac{x}{L_0}\right) e^{-x^2/(2L_0^2)}, \qquad \text{with } L_0 = \sqrt{\frac{\hbar}{m\omega}}.$$
+
+Note that though the eigenstates are either even or odd and never both, you absolutely can superpose an even polynomial from one energy level with an odd polynomial from a **different** energy level—for example, the ground state ($n = 0$, even) plus the first excited state ($n = 1$, odd):
+
+$$\Psi(x, t) = c_0\,\phi_0(x)\,e^{-iE_0 t/\hbar} + c_1\,\phi_1(x)\,e^{-iE_1 t/\hbar}$$
+
+This is a completely valid, normalizable solution to the **time-dependent** Schrödinger equation (in fact, superposing even and odd eigenstates is the _only_ way to make a wave packet that actually oscillates back and forth across $x = 0$). It is simply **not** an energy eigenstate (stationary state), because the two terms carry different energies ($E_0 \neq E_1$) and evolve with different phase frequencies.
+    
+Also note that unlike the infinite square well ($E_n \propto n^2$) or the linear potential ($E_n \propto n^{2/3}$), the harmonic oscillator has strictly uniform energy spacing $\hbar\omega$. This equal spacing is the direct signature of the ladder operator ($\hat{a}^\dagger, \hat{a}$) structure (we'll discuss it soon) and is why every mode of a quantum field (such as the electromagnetic field) is modeled as a harmonic oscillator—climbing up one rung by $\hbar\omega$ literally corresponds to creating one photon of frequency $\omega$.
+
+### Ladder Operators
+The Hamiltonian of the harmonic oscillator is the sum of two squares, which means we can split it algebraically into two complex factors which conveniently reduce to two first order differential equations. Of course, due to non-commutativity, there is a bit of a twist, which connects back to the ground state energy. Let us look at this now.
+
+For ordinary complex numbers, $A^2 + B^2 = (A - iB)(A + iB)$. The harmonic oscillator Hamiltonian has this exact sum-of-squares structure:  
+
+$$\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2 = \frac{\hbar\omega}{2}\left(\hat{p}_u^2 + \hat{u}^2\right)$$
+
+where $\hat{u} = \frac{\hat{x}}{L_0}$ and $\hat{p}_u = \frac{L_0}{\hbar}\hat{p} = -i\frac{d}{du}$ are the dimensionless position and momentum operators (with $[\hat{u}, \hat{p}_u] = i$). 
+
+Now define the two Hermitian-conjugate linear factors (the ladder operators):  
+
+$$\hat{a} = \frac{1}{\sqrt{2}}\left(\hat{u} + i\hat{p}_u\right), \qquad \hat{a}^\dagger = \frac{1}{\sqrt{2}}\left(\hat{u} - i\hat{p}_u\right)$$
+
+Because $\hat{u}$ and $\hat{p}_u$ do not commute, the cross-terms do not cancel when you multiply them—they leave behind the commutator:  
+
+$$\hat{a}^\dagger \hat{a} = \frac{1}{2}\Big(\hat{u}^2 + \hat{p}_u^2 + i[\hat{u}, \hat{p}_u]\Big) = \frac{1}{2}\left(\hat{u}^2 + \hat{p}_u^2 - 1\right)$$
+
+Rearranging gives the factored Hamiltonian:  
+
+$$\hat{H} = \hbar\omega\left(\hat{a}^\dagger \hat{a} + \frac{1}{2}\right)$$
+
+Notice two things: the leftover $\frac{1}{2}\hbar\omega$ from the non-zero commutator is literally the **zero-point energy** $E_0$; reversing the order gives $\hat{a}\hat{a}^\dagger = \frac{1}{2}(\hat{u}^2 + \hat{p}_u^2 + 1)$, so $[\hat{a}, \hat{a}^\dagger] = 1$.
+    
+    
+In position space, $\hat{p}_u = -i\frac{d}{du}$ turns $i\hat{p}_u$ into $+\frac{d}{du}$, so the two factors are actually **real** first-order differential operators:
+
+  
+
+$$\hat{a} = \frac{1}{\sqrt{2}}\left(u + \frac{d}{du}\right), \qquad \hat{a}^\dagger = \frac{1}{\sqrt{2}}\left(u - \frac{d}{du}\right)$$
+
+Thus the second-order Schrödinger equation for the ground state ($E_0 = \frac{1}{2}\hbar\omega$), goes from $\hat{H}\phi_0 = \frac{1}{2}\hbar\omega\,\phi_0$ to $\hat{a}^\dagger \hat{a}\phi_0 = 0$, to cancel out the first term in the more general expression of the Hamiltonian in terms of the ladder operators. Since the inner product with $\phi_0$ gives $\langle \phi_0 \vert{} \hat{a}^\dagger \hat{a} \vert{} \phi_0 \rangle = \Vert{}\hat{a}\phi_0\Vert{}^2 = 0$, this **forces** $\hat{a}\phi_0 = 0$:
+
+$$\left(u + \frac{d}{du}\right)\phi_0(u) = 0 \quad \Longrightarrow \quad \frac{d\phi_0}{du} = -u\,\phi_0 \quad \Longrightarrow \quad \phi_0(u) = C\,e^{-u^2/2}$$
+
+You get the exact ground state in one line from a single first-order ODE.
+    
+Note that solving $\left(u - \frac{d}{du}\right)\phi = 0$ gives $\phi(u) = C\,e^{+u^2/2}$—the exact non-normalizable blow-up solution we had to discard in the power-series approach.
+    
+Now looking at the excited states ($n \ge 1$), for $E_n = \hbar\omega(n + \frac{1}{2})$, the equation is $\hat{a}^\dagger \hat{a}\phi_n = n\phi_n \neq 0$, so you **cannot** set either factor to zero. Instead, you never solve another differential equation at all. We will see why shortly by writing out a few properties of the ladder operators, one of which is $[\hat{H}, \hat{a}^\dagger] = \hbar\omega\,\hat{a}^\dagger$. Now see what happens because of this.
+
+Expand the commutator $[\hat{H}, \hat{a}^\dagger] \equiv \hat{H}\hat{a}^\dagger - \hat{a}^\dagger\hat{H}$:  
+
+$$\hat{H}\hat{a}^\dagger - \hat{a}^\dagger\hat{H} = \hbar\omega\,\hat{a}^\dagger$$
+
+Move $-\hat{a}^\dagger\hat{H}$ to the right-hand side:  
+
+$$\hat{H}\hat{a}^\dagger = \hat{a}^\dagger\hat{H} + \hbar\omega\,\hat{a}^\dagger = \hat{a}^\dagger\big(\hat{H} + \hbar\omega\big)$$
+
+We already know the ground state $\phi_0$ solves the Schrödinger equation with energy $E_0 = \frac{1}{2}\hbar\omega$: 
+
+$$\hat{H}\phi_0 = E_0\phi_0$$
+
+Now create a brand-new function by applying $\hat{a}^\dagger$ to $\phi_0$: call it $\psi_{\text{new}} \equiv \hat{a}^\dagger\phi_0$. To check whether $\psi_{\text{new}}$ is also an energy eigenstate, hit it with $\hat{H}$ and use the swapping rule:
+
+  
+
+$$\hat{H}\big(\hat{a}^\dagger\phi_0\big) = \big(\hat{H}\hat{a}^\dagger\big)\phi_0 = \hat{a}^\dagger\big(\hat{H} + \hbar\omega\big)\phi_0$$
+
+Now $\hat{H}$ is sitting directly next to $\phi_0$, where we know $\hat{H}\phi_0 = E_0\phi_0$:
+
+  
+
+$$\hat{H}\big(\hat{a}^\dagger\phi_0\big) = \hat{a}^\dagger\big(E_0\phi_0 + \hbar\omega\,\phi_0\big) = \hat{a}^\dagger\big((E_0 + \hbar\omega)\phi_0\big)$$
+
+Because $E_0 + \hbar\omega$ is just an ordinary number, it pulls straight out in front of the linear operator $\hat{a}^\dagger$:
+
+  
+
+$$\hat{H}\underbrace{\big(\hat{a}^\dagger\phi_0\big)}_{\psi_{\text{new}}} = \big(E_0 + \hbar\omega\big)\underbrace{\big(\hat{a}^\dagger\phi_0\big)}_{\psi_{\text{new}}}$$
+
+Look at that equation: $\hat{H}\psi_{\text{new}} = E_1\psi_{\text{new}}$ with $E_1 = E_0 + \hbar\omega = \frac{3}{2}\hbar\omega$. Without solving a single differential equation, you just proved that $\hat{a}^\dagger\phi_0$ is **automatically** the first excited eigenstate $\phi_1$ (up to a normalization constant).
+
+Nothing in that three-line proof was specific to $\phi_0$—it works on **any** eigenstate $\phi_k$ with energy $E_k$:  
+
+$$\hat{H}\big(\hat{a}^\dagger\phi_k\big) = \hat{a}^\dagger\big(\hat{H} + \hbar\omega\big)\phi_k = (E_k + \hbar\omega)\big(\hat{a}^\dagger\phi_k\big)$$
+
+So each time you apply $\hat{a}^\dagger$, you climb one rung higher:
+
+  
+
+-   **Start:** $\phi_0$ has energy $E_0 = \frac{1}{2}\hbar\omega$.
+    
+-   **Apply $\hat{a}^\dagger$ once:** $\phi_1 \propto \hat{a}^\dagger\phi_0$ has energy $E_1 = E_0 + \hbar\omega = \frac{3}{2}\hbar\omega$.
+    
+-   **Apply $\hat{a}^\dagger$ twice:** $\phi_2 \propto \hat{a}^\dagger\phi_1 \propto (\hat{a}^\dagger)^2\phi_0$ has energy $E_2 = E_1 + \hbar\omega = \frac{5}{2}\hbar\omega$.
+    
+-   **Apply $\hat{a}^\dagger$ $n$ times:** $\phi_n \propto (\hat{a}^\dagger)^n\phi_0$ has energy $E_n = E_0 + n\hbar\omega = \hbar\omega\left(n + \frac{1}{2}\right)$.
+    
+
+_(One sanity check: could $\hat{a}^\dagger\phi_k$ accidentally be $0$ or non-normalizable? No—its squared norm is $\Vert{}\hat{a}^\dagger\phi_k\Vert{}^2 = k + 1 > 0$, so it is always a genuine, nonzero, normalizable eigenstate.)_
+
+You can also watch the Hermite Polynomials pop out explicitly. In position space, $\hat{a}^\dagger = \frac{1}{\sqrt{2}}\left(u - \frac{d}{du}\right)$ and $\phi_0(u) \propto e^{-u^2/2}$. Watch what happens when you literally apply $\left(u - \frac{d}{du}\right)$ to $e^{-u^2/2}$:
+
+  
+
+-   **For $n = 1$:**
+    
+    $$\left(u - \frac{d}{du}\right)e^{-u^2/2} = u\,e^{-u^2/2} - \left(-u\,e^{-u^2/2}\right) = \underbrace{(2u)}_{H_1(u)}e^{-u^2/2}$$
+    
+-   **For $n = 2$:** Apply $\left(u - \frac{d}{du}\right)$ to the $n = 1$ result using the product rule:
+    
+    $$\left(u - \frac{d}{du}\right)\!\big(2u\,e^{-u^2/2}\big) = 2u^2 e^{-u^2/2} - \Big(2e^{-u^2/2} - 2u^2 e^{-u^2/2}\Big) = \underbrace{\big(4u^2 - 2\big)}_{H_2(u)}e^{-u^2/2}$$
+    
+
+Every time you apply $\left(u - \frac{d}{du}\right)$, the derivative hits $e^{-u^2/2}$ and brings down another factor of $u$, raising the polynomial degree by $1$ while leaving $e^{-u^2/2}$ intact—reproducing the exact Hermite polynomials $H_1(u) = 2u$, $H_2(u) = 4u^2 - 2$, $H_3(u) = 8u^3 - 12u$, and so on purely by differentiation.
+
+---
+
+**Aside:** This whole trick of factorization is very special because you can try to factor any 1D Hamiltonian into $\hat{A}^\dagger\hat{A} + E_0$ by writing $\hat{A} = \frac{d}{dx} + W(x)$, where $W(x)$ is chosen so that $W(x)^2 - W'(x) = \frac{2m}{\hbar^2}(V(x) - E_0)$ (this is the basis of supersymmetric quantum mechanics). For a general potential, however, $\hat{A}$ and $\hat{A}^\dagger$ do not have a constant commutator—so $\hat{A}^\dagger$ does not climb a ladder of eigenstates of the same Hamiltonian.  
+
+The harmonic oscillator is special because $W(u) = u$ is linear, which makes the commutator $[\hat{a}, \hat{a}^\dagger] = 1$ a pure constant. That constant commutator is what turns the sum-of-squares factorization into an entire equally spaced ladder of eigenstates.
+
+---
+
+#### Ladder Operator Properties
+
+Now let's look at the properties of the ladder operator. Using the dimensionless position $\hat{u} = \sqrt{\frac{m\omega}{\hbar}}\hat{x}$ and momentum $\hat{p}_u = \frac{1}{\sqrt{m\hbar\omega}}\hat{p}$ (which satisfy $[\hat{u}, \hat{p}_u] = i$), the **annihilation (lowering)** operator $\hat{a}$ and **creation (raising)** operator $\hat{a}^\dagger$ are defined as:
+
+
+$$\hat{a} = \frac{1}{\sqrt{2}}\big(\hat{u} + i\hat{p}_u\big) = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat{x} + \frac{i}{m\omega}\hat{p}\right)$$
+
+$$\hat{a}^\dagger = \frac{1}{\sqrt{2}}\big(\hat{u} - i\hat{p}_u\big) = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat{x} - \frac{i}{m\omega}\hat{p}\right)$$
+
+Key structural properties:
+
+* **Hermitian conjugates of each other:** Because $\hat{x}$ and $\hat{p}$ are Hermitian, $(\hat{a})^\dagger = \hat{a}^\dagger$ and $(\hat{a}^\dagger)^\dagger = \hat{a}$.
+* **Not Hermitian themselves:** $\hat{a} \neq \hat{a}^\dagger$, so they are not physical observables (and their eigenvalues are not required to be real).
+* **Inverting for $\hat{x}$ and $\hat{p}$:** Adding and subtracting the definitions lets you write position and momentum purely in terms of ladder operators:
+
+$$\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}\big(\hat{a} + \hat{a}^\dagger\big), \qquad \hat{p} = i\sqrt{\frac{m\hbar\omega}{2}}\big(\hat{a}^\dagger - \hat{a}\big)$$
+
+
+
+**The Number Operator $\hat{N}$ and the Hamiltonian $\hat{H}$**
+
+Multiplying $\hat{a}^\dagger$ and $\hat{a}$ reproduces the sum of squares in $\hat{H}$, minus a constant from the commutator $[\hat{u}, \hat{p}_u] = i$:
+
+
+$$\hat{a}^\dagger\hat{a} = \frac{1}{2}\big(\hat{u}^2 + \hat{p}_u^2 + i[\hat{u}, \hat{p}_u]\big) = \frac{1}{2}\big(\hat{u}^2 + \hat{p}_u^2 - 1\big)$$
+
+We define the **number operator** $\hat{N}$ as this exact product:
+
+
+$$\hat{N} \equiv \hat{a}^\dagger\hat{a}$$
+
+* **$\hat{N}$ is Hermitian:** $(\hat{a}^\dagger\hat{a})^\dagger = \hat{a}^\dagger(\hat{a}^\dagger)^\dagger = \hat{a}^\dagger\hat{a} = \hat{N}$, so its eigenvalues are guaranteed to be real.
+* **$\hat{N}$ is positive semi-definite:** For any state $\vert{}\psi\rangle$,
+
+$$\langle \psi\vert{}\hat{N}\vert{}\psi\rangle = \langle \psi\vert{}\hat{a}^\dagger\hat{a}\vert{}\psi\rangle = \Vert{}\hat{a}\vert{}\psi\rangle\Vert{}^2 \ge 0$$
+
+
+
+so every eigenvalue $\nu$ of $\hat{N}$ must satisfy $\nu \ge 0$.
+* **Relation to $\hat{H}$:** Substituting $\frac{1}{2}(\hat{u}^2 + \hat{p}_u^2) = \hat{N} + \frac{1}{2}$ into $\hat{H} = \frac{\hbar\omega}{2}(\hat{u}^2 + \hat{p}_u^2)$ gives:
+
+$$\hat{H} = \hbar\omega\left(\hat{N} + \frac{1}{2}\right) = \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right)$$
+
+
+
+Because $\hat{H}$ is just a linear function of $\hat{N}$, $[\hat{H}, \hat{N}] = 0$ and **$\hat{H}$ and $\hat{N}$ share the exact same eigenstates**.
+
+**Commutation Relations**
+
+Every algebraic property of the harmonic oscillator flows from one fundamental commutator:
+
+1. **Between $\hat{a}$ and $\hat{a}^\dagger$:**
+
+$$[\hat{a}, \hat{a}^\dagger] = \frac{1}{2}\big[\hat{u} + i\hat{p}_u,\, \hat{u} - i\hat{p}_u\big] = \frac{1}{2}\big(-i[\hat{u}, \hat{p}_u] + i[\hat{p}_u, \hat{u}]\big) = 1$$
+
+
+
+*(Equivalently, $\hat{a}\hat{a}^\dagger = \hat{a}^\dagger\hat{a} + 1 = \hat{N} + 1$.)*
+2. **With the number operator $\hat{N} = \hat{a}^\dagger\hat{a}$:** Using the product rule $[AB, C] = A[B, C] + [A, C]B$:
+
+$$[\hat{N}, \hat{a}] = [\hat{a}^\dagger\hat{a}, \hat{a}] = \hat{a}^\dagger\underbrace{[\hat{a}, \hat{a}]}_{0} + \underbrace{[\hat{a}^\dagger, \hat{a}]}_{-1}\hat{a} = -\hat{a}$$
+
+
+$$[\hat{N}, \hat{a}^\dagger] = [\hat{a}^\dagger\hat{a}, \hat{a}^\dagger] = \hat{a}^\dagger\underbrace{[\hat{a}, \hat{a}^\dagger]}_{+1} + \underbrace{[\hat{a}^\dagger, \hat{a}^\dagger]}_{0}\hat{a} = +\hat{a}^\dagger$$
+
+
+3. **With the Hamiltonian $\hat{H} = \hbar\omega(\hat{N} + \frac{1}{2})$:** Since the constant $\frac{1}{2}\hbar\omega$ commutes with everything:
+
+$$[\hat{H}, \hat{a}] = -\hbar\omega\,\hat{a}, \qquad [\hat{H}, \hat{a}^\dagger] = +\hbar\omega\,\hat{a}^\dagger$$
+
+**Climbing the Ladder and Quantizing the Eigenvalues**
+
+Suppose $\vert{}\phi_\nu\rangle$ is a normalized eigenstate of $\hat{N}$ with eigenvalue $\nu$:
+
+
+$$\hat{N}\vert{}\phi_\nu\rangle = \nu\vert{}\phi_\nu\rangle \quad \Longleftrightarrow \quad \hat{H}\vert{}\phi_\nu\rangle = \hbar\omega\left(\nu + \frac{1}{2}\right)\vert{}\phi_\nu\rangle$$
+
+#### Why $\hat{a}$ lowers by $1$ and $\hat{a}^\dagger$ raises by $1$
+
+Apply $\hat{N}$ to the states $\hat{a}\vert{}\phi_\nu\rangle$ and $\hat{a}^\dagger\vert{}\phi_\nu\rangle$ using the commutators above:
+
+* **Lowering:** $\hat{N}(\hat{a}\vert{}\phi_\nu\rangle) = (\hat{a}\hat{N} - \hat{a})\vert{}\phi_\nu\rangle = (\nu - 1)(\hat{a}\vert{}\phi_\nu\rangle)$
+* **Raising:** $\hat{N}(\hat{a}^\dagger\vert{}\phi_\nu\rangle) = (\hat{a}^\dagger\hat{N} + \hat{a}^\dagger)\vert{}\phi_\nu\rangle = (\nu + 1)(\hat{a}^\dagger\vert{}\phi_\nu\rangle)$
+
+Thus, $\hat{a}$ drops the $\hat{N}$-eigenvalue by $1$ (and the energy by $\hbar\omega$), while $\hat{a}^\dagger$ raises the $\hat{N}$-eigenvalue by $1$ (and the energy by $\hbar\omega$).
+
+**Why $\nu$ must be a non-negative integer $n \in \{0, 1, 2, \dots\}$**
+
+Because $\nu \ge 0$ for every physical state, repeatedly applying $\hat{a}$ cannot lower the eigenvalue below $0$ forever. The ladder **must terminate** at some lowest state $\vert{}\phi_0\rangle$ that is annihilated by $\hat{a}$:
+
+
+$$\hat{a}\vert{}\phi_0\rangle = 0 \implies \hat{N}\vert{}\phi_0\rangle = \hat{a}^\dagger(\hat{a}\vert{}\phi_0\rangle) = 0$$
+
+So the lowest eigenvalue of $\hat{N}$ is strictly **$0$**. Since every other eigenstate is reached by stepping up in integer increments of $1$ from $0$, the eigenvalues of $\hat{N}$ and $\hat{H}$ are:
+
+
+$$\hat{N}\vert{}\phi_n\rangle = n\vert{}\phi_n\rangle, \qquad \hat{H}\vert{}\phi_n\rangle = E_n\vert{}\phi_n\rangle = \hbar\omega\left(n + \frac{1}{2}\right)\vert{}\phi_n\rangle, \qquad n = 0, 1, 2, \dots$$
+
+
+Physically, $n$ counts the number of energy quanta (each of size $\hbar\omega$) sitting above the ground-state zero-point energy $\frac{1}{2}\hbar\omega$.
+
+**Exact Action on $\vert{}\phi_n\rangle$ (Normalization Factors)**
+
+Although $\hat{a}\vert{}\phi_n\rangle \propto \vert{}\phi_{n-1}\rangle$ and $\hat{a}^\dagger\vert{}\phi_n\rangle \propto \vert{}\phi_{n+1}\rangle$, the ladder operators are **not unitary**—they change the norm of the state. Computing the squared norms fixes the exact proportionality constants:
+
+* **Norm of $\hat{a}\vert{}\phi_n\rangle$:**
+
+$$\Vert{}\hat{a}\vert{}\phi_n\rangle\Vert{}^2 = \langle \phi_n\vert{}\hat{a}^\dagger\hat{a}\vert{}\phi_n\rangle = \langle \phi_n\vert{}\hat{N}\vert{}\phi_n\rangle = n$$
+
+
+* **Norm of $\hat{a}^\dagger\vert{}\phi_n\rangle$:**
+
+$$\Vert{}\hat{a}^\dagger\vert{}\phi_n\rangle\Vert{}^2 = \langle \phi_n\vert{}\hat{a}\hat{a}^\dagger\vert{}\phi_n\rangle = \langle \phi_n\vert{}(\hat{N} + 1)\vert{}\phi_n\rangle = n + 1$$
+
+
+
+Choosing the standard positive real phase convention gives the exact ladder equations:
+
+
+$$\hat{a}\vert{}\phi_n\rangle = \sqrt{n}\,\vert{}\phi_{n-1}\rangle \qquad (\text{with } \hat{a}\vert{}\phi_0\rangle = 0)$$
+
+$$\hat{a}^\dagger\vert{}\phi_n\rangle = \sqrt{n + 1}\,\vert{}\phi_{n+1}\rangle$$
+
+**Building $\vert{}\phi_n\rangle$ from the Ground State $\vert{}\phi_0\rangle$**
+
+Starting from the normalized ground state $\vert{}\phi_0\rangle$ and applying $\hat{a}^\dagger$ repeatedly:
+
+* $\vert{}\phi_1\rangle = \frac{1}{\sqrt{1}}\hat{a}^\dagger\vert{}\phi_0\rangle$
+* $\vert{}\phi_2\rangle = \frac{1}{\sqrt{2}}\hat{a}^\dagger\vert{}\phi_1\rangle = \frac{1}{\sqrt{2\cdot 1}}(\hat{a}^\dagger)^2\vert{}\phi_0\rangle$
+* $\vert{}\phi_3\rangle = \frac{1}{\sqrt{3}}\hat{a}^\dagger\vert{}\phi_2\rangle = \frac{1}{\sqrt{3\cdot 2\cdot 1}}(\hat{a}^\dagger)^3\vert{}\phi_0\rangle$
+
+By induction, the $n$-th normalized energy eigenstate is:
+
+
+$$\vert{}\phi_n\rangle = \frac{1}{\sqrt{n!}}\,(\hat{a}^\dagger)^n\vert{}\phi_0\rangle$$
+
+**Quick Reference Summary**
+
+| Relation | Formula |
+| --- | --- |
+| **Fundamental commutator** | $[\hat{a}, \hat{a}^\dagger] = 1$ |
+| **Number operator & Hamiltonian** | $\hat{N} = \hat{a}^\dagger\hat{a}, \qquad \hat{H} = \hbar\omega\left(\hat{N} + \frac{1}{2}\right)$ |
+| **Commutators with $\hat{N}$ and $\hat{H}$** | $[\hat{N}, \hat{a}] = -\hat{a}, \quad [\hat{N}, \hat{a}^\dagger] = \hat{a}^\dagger, \quad [\hat{H}, \hat{a}] = -\hbar\omega\hat{a}, \quad [\hat{H}, \hat{a}^\dagger] = \hbar\omega\hat{a}^\dagger$ |
+| **Eigenvalues** | $\hat{N}\vert{}\phi_n\rangle = n\vert{}\phi_n\rangle, \qquad \hat{H}\vert{}\phi_n\rangle = \hbar\omega\left(n + \frac{1}{2}\right)\vert{}\phi_n\rangle \quad (n = 0, 1, 2, \dots)$ |
+| **Step down / Step up** | $\hat{a}\vert{}\phi_n\rangle = \sqrt{n}\,\vert{}\phi_{n-1}\rangle, \qquad \hat{a}^\dagger\vert{}\phi_n\rangle = \sqrt{n+1}\,\vert{}\phi_{n+1}\rangle$ |
+| **From ground state** | $\vert{}\phi_n\rangle = \frac{1}{\sqrt{n!}}(\hat{a}^\dagger)^n\vert{}\phi_0\rangle$ |
 
 ## Useful Formulas
 From R Shankar's Book, Ch 01
