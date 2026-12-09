@@ -1751,25 +1751,17 @@ This lemma is pretty useful because if you already know $E_n$ as a function of a
 ## Harmonic Oscillator
 The harmonic oscillator has energy:
 
-  
-
 $$E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2.$$
 
 The potential is quadratic in $x$. In such a system, the particle performs oscillatory motion with angular frequency $\omega$ given by
-
-  
 
 $$\omega = \sqrt{\frac{k}{m}} \implies k = m\omega^2.$$
 
 Trading $k$ for $\omega$ and using the momentum to express the kinetic energy, we can rewrite the energy $E$ of the classical oscillator as follows:
 
-  
-
 $$E = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2.$$
 
 The quadratic potential is ubiquitous in physics, as it generally arises to first approximation when we expand an arbitrary potential around a minimum. To show this, consider an arbitrary potential $V(x)$ with a minimum at $x_0$. For $x$ near $x_0$, we can use a Taylor expansion to write
-
-  
 
 $$V(x) = V(x_0) + (x - x_0)V'(x_0) + \frac{1}{2}(x - x_0)^2 V''(x_0) + \mathcal{O}\!\left((x - x_0)^3\right).$$
 
@@ -1778,348 +1770,274 @@ Since $x_0$ is a critical point, $V'(x_0) = 0$. Dropping the higher-order terms,
 ### Equation of the Oscillator
 
 The quantum harmonic oscillator is a natural extension of the classical oscillator:
-  
 
 $$\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2, \qquad [\hat{x}, \hat{p}] = i\hbar.$$
 
 Given this quantum system, we begin by finding the energy eigenstates. As usual, we set
 
-  
-
 $$\Psi(x, t) = \phi(x)e^{-iEt/\hbar},$$
 
 where $E$ is the energy of the eigenstate, and we use $\phi(x)$ instead of $\psi(x)$ to denote the spatial wave functions of the oscillator. The time-independent Schrödinger equation then reads
-
-  
 
 $$-\frac{\hbar^2}{2m}\frac{d^2\phi(x)}{dx^2} + \frac{1}{2}m\omega^2 x^2\phi(x) = E\phi(x).$$
 
 Here both $E$ and $\phi(x)$ are unknown.
 
-  
-
 As a first step, we will clean the equation of dimensional constants since this helps us appreciate its structure. We set
-
-  
 
 $$u \equiv \frac{x}{L_0}, \qquad u \text{ unit-free},$$
 
 where $L_0$ must be a constant with units of length. To construct $L_0$ in terms of $\hbar$, $m$, and $\omega$, we equate a characteristic kinetic energy to a characteristic potential energy:
 
-  
-
 $$\frac{\hbar^2}{mL_0^2} = m\omega^2 L_0^2.$$
 
 This fixes $L_0$ to be the oscillator size:
-
-  
 
 $$L_0 = \sqrt{\frac{\hbar}{m\omega}}.$$
 
 The length scale $L_0$, to be called the oscillator size, is as relevant to the harmonic oscillator as the Bohr radius $a_0$ is to the hydrogen atom. As we will see below, the ground state energy of the quantum oscillator is $\hbar\omega/2$, and as it turns out, $L_0$ is precisely the classical oscillation amplitude of an oscillator with that energy.
 
-  
-
 Now we define a unit-free energy $\varepsilon$:
-
-  
 
 $$\varepsilon \equiv \frac{2E}{\hbar\omega} \implies E = \frac{1}{2}\hbar\omega\,\varepsilon.$$
 
 If we know the pure number $\varepsilon$, we know the energy $E$. Rearranging, we reach the cleaned-up, unit-free version of the time-independent Schrödinger equation:
 
-  
-
 $$\frac{d^2\phi}{du^2} = (u^2 - \varepsilon)\phi.$$
 
 What we will do now is to examine solutions for the classically forbidden region, i.e. close to infinity. This allows us to use approximations to arrive at the rough shape of the solution, which we will then plug back into the actual differential equation, to conveniently find that it holds good everywhere.
- 
+
 Now we examine solutions for large values of $\vert{}u\vert{}$, particularly those for which $u^2 \gg \varepsilon$. Translating $u^2 \gg \varepsilon$ back into physical units using $L_0 = \sqrt{\frac{\hbar}{m\omega}}$ and $\varepsilon = \frac{2E}{\hbar\omega}$:
 
 $$u^2 \gg \varepsilon \quad \Longleftrightarrow \quad \frac{m\omega}{\hbar}x^2 \gg \frac{2E}{\hbar\omega} \quad \Longleftrightarrow \quad \frac{1}{2}m\omega^2 x^2 \gg E \quad \Longleftrightarrow \quad V(x) \gg E$$
 
-So $u^2 \gg \varepsilon$ simply means looking at the wave function very far from the origin ($\vert{}x\vert{} \to \infty$), deep inside the classically forbidden region. In this limit, $\varepsilon$ can be ignored, and we have the approximate equation  
+So $u^2 \gg \varepsilon$ simply means looking at the wave function very far from the origin ($\vert{}x\vert{} \to \infty$), deep inside the classically forbidden region. In this limit, $\varepsilon$ can be ignored, and we have the approximate equation
 
 $$\phi''(u) \approx u^2\phi(u).$$
 
-This equation cannot be solved by any polynomial. If $\phi$ is a polynomial of degree $n$, the degree of the left-hand side would be $n - 2$ and that of the right-hand side would be $n + 2$. This shows that a polynomial does not give a solution. The solution is, in fact,  
+This equation cannot be solved by any polynomial. If $\phi$ is a polynomial of degree $n$, the degree of the left-hand side would be $n - 2$ and that of the right-hand side would be $n + 2$. This shows that a polynomial does not give a solution. The solution is, in fact,
 
-$$\phi(u) \approx A u^k e^{-u^2/2} + B u^k e^{u^2/2} \quad \text{as } \vert{}u\vert{} \to \infty.$$
+$$\phi(u) \approx A u^k e^{-u^2/2} + B u^k e^{u^2/2} \quad \text{as } \vert{}u\vert{} \to \infty,$$
 
-The solution with coefficient $B$ would not yield an energy eigenstate because it diverges as $\vert{}u\vert{} \to \infty$ and would not be normalizable. Also note the $u^k$ factor, which suggests that a polynomial multiplying $e^{-u^2/2}$ could be a solution of the differential equation. In other words, the solution could take the form  
-
-$$\phi(u) = h(u)e^{-u^2/2},$$
-
-where $h(u)$ is a polynomial in $u$. Note that when we take the double derivative of $\phi$, 
+for any power $k$. To see where this comes from, try $\phi(u) = u^k e^{a u^2/2}$ with constants $k$ and $a$, and take two derivatives:
 
 $$\phi'(u) = \Big(k u^{k-1} + a u^{k+1}\Big) e^{a u^2 / 2}$$
 
 $$\phi''(u) = \Big[\underbrace{a^2 u^{k+2}}_{\text{both }\frac{d}{du}\text{ hit }e^{au^2/2}} + \underbrace{a(2k + 1) u^k}_{\text{mixed + }\frac{d}{du}(au)} + \underbrace{k(k - 1) u^{k-2}}_{\text{both }\frac{d}{du}\text{ hit }u^k}\Big] e^{a u^2 / 2}$$
 
-when we attempt to set this as proportional to $u^2\phi(u)$, we can get an idea of the relative proportionality by dividing both sides by $\phi(u) = u^k e^{a u^2 / 2}$.
-    
-$$\frac{\phi''(u)}{\phi(u)} = a^2 u^2 + a(2k + 1) + \frac{k(k - 1)}{u^2}$$
+Dividing both sides by $\phi(u) = u^k e^{a u^2 / 2}$ gives
 
-The second and third terms drop of compared to large $u$ and so can be ignored. Thus, plugging $\phi(u) = h(u)e^{-u^2/2}$ into $\phi'' = (u^2 - \varepsilon)\phi$ yields a power-series recurrence relation for $h(u)$ that satisfies: 
+$$\frac{\phi''(u)}{\phi(u)} = a^2 u^2 + a(2k + 1) + \frac{k(k - 1)}{u^2}.$$
+
+At large $u$ the second and third terms are negligible next to the first, so $\phi'' \approx u^2\phi$ only needs $a^2 = 1$, that is $a = \pm 1$, whatever the value of $k$. These are the two terms above.
+
+The solution with coefficient $B$ would not yield an energy eigenstate because it diverges as $\vert{}u\vert{} \to \infty$ and would not be normalizable. Also note the $u^k$ factor, which suggests that a polynomial multiplying $e^{-u^2/2}$ could be a solution of the differential equation. In other words, the solution could take the form
+
+$$\phi(u) = h(u)e^{-u^2/2},$$
+
+where $h(u)$ is a polynomial in $u$. Since $\phi'' = \big(h'' - 2uh' + (u^2 - 1)h\big)e^{-u^2/2}$, plugging this into $\phi'' = (u^2 - \varepsilon)\phi$ gives a differential equation for $h(u)$:
 
 $$\frac{d^2 h}{du^2} - 2u\frac{dh}{du} + (\varepsilon - 1)h = 0.$$
 
-Now, if the polynomial series does not terminate, $h(u)$ grows like $e^{+u^2}$ at large $\vert{}u\vert{}$, which overwhelms $e^{-u^2/2}$ and turns $\phi(u)$ back into the non-normalizable $e^{+u^2/2}$ blow-up. Forcing the series to terminate at degree $n$ leads to quantization of the energy. Assume that $h(u)$ is a polynomial of degree $j$:  
+Now, if the power series for $h(u)$ does not terminate, $h(u)$ grows like $e^{+u^2}$ at large $\vert{}u\vert{}$, which overwhelms $e^{-u^2/2}$ and turns $\phi(u)$ back into the non-normalizable $e^{+u^2/2}$ blow-up. Forcing the series to terminate leads to quantization of the energy. Assume that $h(u)$ is a polynomial of degree $j$:
 
 $$h(u) = u^j + a_1 u^{j-1} + a_2 u^{j-2} + \cdots.$$
 
 For the equation to hold, the contributions to the coefficient of $u^j$ and the coefficient of $u^{j-1}$ must vanish. Plugging the expansion of $h(u)$ into the left-hand side of the differential equation above, one quickly finds the
 
-  
-
 $$\text{coefficient of } u^j:\; -2j + \varepsilon - 1 = 0 \implies \varepsilon = 2j + 1.$$
 
 This is quantization of energy. Thus the harmonic oscillator has discrete energy states. Now consider the subleading term of degree $j - 1$, whose coefficient must also vanish:
-
-  
 
 $$\text{coefficient of } u^{j-1}:\; \big(-2(j - 1) + \varepsilon - 1\big)a_1 = 0 \implies 2a_1 = 0.$$
 
 We must therefore set $a_1 = 0$. Thus, the polynomial is actually of the form
 
-  
-
 $$h(u) = u^j + a_2 u^{j-2} + \cdots.$$
 
-The vanishing of $a_1$ could have been anticipated. Since the harmonic oscillator potential is even, bound states must be either even or odd. Because $e^{-u^2/2}$ is even, the solution $\phi(u)$ will be either even or odd if $h(u)$ is even or odd.
-
-  
+The vanishing of $a_1$ could have been anticipated. Since the harmonic oscillator potential is even, bound states must be either even or odd, as we saw in [Properties of Stationary States](#properties-of-stationary-states). Because $e^{-u^2/2}$ is even, the solution $\phi(u)$ will be either even or odd if $h(u)$ is even or odd.
 
 Now to find the rest of the coefficients of the polynomial, consider a general power series expansion
 
-  
-
 $$h(u) = \sum_{k=0}^{\infty} a_k u^k = a_0 + a_1 u + a_2 u^2 + \cdots.$$
 
-for which we look at how the differential equation constrains the coefficients $a_k$ is to select from each term in the differential equation the contribution to the coefficient of $u^j$, with $j$ some arbitrary non-negative integer:
-
-  
+To see how the differential equation constrains the coefficients $a_k$, we pick out from each of its terms the contribution to the coefficient of $u^j$, with $j$ an arbitrary non-negative integer:
 
 $$\begin{aligned} \text{contribution from } \frac{d^2 h}{du^2}&:\; (j + 2)(j + 1)a_{j+2}, \\ \text{contribution from } -2u\frac{dh}{du}&:\; -2j a_j, \\ \text{contribution from } (\varepsilon - 1)h&:\; (\varepsilon - 1)a_j. \end{aligned}$$
 
 The total coefficient of $u^j$ on the left-hand side of the differential equation must be set to zero, for all values of $j$, for the differential equation to be satisfied. Therefore,
 
-  
-
 $$(j + 2)(j + 1)a_{j+2} - 2j a_j + (\varepsilon - 1)a_j = 0, \qquad j = 0, 1, 2, \dots.$$
 
 This can be rewritten as
-
-  
 
 $$a_{j+2} = \frac{2j + 1 - \varepsilon}{(j + 2)(j + 1)}\,a_j.$$
 
 This type of equation is called a recursion relation; if you know $a_j$ and $\varepsilon$, it determines $a_{j+2}$ for you. If you choose $a_0 = 1$, you can construct a solution that contains only even-index coefficients, $a_2, a_4, \dots$, as determined recursively by the above relation. That solution, of the form
 
-  
-
 $$h_e(u) = 1 + a_2 u^2 + a_4 u^4 + \cdots,$$
 
 would be even. Another solution is constructed by choosing $a_1 = 1$ and then using the above recursion to find $a_3, a_5, \dots$. That solution, of the form
-
-  
 
 $$h_o(u) = u + a_3 u^3 + a_5 u^5 + \cdots,$$
 
 would be odd. For arbitrary values of $\varepsilon$, both even and odd solutions exist. The general solution $h(u)$ to the differential equation with arbitrary $\varepsilon$ is a superposition of the even and odd solutions with arbitrary coefficients $\beta_0$ and $\beta_1$:
 
-  
-
 $$\begin{aligned} h(u) &= \beta_0 h_e(u) + \beta_1 h_o(u) \\ &= \beta_0(1 + a_2 u^2 + a_4 u^4 + \cdots) + \beta_1(u + a_3 u^3 + a_5 u^5 + \cdots). \end{aligned}$$
 
-However, to actually find the eigenstates of the energy, we set $\varepsilon_n = 2n + 1$, giving $E_n = \hbar\omega\!\left(n + \frac{1}{2}\right)$ and the Hermite polynomials $H_n(u)$.
-    
-
-
-We must choose $\varepsilon$ such that
-
-  
+For arbitrary $\varepsilon$, neither series terminates, and a series that does not terminate makes $\phi(u)$ blow up like $e^{u^2/2}$. To get an energy eigenstate, one of the two series must terminate. The recursion stops at $a_j$, making $a_{j+2} = a_{j+4} = \cdots = 0$, only if its numerator vanishes, so we must choose $\varepsilon$ such that
 
 $$2j + 1 - \varepsilon = 0 \rightarrow \varepsilon = 2j + 1, \qquad j = 0, 1, 2, \dots.$$
 
 The solution will then take the form
 
-  
-
 $$\begin{aligned} h(u) &= a_j u^j + a_{j-2} u^{j-2} + \cdots + a_0, && \text{if } j \text{ is even,} \\ h(u) &= a_j u^j + a_{j-2} u^{j-2} + \cdots + a_1 u, && \text{if } j \text{ is odd,} \end{aligned}$$
 
 with powers decreasing in steps of two because this is what the recursion relation demands for having a solution. The solution will therefore be automatically even (if $j$ is even) or odd (if $j$ is odd). Say $j$ is even, and the solution is even with energy parameter $\varepsilon = 2j + 1$ as required. The second solution of the differential equation for that value of the energy would be odd, but the energy parameter $\varepsilon = 2j + 1$ that made the even solution terminate will not make the odd solution terminate. This means that the second solution of the differential equation is not an energy eigenstate.
 
-  
-
 Therefore, we say that
-
-  
 
 $$\varepsilon = 2n + 1, \qquad n = 0, 1, 2, \dots$$
 
 corresponds to the polynomial solution
 
-  
-
 $$h_n(u) = a_n u^n + a_{n-2} u^{n-2} + \cdots, \qquad n = 0, 1, 2, \dots$$
 
 that defines the energy eigenstate as
-
-  
 
 $$\phi_n(u) = h_n(u)e^{-u^2/2}.$$
 
 The corresponding physical energies $E_n$ are therefore
 
-  
-
 $$E_n = \frac{\hbar\omega}{2}\varepsilon = \frac{\hbar\omega}{2}(2n + 1).$$
 
 This is a key result, and we write it as
 
-  
-
 $$E_n = \hbar\omega\left(n + \frac{1}{2}\right), \qquad n = 0, 1, 2, \dots.$$
 
-We see that the energies are quantized, and the energy levels are evenly spaced with spacing $\hbar\omega$. The ground state energy $E_0$ is not zero; we have $E_0 = \hbar\omega/2$. We have one energy eigenstate for each value of the energy. The spectrum is nondegenerate, as it should be since all energy eigenstates of the harmonic oscillator are bound states of a one-dimensional potential.
+We see that the energies are quantized, and the energy levels are evenly spaced with spacing $\hbar\omega$. The ground state energy $E_0$ is not zero; we have $E_0 = \hbar\omega/2$. We have one energy eigenstate for each value of the energy. The spectrum is nondegenerate, as it should be: as we saw in [Properties of Stationary States](#properties-of-stationary-states), bound states of a one-dimensional potential are nondegenerate.
 
-Notice that $E_0 > 0$ even though $V_{\min} = 0$. Squeezing the particle to a width $\Delta x$ forces $\Delta p \ge \frac{\hbar}{2\Delta x}$, so $\langle \hat{H} \rangle \ge \frac{\hbar^2}{8m(\Delta x)^2} + \frac{1}{2}m\omega^2(\Delta x)^2$. Minimizing this with respect to $\Delta x$ gives $\Delta x = \frac{L_0}{\sqrt{2}}$ and $\langle \hat{H} \rangle_{\min} = \frac{1}{2}\hbar\omega$—which is exact because the ground state is a Gaussian (a minimum-uncertainty state).
+Notice that $E_0 > 0$ even though $V_{\min} = 0$. Squeezing the particle to a width $\Delta x$ forces $\Delta p \ge \frac{\hbar}{2\Delta x}$, so $\langle \hat{H} \rangle \ge \frac{\hbar^2}{8m(\Delta x)^2} + \frac{1}{2}m\omega^2(\Delta x)^2$. Minimizing this with respect to $\Delta x$ gives $\Delta x = \frac{L_0}{\sqrt{2}}$ and $\langle \hat{H} \rangle_{\min} = \frac{1}{2}\hbar\omega$. This bound is exact because the ground state is a Gaussian, which, as we saw in [The Uncertainty Principle](#the-uncertainty-principle), is a minimum-uncertainty state.
 
 The polynomial solutions $h_n(u)$ that we have obtained are in fact Hermite polynomials, usually denoted as $H_n(u)$ and normalized with a specific choice of the leading coefficient:
-
-  
 
 $$H_n(u) = 2^n u^n + \cdots.$$
 
 The Hermite polynomials are solutions of our differential equation for $h(u)$ with $\varepsilon = 2n + 1$; therefore, they satisfy the differential equation
 
-  
-
 $$\frac{d^2 H_n}{du^2} - 2u\frac{dH_n}{du} + 2n H_n = 0.$$
-
 
 Including the normalization constant makes the solution complete and ready to use for calculations:
 
 $$\phi_n(x) = \frac{1}{\sqrt{2^n n!}}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4} H_n\!\left(\frac{x}{L_0}\right) e^{-x^2/(2L_0^2)}, \qquad \text{with } L_0 = \sqrt{\frac{\hbar}{m\omega}}.$$
 
-Note that though the eigenstates are either even or odd and never both, you absolutely can superpose an even polynomial from one energy level with an odd polynomial from a **different** energy level—for example, the ground state ($n = 0$, even) plus the first excited state ($n = 1$, odd):
+![Two-panel plot showing the first five harmonic oscillator eigenstates on their energy baselines inside the parabolic potential beside the twentieth eigenstate probability density compared with the classical residence density.](figures/quantum1_oscillator_eigenstates.png)
+
+*Figure 9. Energy eigenstates of the one-dimensional harmonic oscillator in the unit-free coordinate $u = x/L_0$ and energy $E/(\hbar\omega)$. (a) Lowest five eigenstates $\phi_n(u)$ ($n = 0, \dots, 4$) plotted on their evenly spaced energy baselines $E_n/(\hbar\omega) = n + 1/2$ inside the parabola $V/(\hbar\omega) = u^2/2$ (vertical scale of $\phi_n$ arbitrary), showing $n$ nodes (open circles), alternating even and odd parity, and decaying tails past the classical turning points $u = \pm\sqrt{2n + 1}$ (red dots). (b) At $n = 20$ ($E_{20}/(\hbar\omega) = 20.5$), the quantum probability density $\vert{}\phi_{20}(u)\vert{}^2$ has $20$ nodes, oscillates around the classical residence density $P_{\text{cl}}(u) = 1/\big(\pi\sqrt{41 - u^2}\big)$ (dashed navy curve, clipped near $u = \pm\sqrt{41} \approx \pm 6.40$), and leaves about $4.8\%$ of the total probability outside the turning points.*
+
+Note that though the eigenstates are either even or odd and never both, you absolutely can superpose an even polynomial from one energy level with an odd polynomial from a different energy level, for example the ground state ($n = 0$, even) plus the first excited state ($n = 1$, odd):
 
 $$\Psi(x, t) = c_0\,\phi_0(x)\,e^{-iE_0 t/\hbar} + c_1\,\phi_1(x)\,e^{-iE_1 t/\hbar}$$
 
-This is a completely valid, normalizable solution to the **time-dependent** Schrödinger equation (in fact, superposing even and odd eigenstates is the _only_ way to make a wave packet that actually oscillates back and forth across $x = 0$). It is simply **not** an energy eigenstate (stationary state), because the two terms carry different energies ($E_0 \neq E_1$) and evolve with different phase frequencies.
-    
-Also note that unlike the infinite square well ($E_n \propto n^2$) or the linear potential ($E_n \propto n^{2/3}$), the harmonic oscillator has strictly uniform energy spacing $\hbar\omega$. This equal spacing is the direct signature of the ladder operator ($\hat{a}^\dagger, \hat{a}$) structure (we'll discuss it soon) and is why every mode of a quantum field (such as the electromagnetic field) is modeled as a harmonic oscillator—climbing up one rung by $\hbar\omega$ literally corresponds to creating one photon of frequency $\omega$.
+This is a completely valid, normalizable solution to the time-dependent Schrödinger equation (in fact, superposing even and odd eigenstates is the _only_ way to make a wave packet that actually oscillates back and forth across $x = 0$). It is simply not an energy eigenstate (stationary state), because the two terms carry different energies ($E_0 \neq E_1$) and evolve with different phase frequencies.
+
+![Four stacked probability density snapshots of an equal superposition of the ground and first excited oscillator eigenstates beside its sinusoidal mean position over two periods.](figures/quantum1_oscillator_sloshing.png)
+
+*Figure 10. Coherent back-and-forth sloshing of the equal superposition $\Psi(u, t) = \frac{1}{\sqrt{2}}\big(\phi_0(u)e^{-iE_0 t/\hbar} + \phi_1(u)e^{-iE_1 t/\hbar}\big)$ in $u = x/L_0$. Each energy eigenstate alone has a probability density that does not change in time; only the superposition moves, driven by the interference cross-term $\phi_0(u)\phi_1(u)\cos(\omega t)$. (a) Snapshots of $\vert{}\Psi(u, t)\vert{}^2$ at $\omega t = 0, \pi/2, \pi, 3\pi/2$, where the probability lump slides from its rightmost position ($\langle u\rangle \approx +0.71$) through the center ($\langle u\rangle = 0$) to its leftmost position ($\langle u\rangle \approx -0.71$) and back. (b) Mean position $\langle u\rangle(t) = \cos(\omega t)/\sqrt{2}$ over two periods (red dots mark the four snapshots), oscillating with amplitude $1/\sqrt{2} \approx 0.71$ at the classical frequency $\omega = (E_1 - E_0)/\hbar$.*
+
+Also note that unlike the infinite square well ($E_n \propto n^2$) or the [linear potential](#particle-in-a-linear-potential) ($E_n \propto n^{2/3}$ at large $n$), the harmonic oscillator has strictly uniform energy spacing $\hbar\omega$. This equal spacing is the direct signature of the ladder operator ($\hat{a}^\dagger, \hat{a}$) structure (see [Ladder Operators](#ladder-operators) below) and is why every mode of a quantum field (such as the electromagnetic field) is modeled as a harmonic oscillator: climbing up one rung by $\hbar\omega$ literally corresponds to creating one photon of frequency $\omega$.
 
 ### Ladder Operators
 The Hamiltonian of the harmonic oscillator is the sum of two squares, which means we can split it algebraically into two complex factors which conveniently reduce to two first order differential equations. Of course, due to non-commutativity, there is a bit of a twist, which connects back to the ground state energy. Let us look at this now.
 
-For ordinary complex numbers, $A^2 + B^2 = (A - iB)(A + iB)$. The harmonic oscillator Hamiltonian has this exact sum-of-squares structure:  
+For ordinary complex numbers, $A^2 + B^2 = (A - iB)(A + iB)$. The harmonic oscillator Hamiltonian has this exact sum-of-squares structure:
 
 $$\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2 = \frac{\hbar\omega}{2}\left(\hat{p}_u^2 + \hat{u}^2\right)$$
 
-where $\hat{u} = \frac{\hat{x}}{L_0}$ and $\hat{p}_u = \frac{L_0}{\hbar}\hat{p} = -i\frac{d}{du}$ are the dimensionless position and momentum operators (with $[\hat{u}, \hat{p}_u] = i$). 
+where $\hat{u} = \frac{\hat{x}}{L_0}$ and $\hat{p}_u = \frac{L_0}{\hbar}\hat{p} = -i\frac{d}{du}$ are the dimensionless position and momentum operators (with $[\hat{u}, \hat{p}_u] = i$).
 
-Now define the two Hermitian-conjugate linear factors (the ladder operators):  
+Now define the two Hermitian-conjugate linear factors (the ladder operators):
 
 $$\hat{a} = \frac{1}{\sqrt{2}}\left(\hat{u} + i\hat{p}_u\right), \qquad \hat{a}^\dagger = \frac{1}{\sqrt{2}}\left(\hat{u} - i\hat{p}_u\right)$$
 
-Because $\hat{u}$ and $\hat{p}_u$ do not commute, the cross-terms do not cancel when you multiply them—they leave behind the commutator:  
+Because $\hat{u}$ and $\hat{p}_u$ do not commute, the cross-terms do not cancel when you multiply them; they leave behind the commutator:
 
 $$\hat{a}^\dagger \hat{a} = \frac{1}{2}\Big(\hat{u}^2 + \hat{p}_u^2 + i[\hat{u}, \hat{p}_u]\Big) = \frac{1}{2}\left(\hat{u}^2 + \hat{p}_u^2 - 1\right)$$
 
-Rearranging gives the factored Hamiltonian:  
+Rearranging gives the factored Hamiltonian:
 
 $$\hat{H} = \hbar\omega\left(\hat{a}^\dagger \hat{a} + \frac{1}{2}\right)$$
 
 Notice two things: the leftover $\frac{1}{2}\hbar\omega$ from the non-zero commutator is literally the **zero-point energy** $E_0$; reversing the order gives $\hat{a}\hat{a}^\dagger = \frac{1}{2}(\hat{u}^2 + \hat{p}_u^2 + 1)$, so $[\hat{a}, \hat{a}^\dagger] = 1$.
-    
-    
-In position space, $\hat{p}_u = -i\frac{d}{du}$ turns $i\hat{p}_u$ into $+\frac{d}{du}$, so the two factors are actually **real** first-order differential operators:
 
-  
+In position space, $\hat{p}_u = -i\frac{d}{du}$ turns $i\hat{p}_u$ into $+\frac{d}{du}$, so the two factors are actually real first-order differential operators:
 
 $$\hat{a} = \frac{1}{\sqrt{2}}\left(u + \frac{d}{du}\right), \qquad \hat{a}^\dagger = \frac{1}{\sqrt{2}}\left(u - \frac{d}{du}\right)$$
 
-Thus the second-order Schrödinger equation for the ground state ($E_0 = \frac{1}{2}\hbar\omega$), goes from $\hat{H}\phi_0 = \frac{1}{2}\hbar\omega\,\phi_0$ to $\hat{a}^\dagger \hat{a}\phi_0 = 0$, to cancel out the first term in the more general expression of the Hamiltonian in terms of the ladder operators. Since the inner product with $\phi_0$ gives $\langle \phi_0 \vert{} \hat{a}^\dagger \hat{a} \vert{} \phi_0 \rangle = \Vert{}\hat{a}\phi_0\Vert{}^2 = 0$, this **forces** $\hat{a}\phi_0 = 0$:
+For the ground state ($E_0 = \frac{1}{2}\hbar\omega$), the second-order Schrödinger equation $\hat{H}\phi_0 = \frac{1}{2}\hbar\omega\,\phi_0$ becomes $\hat{a}^\dagger \hat{a}\phi_0 = 0$, because the $\frac{1}{2}\hbar\omega$ on both sides cancels. Taking the inner product with $\phi_0$ gives $\langle \phi_0 \vert{} \hat{a}^\dagger \hat{a} \vert{} \phi_0 \rangle = \Vert{}\hat{a}\phi_0\Vert{}^2 = 0$, which forces $\hat{a}\phi_0 = 0$:
 
 $$\left(u + \frac{d}{du}\right)\phi_0(u) = 0 \quad \Longrightarrow \quad \frac{d\phi_0}{du} = -u\,\phi_0 \quad \Longrightarrow \quad \phi_0(u) = C\,e^{-u^2/2}$$
 
 You get the exact ground state in one line from a single first-order ODE.
-    
-Note that solving $\left(u - \frac{d}{du}\right)\phi = 0$ gives $\phi(u) = C\,e^{+u^2/2}$—the exact non-normalizable blow-up solution we had to discard in the power-series approach.
-    
-Now looking at the excited states ($n \ge 1$), for $E_n = \hbar\omega(n + \frac{1}{2})$, the equation is $\hat{a}^\dagger \hat{a}\phi_n = n\phi_n \neq 0$, so you **cannot** set either factor to zero. Instead, you never solve another differential equation at all. We will see why shortly by writing out a few properties of the ladder operators, one of which is $[\hat{H}, \hat{a}^\dagger] = \hbar\omega\,\hat{a}^\dagger$. Now see what happens because of this.
 
-Expand the commutator $[\hat{H}, \hat{a}^\dagger] \equiv \hat{H}\hat{a}^\dagger - \hat{a}^\dagger\hat{H}$:  
+Note that solving $\left(u - \frac{d}{du}\right)\phi = 0$ gives $\phi(u) = C\,e^{+u^2/2}$, the non-normalizable blow-up solution we had to discard in the power-series approach.
+
+Now looking at the excited states ($n \ge 1$), for $E_n = \hbar\omega(n + \frac{1}{2})$, the equation is $\hat{a}^\dagger \hat{a}\phi_n = n\phi_n \neq 0$, so you cannot set either factor to zero. Instead, you never solve another differential equation at all. This works because of one property of the ladder operators, derived in [Ladder Operator Properties](#ladder-operator-properties) below: $[\hat{H}, \hat{a}^\dagger] = \hbar\omega\,\hat{a}^\dagger$. Now see what happens because of this.
+
+Expand the commutator $[\hat{H}, \hat{a}^\dagger] \equiv \hat{H}\hat{a}^\dagger - \hat{a}^\dagger\hat{H}$:
 
 $$\hat{H}\hat{a}^\dagger - \hat{a}^\dagger\hat{H} = \hbar\omega\,\hat{a}^\dagger$$
 
-Move $-\hat{a}^\dagger\hat{H}$ to the right-hand side:  
+Move $-\hat{a}^\dagger\hat{H}$ to the right-hand side:
 
 $$\hat{H}\hat{a}^\dagger = \hat{a}^\dagger\hat{H} + \hbar\omega\,\hat{a}^\dagger = \hat{a}^\dagger\big(\hat{H} + \hbar\omega\big)$$
 
-We already know the ground state $\phi_0$ solves the Schrödinger equation with energy $E_0 = \frac{1}{2}\hbar\omega$: 
+We already know the ground state $\phi_0$ solves the Schrödinger equation with energy $E_0 = \frac{1}{2}\hbar\omega$:
 
 $$\hat{H}\phi_0 = E_0\phi_0$$
 
 Now create a brand-new function by applying $\hat{a}^\dagger$ to $\phi_0$: call it $\psi_{\text{new}} \equiv \hat{a}^\dagger\phi_0$. To check whether $\psi_{\text{new}}$ is also an energy eigenstate, hit it with $\hat{H}$ and use the swapping rule:
 
-  
-
 $$\hat{H}\big(\hat{a}^\dagger\phi_0\big) = \big(\hat{H}\hat{a}^\dagger\big)\phi_0 = \hat{a}^\dagger\big(\hat{H} + \hbar\omega\big)\phi_0$$
 
 Now $\hat{H}$ is sitting directly next to $\phi_0$, where we know $\hat{H}\phi_0 = E_0\phi_0$:
-
-  
 
 $$\hat{H}\big(\hat{a}^\dagger\phi_0\big) = \hat{a}^\dagger\big(E_0\phi_0 + \hbar\omega\,\phi_0\big) = \hat{a}^\dagger\big((E_0 + \hbar\omega)\phi_0\big)$$
 
 Because $E_0 + \hbar\omega$ is just an ordinary number, it pulls straight out in front of the linear operator $\hat{a}^\dagger$:
 
-  
-
 $$\hat{H}\underbrace{\big(\hat{a}^\dagger\phi_0\big)}_{\psi_{\text{new}}} = \big(E_0 + \hbar\omega\big)\underbrace{\big(\hat{a}^\dagger\phi_0\big)}_{\psi_{\text{new}}}$$
 
-Look at that equation: $\hat{H}\psi_{\text{new}} = E_1\psi_{\text{new}}$ with $E_1 = E_0 + \hbar\omega = \frac{3}{2}\hbar\omega$. Without solving a single differential equation, you just proved that $\hat{a}^\dagger\phi_0$ is **automatically** the first excited eigenstate $\phi_1$ (up to a normalization constant).
+Look at that equation: $\hat{H}\psi_{\text{new}} = E_1\psi_{\text{new}}$ with $E_1 = E_0 + \hbar\omega = \frac{3}{2}\hbar\omega$. Without solving a single differential equation, you just proved that $\hat{a}^\dagger\phi_0$ is automatically the first excited eigenstate $\phi_1$ (up to a normalization constant).
 
-Nothing in that three-line proof was specific to $\phi_0$—it works on **any** eigenstate $\phi_k$ with energy $E_k$:  
+Nothing in that three-line proof was specific to $\phi_0$; it works on any eigenstate $\phi_k$ with energy $E_k$:
 
 $$\hat{H}\big(\hat{a}^\dagger\phi_k\big) = \hat{a}^\dagger\big(\hat{H} + \hbar\omega\big)\phi_k = (E_k + \hbar\omega)\big(\hat{a}^\dagger\phi_k\big)$$
 
 So each time you apply $\hat{a}^\dagger$, you climb one rung higher:
 
-  
+- **Start:** $\phi_0$ has energy $E_0 = \frac{1}{2}\hbar\omega$.
+- **Apply $\hat{a}^\dagger$ once:** $\phi_1 \propto \hat{a}^\dagger\phi_0$ has energy $E_1 = E_0 + \hbar\omega = \frac{3}{2}\hbar\omega$.
+- **Apply $\hat{a}^\dagger$ twice:** $\phi_2 \propto \hat{a}^\dagger\phi_1 \propto (\hat{a}^\dagger)^2\phi_0$ has energy $E_2 = E_1 + \hbar\omega = \frac{5}{2}\hbar\omega$.
+- **Apply $\hat{a}^\dagger$ $n$ times:** $\phi_n \propto (\hat{a}^\dagger)^n\phi_0$ has energy $E_n = E_0 + n\hbar\omega = \hbar\omega\left(n + \frac{1}{2}\right)$.
 
--   **Start:** $\phi_0$ has energy $E_0 = \frac{1}{2}\hbar\omega$.
-    
--   **Apply $\hat{a}^\dagger$ once:** $\phi_1 \propto \hat{a}^\dagger\phi_0$ has energy $E_1 = E_0 + \hbar\omega = \frac{3}{2}\hbar\omega$.
-    
--   **Apply $\hat{a}^\dagger$ twice:** $\phi_2 \propto \hat{a}^\dagger\phi_1 \propto (\hat{a}^\dagger)^2\phi_0$ has energy $E_2 = E_1 + \hbar\omega = \frac{5}{2}\hbar\omega$.
-    
--   **Apply $\hat{a}^\dagger$ $n$ times:** $\phi_n \propto (\hat{a}^\dagger)^n\phi_0$ has energy $E_n = E_0 + n\hbar\omega = \hbar\omega\left(n + \frac{1}{2}\right)$.
-    
-
-_(One sanity check: could $\hat{a}^\dagger\phi_k$ accidentally be $0$ or non-normalizable? No—its squared norm is $\Vert{}\hat{a}^\dagger\phi_k\Vert{}^2 = k + 1 > 0$, so it is always a genuine, nonzero, normalizable eigenstate.)_
+_(One sanity check: could $\hat{a}^\dagger\phi_k$ accidentally be $0$ or non-normalizable? No: for normalized $\phi_k$, its squared norm is $\Vert{}\hat{a}^\dagger\phi_k\Vert{}^2 = k + 1 > 0$, so it is always a genuine, nonzero, normalizable eigenstate.)_
 
 You can also watch the Hermite Polynomials pop out explicitly. In position space, $\hat{a}^\dagger = \frac{1}{\sqrt{2}}\left(u - \frac{d}{du}\right)$ and $\phi_0(u) \propto e^{-u^2/2}$. Watch what happens when you literally apply $\left(u - \frac{d}{du}\right)$ to $e^{-u^2/2}$:
 
-  
+For $n = 1$:
 
--   **For $n = 1$:**
-    
-    $$\left(u - \frac{d}{du}\right)e^{-u^2/2} = u\,e^{-u^2/2} - \left(-u\,e^{-u^2/2}\right) = \underbrace{(2u)}_{H_1(u)}e^{-u^2/2}$$
-    
--   **For $n = 2$:** Apply $\left(u - \frac{d}{du}\right)$ to the $n = 1$ result using the product rule:
-    
-    $$\left(u - \frac{d}{du}\right)\!\big(2u\,e^{-u^2/2}\big) = 2u^2 e^{-u^2/2} - \Big(2e^{-u^2/2} - 2u^2 e^{-u^2/2}\Big) = \underbrace{\big(4u^2 - 2\big)}_{H_2(u)}e^{-u^2/2}$$
-    
+$$\left(u - \frac{d}{du}\right)e^{-u^2/2} = u\,e^{-u^2/2} - \left(-u\,e^{-u^2/2}\right) = \underbrace{(2u)}_{H_1(u)}e^{-u^2/2}$$
 
-Every time you apply $\left(u - \frac{d}{du}\right)$, the derivative hits $e^{-u^2/2}$ and brings down another factor of $u$, raising the polynomial degree by $1$ while leaving $e^{-u^2/2}$ intact—reproducing the exact Hermite polynomials $H_1(u) = 2u$, $H_2(u) = 4u^2 - 2$, $H_3(u) = 8u^3 - 12u$, and so on purely by differentiation.
+For $n = 2$, apply $\left(u - \frac{d}{du}\right)$ to the $n = 1$ result using the product rule:
+
+$$\left(u - \frac{d}{du}\right)\!\big(2u\,e^{-u^2/2}\big) = 2u^2 e^{-u^2/2} - \Big(2e^{-u^2/2} - 2u^2 e^{-u^2/2}\Big) = \underbrace{\big(4u^2 - 2\big)}_{H_2(u)}e^{-u^2/2}$$
+
+Every time you apply $\left(u - \frac{d}{du}\right)$, the derivative hits $e^{-u^2/2}$ and brings down another factor of $u$, raising the polynomial degree by $1$ while leaving $e^{-u^2/2}$ intact. This reproduces the Hermite polynomials $H_1(u) = 2u$, $H_2(u) = 4u^2 - 2$, $H_3(u) = 8u^3 - 12u$, and so on purely by differentiation.
 
 ---
 
-**Aside:** This whole trick of factorization is very special because you can try to factor any 1D Hamiltonian into $\hat{A}^\dagger\hat{A} + E_0$ by writing $\hat{A} = \frac{d}{dx} + W(x)$, where $W(x)$ is chosen so that $W(x)^2 - W'(x) = \frac{2m}{\hbar^2}(V(x) - E_0)$ (this is the basis of supersymmetric quantum mechanics). For a general potential, however, $\hat{A}$ and $\hat{A}^\dagger$ do not have a constant commutator—so $\hat{A}^\dagger$ does not climb a ladder of eigenstates of the same Hamiltonian.  
+**Aside:** You can try this factorization trick on any 1D Hamiltonian, writing it as $\frac{\hbar^2}{2m}\hat{A}^\dagger\hat{A} + E_0$ with $\hat{A} = \frac{d}{dx} + W(x)$, where $W(x)$ is chosen so that $W(x)^2 - W'(x) = \frac{2m}{\hbar^2}(V(x) - E_0)$ (this is the basis of supersymmetric quantum mechanics). For a general potential, however, $\hat{A}$ and $\hat{A}^\dagger$ do not have a constant commutator ($[\hat{A}, \hat{A}^\dagger] = 2W'(x)$), so $\hat{A}^\dagger$ does not climb a ladder of eigenstates of the same Hamiltonian.
 
 The harmonic oscillator is special because $W(u) = u$ is linear, which makes the commutator $[\hat{a}, \hat{a}^\dagger] = 1$ a pure constant. That constant commutator is what turns the sum-of-squares factorization into an entire equally spaced ladder of eigenstates.
 
@@ -2127,8 +2045,7 @@ The harmonic oscillator is special because $W(u) = u$ is linear, which makes the
 
 #### Ladder Operator Properties
 
-Now let's look at the properties of the ladder operator. Using the dimensionless position $\hat{u} = \sqrt{\frac{m\omega}{\hbar}}\hat{x}$ and momentum $\hat{p}_u = \frac{1}{\sqrt{m\hbar\omega}}\hat{p}$ (which satisfy $[\hat{u}, \hat{p}_u] = i$), the **annihilation (lowering)** operator $\hat{a}$ and **creation (raising)** operator $\hat{a}^\dagger$ are defined as:
-
+Now let's look at the properties of the ladder operators. As we saw [above](#ladder-operators), using the dimensionless position $\hat{u} = \sqrt{\frac{m\omega}{\hbar}}\hat{x}$ and momentum $\hat{p}_u = \frac{1}{\sqrt{m\hbar\omega}}\hat{p}$ (which satisfy $[\hat{u}, \hat{p}_u] = i$), the **annihilation (lowering)** operator $\hat{a}$ and **creation (raising)** operator $\hat{a}^\dagger$ are defined as:
 
 $$\hat{a} = \frac{1}{\sqrt{2}}\big(\hat{u} + i\hat{p}_u\big) = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat{x} + \frac{i}{m\omega}\hat{p}\right)$$
 
@@ -2142,56 +2059,47 @@ Key structural properties:
 
 $$\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}\big(\hat{a} + \hat{a}^\dagger\big), \qquad \hat{p} = i\sqrt{\frac{m\hbar\omega}{2}}\big(\hat{a}^\dagger - \hat{a}\big)$$
 
-
-
 **The Number Operator $\hat{N}$ and the Hamiltonian $\hat{H}$**
 
-Multiplying $\hat{a}^\dagger$ and $\hat{a}$ reproduces the sum of squares in $\hat{H}$, minus a constant from the commutator $[\hat{u}, \hat{p}_u] = i$:
-
+As we saw [above](#ladder-operators), multiplying $\hat{a}^\dagger$ and $\hat{a}$ reproduces the sum of squares in $\hat{H}$, minus a constant from the commutator $[\hat{u}, \hat{p}_u] = i$:
 
 $$\hat{a}^\dagger\hat{a} = \frac{1}{2}\big(\hat{u}^2 + \hat{p}_u^2 + i[\hat{u}, \hat{p}_u]\big) = \frac{1}{2}\big(\hat{u}^2 + \hat{p}_u^2 - 1\big)$$
 
 We define the **number operator** $\hat{N}$ as this exact product:
 
-
 $$\hat{N} \equiv \hat{a}^\dagger\hat{a}$$
 
-* **$\hat{N}$ is Hermitian:** $(\hat{a}^\dagger\hat{a})^\dagger = \hat{a}^\dagger(\hat{a}^\dagger)^\dagger = \hat{a}^\dagger\hat{a} = \hat{N}$, so its eigenvalues are guaranteed to be real.
-* **$\hat{N}$ is positive semi-definite:** For any state $\vert{}\psi\rangle$,
+**$\hat{N}$ is Hermitian:** $(\hat{a}^\dagger\hat{a})^\dagger = \hat{a}^\dagger(\hat{a}^\dagger)^\dagger = \hat{a}^\dagger\hat{a} = \hat{N}$, so its eigenvalues are guaranteed to be real.
+
+**$\hat{N}$ is positive semi-definite:** For any state $\vert{}\psi\rangle$,
 
 $$\langle \psi\vert{}\hat{N}\vert{}\psi\rangle = \langle \psi\vert{}\hat{a}^\dagger\hat{a}\vert{}\psi\rangle = \Vert{}\hat{a}\vert{}\psi\rangle\Vert{}^2 \ge 0$$
 
-
-
 so every eigenvalue $\nu$ of $\hat{N}$ must satisfy $\nu \ge 0$.
-* **Relation to $\hat{H}$:** Substituting $\frac{1}{2}(\hat{u}^2 + \hat{p}_u^2) = \hat{N} + \frac{1}{2}$ into $\hat{H} = \frac{\hbar\omega}{2}(\hat{u}^2 + \hat{p}_u^2)$ gives:
+
+**Relation to $\hat{H}$:** Substituting $\frac{1}{2}(\hat{u}^2 + \hat{p}_u^2) = \hat{N} + \frac{1}{2}$ into $\hat{H} = \frac{\hbar\omega}{2}(\hat{u}^2 + \hat{p}_u^2)$ gives:
 
 $$\hat{H} = \hbar\omega\left(\hat{N} + \frac{1}{2}\right) = \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right)$$
 
-
-
-Because $\hat{H}$ is just a linear function of $\hat{N}$, $[\hat{H}, \hat{N}] = 0$ and **$\hat{H}$ and $\hat{N}$ share the exact same eigenstates**.
+Because $\hat{H}$ is just a linear function of $\hat{N}$, $[\hat{H}, \hat{N}] = 0$ and $\hat{H}$ and $\hat{N}$ share the exact same eigenstates.
 
 **Commutation Relations**
 
 Every algebraic property of the harmonic oscillator flows from one fundamental commutator:
 
-1. **Between $\hat{a}$ and $\hat{a}^\dagger$:**
+**Between $\hat{a}$ and $\hat{a}^\dagger$:**
 
 $$[\hat{a}, \hat{a}^\dagger] = \frac{1}{2}\big[\hat{u} + i\hat{p}_u,\, \hat{u} - i\hat{p}_u\big] = \frac{1}{2}\big(-i[\hat{u}, \hat{p}_u] + i[\hat{p}_u, \hat{u}]\big) = 1$$
 
-
-
 *(Equivalently, $\hat{a}\hat{a}^\dagger = \hat{a}^\dagger\hat{a} + 1 = \hat{N} + 1$.)*
-2. **With the number operator $\hat{N} = \hat{a}^\dagger\hat{a}$:** Using the product rule $[AB, C] = A[B, C] + [A, C]B$:
+
+**With the number operator $\hat{N} = \hat{a}^\dagger\hat{a}$:** Using the product rule $[AB, C] = A[B, C] + [A, C]B$:
 
 $$[\hat{N}, \hat{a}] = [\hat{a}^\dagger\hat{a}, \hat{a}] = \hat{a}^\dagger\underbrace{[\hat{a}, \hat{a}]}_{0} + \underbrace{[\hat{a}^\dagger, \hat{a}]}_{-1}\hat{a} = -\hat{a}$$
 
-
 $$[\hat{N}, \hat{a}^\dagger] = [\hat{a}^\dagger\hat{a}, \hat{a}^\dagger] = \hat{a}^\dagger\underbrace{[\hat{a}, \hat{a}^\dagger]}_{+1} + \underbrace{[\hat{a}^\dagger, \hat{a}^\dagger]}_{0}\hat{a} = +\hat{a}^\dagger$$
 
-
-3. **With the Hamiltonian $\hat{H} = \hbar\omega(\hat{N} + \frac{1}{2})$:** Since the constant $\frac{1}{2}\hbar\omega$ commutes with everything:
+**With the Hamiltonian $\hat{H} = \hbar\omega(\hat{N} + \frac{1}{2})$:** Since the constant $\frac{1}{2}\hbar\omega$ commutes with everything:
 
 $$[\hat{H}, \hat{a}] = -\hbar\omega\,\hat{a}, \qquad [\hat{H}, \hat{a}^\dagger] = +\hbar\omega\,\hat{a}^\dagger$$
 
@@ -2199,10 +2107,9 @@ $$[\hat{H}, \hat{a}] = -\hbar\omega\,\hat{a}, \qquad [\hat{H}, \hat{a}^\dagger] 
 
 Suppose $\vert{}\phi_\nu\rangle$ is a normalized eigenstate of $\hat{N}$ with eigenvalue $\nu$:
 
-
 $$\hat{N}\vert{}\phi_\nu\rangle = \nu\vert{}\phi_\nu\rangle \quad \Longleftrightarrow \quad \hat{H}\vert{}\phi_\nu\rangle = \hbar\omega\left(\nu + \frac{1}{2}\right)\vert{}\phi_\nu\rangle$$
 
-#### Why $\hat{a}$ lowers by $1$ and $\hat{a}^\dagger$ raises by $1$
+**Why $\hat{a}$ lowers by $1$ and $\hat{a}^\dagger$ raises by $1$**
 
 Apply $\hat{N}$ to the states $\hat{a}\vert{}\phi_\nu\rangle$ and $\hat{a}^\dagger\vert{}\phi_\nu\rangle$ using the commutators above:
 
@@ -2213,36 +2120,29 @@ Thus, $\hat{a}$ drops the $\hat{N}$-eigenvalue by $1$ (and the energy by $\hbar\
 
 **Why $\nu$ must be a non-negative integer $n \in \{0, 1, 2, \dots\}$**
 
-Because $\nu \ge 0$ for every physical state, repeatedly applying $\hat{a}$ cannot lower the eigenvalue below $0$ forever. The ladder **must terminate** at some lowest state $\vert{}\phi_0\rangle$ that is annihilated by $\hat{a}$:
-
+Because $\nu \ge 0$ for every eigenstate, repeatedly applying $\hat{a}$ cannot lower the eigenvalue forever: the ladder must terminate at some lowest state $\vert{}\phi_0\rangle$ that is annihilated by $\hat{a}$:
 
 $$\hat{a}\vert{}\phi_0\rangle = 0 \implies \hat{N}\vert{}\phi_0\rangle = \hat{a}^\dagger(\hat{a}\vert{}\phi_0\rangle) = 0$$
 
-So the lowest eigenvalue of $\hat{N}$ is strictly **$0$**. Since every other eigenstate is reached by stepping up in integer increments of $1$ from $0$, the eigenvalues of $\hat{N}$ and $\hat{H}$ are:
-
+So the lowest eigenvalue of $\hat{N}$ is exactly $0$. The ladder can stop only there: since $\Vert{}\hat{a}\vert{}\phi_\nu\rangle\Vert{}^2 = \langle \phi_\nu\vert{}\hat{N}\vert{}\phi_\nu\rangle = \nu$, the state $\hat{a}\vert{}\phi_\nu\rangle$ vanishes only when $\nu = 0$. If $\nu$ were not an integer, stepping down from it would skip over $0$ and reach a nonzero state with a negative eigenvalue, which is impossible. So every eigenvalue is a non-negative integer, and the eigenvalues of $\hat{N}$ and $\hat{H}$ are:
 
 $$\hat{N}\vert{}\phi_n\rangle = n\vert{}\phi_n\rangle, \qquad \hat{H}\vert{}\phi_n\rangle = E_n\vert{}\phi_n\rangle = \hbar\omega\left(n + \frac{1}{2}\right)\vert{}\phi_n\rangle, \qquad n = 0, 1, 2, \dots$$
-
 
 Physically, $n$ counts the number of energy quanta (each of size $\hbar\omega$) sitting above the ground-state zero-point energy $\frac{1}{2}\hbar\omega$.
 
 **Exact Action on $\vert{}\phi_n\rangle$ (Normalization Factors)**
 
-Although $\hat{a}\vert{}\phi_n\rangle \propto \vert{}\phi_{n-1}\rangle$ and $\hat{a}^\dagger\vert{}\phi_n\rangle \propto \vert{}\phi_{n+1}\rangle$, the ladder operators are **not unitary**—they change the norm of the state. Computing the squared norms fixes the exact proportionality constants:
+Although $\hat{a}\vert{}\phi_n\rangle \propto \vert{}\phi_{n-1}\rangle$ and $\hat{a}^\dagger\vert{}\phi_n\rangle \propto \vert{}\phi_{n+1}\rangle$, the ladder operators are not unitary: they change the norm of the state. Computing the squared norms fixes the exact proportionality constants:
 
-* **Norm of $\hat{a}\vert{}\phi_n\rangle$:**
+**Norm of $\hat{a}\vert{}\phi_n\rangle$:**
 
 $$\Vert{}\hat{a}\vert{}\phi_n\rangle\Vert{}^2 = \langle \phi_n\vert{}\hat{a}^\dagger\hat{a}\vert{}\phi_n\rangle = \langle \phi_n\vert{}\hat{N}\vert{}\phi_n\rangle = n$$
 
-
-* **Norm of $\hat{a}^\dagger\vert{}\phi_n\rangle$:**
+**Norm of $\hat{a}^\dagger\vert{}\phi_n\rangle$:**
 
 $$\Vert{}\hat{a}^\dagger\vert{}\phi_n\rangle\Vert{}^2 = \langle \phi_n\vert{}\hat{a}\hat{a}^\dagger\vert{}\phi_n\rangle = \langle \phi_n\vert{}(\hat{N} + 1)\vert{}\phi_n\rangle = n + 1$$
 
-
-
 Choosing the standard positive real phase convention gives the exact ladder equations:
-
 
 $$\hat{a}\vert{}\phi_n\rangle = \sqrt{n}\,\vert{}\phi_{n-1}\rangle \qquad (\text{with } \hat{a}\vert{}\phi_0\rangle = 0)$$
 
@@ -2258,7 +2158,6 @@ Starting from the normalized ground state $\vert{}\phi_0\rangle$ and applying $\
 
 By induction, the $n$-th normalized energy eigenstate is:
 
-
 $$\vert{}\phi_n\rangle = \frac{1}{\sqrt{n!}}\,(\hat{a}^\dagger)^n\vert{}\phi_0\rangle$$
 
 **Quick Reference Summary**
@@ -2271,6 +2170,489 @@ $$\vert{}\phi_n\rangle = \frac{1}{\sqrt{n!}}\,(\hat{a}^\dagger)^n\vert{}\phi_0\r
 | **Eigenvalues** | $\hat{N}\vert{}\phi_n\rangle = n\vert{}\phi_n\rangle, \qquad \hat{H}\vert{}\phi_n\rangle = \hbar\omega\left(n + \frac{1}{2}\right)\vert{}\phi_n\rangle \quad (n = 0, 1, 2, \dots)$ |
 | **Step down / Step up** | $\hat{a}\vert{}\phi_n\rangle = \sqrt{n}\,\vert{}\phi_{n-1}\rangle, \qquad \hat{a}^\dagger\vert{}\phi_n\rangle = \sqrt{n+1}\,\vert{}\phi_{n+1}\rangle$ |
 | **From ground state** | $\vert{}\phi_n\rangle = \frac{1}{\sqrt{n!}}(\hat{a}^\dagger)^n\vert{}\phi_0\rangle$ |
+
+## Angular Momentum and Central Potentials
+
+Let's look at how we can arrive at the Schrödinger equation for a particle moving in a central potential. A central potential, as the name suggests, depends only on the distance $r$ from a center and not on the direction, so it is spherically symmetric. The Coulomb attraction between the electron and the proton in a hydrogen atom is the standard example.
+
+We will see that the complete wave function of a particle under such a potential, for an energy of the stationary state given by $E$, is:
+
+$$\psi_{Elm}(r, \theta, \phi) = R_{El}(r)Y_{lm}(\theta, \phi),$$
+
+which essentially means it cleanly factorizes into a radial factor, a factor depending on the angle $\theta$ given by the associated Legendre functions, and a third factor that is a complex phase factor that encodes the dependence on $\phi$. Together, the two angle components are the spherical harmonics.
+
+### Classical Angular Momentum
+Before heading off into quantum mechanics, let us look at angular momentum classically. In quantum mechanics, angular momentum is a vector operator, just like the momentum operator. It will lead to three components, $\hat{L}_x$, $\hat{L}_y$, and $\hat{L}_z$, each of which is a Hermitian operator, and thus a measurable quantity.
+
+In quantum mechanics, angular momentum can be of two types. One can have orbital angular momentum and spin angular momentum. Both have a classical counterpart: for a collection of particles, the angular momentum of the center of mass about the origin, and the angular momentum of the motion relative to the center of mass.
+
+We will examine a collection of moving particles, each with a mass $m_i$ and a time-dependent position $\mathbf{R}_i(t)$ measured relative to some chosen origin for the coordinate system. Each particle has a velocity $\mathbf{V}_i$, and the total mass of the system is called $M$:
+
+$$\mathbf{V}_i(t) = \dot{\mathbf{R}}_i(t), \qquad M = \sum_i m_i.$$
+
+We can define the center of mass (CM) position $\mathbf{R}(t)$ and the center of mass velocity $\mathbf{V}(t)$:
+
+$$\mathbf{R} = \frac{1}{M}\sum_i m_i \mathbf{R}_i, \qquad  \mathbf{V} = \dot{\mathbf{R}} = \frac{1}{M}\sum_i m_i \mathbf{V}_i.$$
+
+Finally, for each particle we introduce positions $\mathbf{r}_i$ and velocities $\mathbf{v}_i$ relative to the CM:
+
+$$\mathbf{R}_i = \mathbf{R} + \mathbf{r}_i, \qquad  \mathbf{V}_i = \mathbf{V} + \mathbf{v}_i,$$
+
+$$\sum_i m_i \mathbf{r}_i = \sum_i m_i (\mathbf{R}_i - \mathbf{R}) = M\mathbf{R} - \mathbf{R}\sum_i m_i = 0.$$
+
+$$\implies \sum_i m_i \mathbf{r}_i = 0, \qquad  \sum_i m_i \mathbf{v}_i = 0,$$
+
+Let us now compute the total angular momentum $\mathbf{J}$ of the full set of particles, relative to the origin. Adding the angular momentum of each of the particles, we find that
+
+$$\mathbf{J} = \sum_i  \mathbf{R}_i \times (m_i \mathbf{V}_i) = \sum_i (\mathbf{R} + \mathbf{r}_i) \times  \big(m_i(\mathbf{V} + \mathbf{v}_i)\big),$$
+
+$$\mathbf{J} = \mathbf{R} \times  \mathbf{V}\sum_i m_i + \mathbf{R} \times  \sum_i m_i \mathbf{v}_i + \left(\sum_i m_i \mathbf{r}_i\right) \times  \mathbf{V} + \sum_i  \mathbf{r}_i \times (m_i \mathbf{v}_i).$$
+
+Because of the sum rules above, the second and third terms on the right-hand side vanish and we find
+
+$$\mathbf{J} = \mathbf{R} \times (M\mathbf{V}) + \sum_i  \mathbf{r}_i \times (m_i \mathbf{v}_i).$$
+
+This is the expression we were after: it expresses the total angular momentum relative to the origin as the sum of the angular momentum of the CM relative to the origin (first term), plus an angular momentum due to motion relative to the center of mass (second term), which is what we could call a spin part. Writing $\mathbf{L}$ for the former and $\mathbf{S}$ for the latter, we have
+
+$$\mathbf{J} = \mathbf{L} + \mathbf{S}, \qquad  \mathbf{L} = \mathbf{R} \times (M\mathbf{V}), \qquad  \mathbf{S} = \sum_i  \mathbf{r}_i \times (m_i \mathbf{v}_i).$$
+
+### Angular Momentum in Quantum Mechanics
+In quantum mechanics also, though our particles are point particles, it is common to have spin angular momentum, i.e. an intrinsic angular momentum that is always present, even when the particle is not moving. This is not, as in the classical case, due to the physical rotation of the particle. It is just a property of the particle, and it is often added to the orbital angular momentum to find the total angular momentum. Our focus right now however will be on orbital angular momentum.
+
+Now let's figure out the angular momentum operator. Consider, for example, the momentum operator $\hat{p}$ defined on wave functions $\psi(x)$ on the real line.
+
+$$\hat{p}\psi(x) = \frac{\hbar}{i}\frac{d\psi}{dx}.$$
+
+Taylor expansions give:
+
+$$\psi(x_0 - a) = \psi(x_0) - a\left.\frac{d\psi}{dx}\right|_{x_0} + \frac{a^2}{2!}\left.\frac{d^2\psi}{dx^2}\right|_{x_0} - \frac{a^3}{3!}\left.\frac{d^3\psi}{dx^3}\right|_{x_0} + \cdots.$$
+
+This is exactly the power series of the operator $U_a$ acting on $\psi$ at $x_0$, where
+
+$$U_a = \exp\!\left(-\frac{ia\hat{p}}{\hbar}\right) = \exp\!\left(-a\frac{d}{dx}\right).$$
+
+Thus $U_a\psi(x) = \psi(x - a)$: $U_a$ translates the wave function by $a$. As we saw in [Relating Unitary and Hermitian Operators](#relating-unitary-and-hermitian-operators), we say that the momentum operator generates translations.
+
+A similar story happens for angular momentum: as we saw in the same section, angular momentum operators generate rotations about the origin. In this situation we consider wave functions $\psi(\mathbf{x})$ in three dimensions and properly exponentiated angular momentum operators. For example, using the angular momentum operator $\hat{L}_z$, we build the operator $U_\alpha$, defined as follows:
+
+$$U_\alpha  \equiv  \exp\!\left(-\frac{i\alpha\hat{L}_z}{\hbar}\right),$$
+
+which performs a rotation about the $z$-axis by an angle $\alpha$. In spherical coordinates $(r, \theta, \phi)$, this amounts to changing $\phi$ by the addition of $\alpha$. Thus, acting on a wave function $\psi(r, \theta, \phi)$, the rotation operator must give
+
+$$U_\alpha\psi(r, \theta, \phi) = \psi(r, \theta, \phi - \alpha).$$
+
+In three spatial dimensions, the time-independent Schrödinger equation for energy eigenstates in a potential $V(\mathbf{r})$ takes the form
+
+$$-\frac{\hbar^2}{2m}\nabla^2\psi(\mathbf{r}) + V(\mathbf{r})\psi(\mathbf{r}) = E\psi(\mathbf{r}).$$
+
+We have a central potential if $V(\mathbf{r}) = V(r)$ with no angular dependence.
+
+In spherical coordinates the Laplacian is known to be given by
+
+$$\nabla^2\psi = (\nabla  \cdot  \nabla)\psi = \frac{1}{r}\frac{\partial^2}{\partial r^2}(r\psi) + \frac{1}{r^2}\left(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\psi.$$
+
+Therefore, the Schrödinger equation for a particle in a central potential becomes
+
+$$-\frac{\hbar^2}{2m}\left[\frac{1}{r}\frac{\partial^2}{\partial r^2}r + \frac{1}{r^2}\left(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\right]\psi + V(r)\psi = E\psi.$$
+
+The angular-dependent piece of the $\nabla^2$ operator can be identified as the magnitude squared of the angular momentum operator (we will explain this in more detail shortly), with a minus sign:
+
+$$\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2} = -\frac{\hat{L}^2}{\hbar^2},$$
+
+where
+
+$$\hat{L}^2 = \hat{L}_x\hat{L}_x + \hat{L}_y\hat{L}_y + \hat{L}_z\hat{L}_z.$$
+
+It follows that the Laplacian operator is written as
+
+$$\nabla^2 = \frac{1}{r}\frac{\partial^2}{\partial r^2}r - \frac{1}{r^2}\frac{\hat{L}^2}{\hbar^2}.$$
+
+Note that in the second term of this equation there is no concern about the order in which $\hat{L}^2$ and $1/r^2$ act: $\hat{L}^2$ is purely angular, and therefore it commutes with any function of $r$. The Hamiltonian now reads
+
+$$\hat{H} = -\frac{\hbar^2}{2m}\frac{1}{r}\frac{\partial^2}{\partial r^2}r + \frac{1}{2mr^2}\hat{L}^2 + V(r).$$
+
+This will imply that the Schrödinger equation becomes
+
+$$-\frac{\hbar^2}{2m}\left[\frac{1}{r}\frac{\partial^2}{\partial r^2}r - \frac{1}{r^2}\frac{\hat{L}^2}{\hbar^2}\right]\psi + V(r)\psi = E\psi,$$
+
+or, expanding out,
+
+$$-\frac{\hbar^2}{2m}\frac{1}{r}\frac{\partial^2}{\partial r^2}(r\psi) + \frac{\hat{L}^2}{2mr^2}\psi + V(r)\psi = E\psi.$$
+
+Note that this isn't conceptually very different from what we have seen earlier. The two momentum pieces are what together form the kinetic energy, which when added to the potential energy, give the total energy.
+
+Now let's look at how we identified the angular momentum operator with the expression above. The angular momentum of classical mechanics is defined as the cross product of $\mathbf{r}$ and $\mathbf{p}$: $\mathbf{L} = \mathbf{r} \times  \mathbf{p}$. Writing out the components of the vectors,
+
+$$\mathbf{r} = (x, y, z), \qquad  \mathbf{p} = (p_x, p_y, p_z), \qquad  \text{and} \qquad  \mathbf{L} = (L_x, L_y, L_z).$$
+
+To define the quantum orbital angular momentum operators $(\hat{L}_x, \hat{L}_y, \hat{L}_z) = \hat{\mathbf{L}}$, we literally copy the cross product relations with $(x, y, z)$ replaced by the operators $(\hat{x}, \hat{y}, \hat{z})$ and $(p_x, p_y, p_z)$ replaced by the operators $(\hat{p}_x, \hat{p}_y, \hat{p}_z)$:
+
+$$\begin{aligned}\hat{L}_x &\equiv  \hat{y}\hat{p}_z - \hat{z}\hat{p}_y, \\ \hat{L}_y &\equiv  \hat{z}\hat{p}_x - \hat{x}\hat{p}_z, \\ \hat{L}_z &\equiv  \hat{x}\hat{p}_y - \hat{y}\hat{p}_x.\end{aligned}$$
+
+Note that the momentum and position operator of different coordinates commute, unlike those of the same coordinates. The commutators of the angular momentum operators are also quite interesting, and form what is called a Lie algebra, a space of operators closed under commutators:
+
+$$\begin{aligned}{}[\hat{L}_x, \hat{L}_y] &= i\hbar\hat{L}_z, \\ {}[\hat{L}_y, \hat{L}_z] &= i\hbar\hat{L}_x, \\ {}[\hat{L}_z, \hat{L}_x] &= i\hbar\hat{L}_y.\end{aligned}$$
+
+Note that spin angular momentum operators also satisfy these relations. Note also that angular momentum operators generally do not anticommute. However, distinct Pauli matrices do anticommute, as we saw in [Constructing the Pauli Matrices for Spin-1/2](#constructing-the-pauli-matrices-for-spin-12); this is a special case that works out for spin one-half.
+
+Since the components of angular momentum do not commute, they cannot in general have definite values at the same time. However, the squared magnitude operator commutes with each of its own components:
+
+$$\begin{aligned}{}[\hat{L}_z, \hat{L}^2] &= [\hat{L}_z, \hat{L}_x\hat{L}_x] + [\hat{L}_z, \hat{L}_y\hat{L}_y] \\ &= [\hat{L}_z, \hat{L}_x]\hat{L}_x + \hat{L}_x[\hat{L}_z, \hat{L}_x] + [\hat{L}_z, \hat{L}_y]\hat{L}_y + \hat{L}_y[\hat{L}_z, \hat{L}_y] \\ &= i\hbar\hat{L}_y\hat{L}_x + i\hbar\hat{L}_x\hat{L}_y - i\hbar\hat{L}_x\hat{L}_y - i\hbar\hat{L}_y\hat{L}_x = 0.\end{aligned}$$
+
+So we should be able to find simultaneous eigenstates of both $\hat{L}_z$ and $\hat{L}^2$. The operator $\hat{L}^2$ is a Casimir operator for the algebra of angular momentum, which means it commutes with all angular momentum operators. (This should remind you of centralizer algebras.) Just as $\hat{L}^2$ commutes with $\hat{L}_z$, it also commutes with $\hat{L}_x$ and with $\hat{L}_y$:
+
+$$[\hat{L}^2, \hat{L}_i] = 0, \qquad i = 1, 2, 3.$$
+
+To understand the angular momentum operators a little better, let us write them in spherical coordinates.
+
+$$\hat{L}_z = \frac{\hbar}{i}\frac{\partial}{\partial\phi}.$$
+
+So $\hat{L}_z$ is some kind of momentum along an angle direction. Since $\phi$ and $\phi + 2\pi$ represent the same point in spherical coordinates, we can say that $\phi$ lives on the circle $\phi  \sim  \phi + 2\pi$. This implies that $\hat{L}_z$ eigenvalues are quantized, just like momentum is quantized on a circle (as we saw for periodic boundary conditions in [Relating Unitary and Hermitian Operators](#relating-unitary-and-hermitian-operators)).
+
+While the $\hat{L}_z$ operator takes a simple form in spherical coordinates, the $\hat{L}_x$ and $\hat{L}_y$ operators are more complicated. Rather than calculating these two separately, it is more useful to consider the complex linear combinations $\hat{L}_\pm  \equiv  \hat{L}_x \pm i\hat{L}_y$:
+
+$$\hat{L}_\pm  \equiv  \hat{L}_x \pm i\hat{L}_y = \pm\hbar e^{\pm i\phi}\left(\frac{\partial}{\partial\theta} \pm i\cot\theta\frac{\partial}{\partial\phi}\right).$$
+
+Additional calculation shows that, as suggested earlier, the $\hat{L}^2$ operator encodes the angular part of the Laplacian:
+
+$$-\frac{\hat{L}^2}{\hbar^2} = \frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}.$$
+
+### Eigenstates of Angular Momentum
+The eigenstates and values are given by
+
+$$\begin{aligned}\hat{L}_z\psi_{lm} &= \hbar m\,\psi_{lm}, && m \in  \mathbb{R}, \\ \hat{L}^2\psi_{lm} &= \hbar^2 l(l + 1)\psi_{lm}, && l \in  \mathbb{R}.\end{aligned}$$
+
+Both $m$ and $l$ are unit-free real numbers. The possible values of $l$ are $l = 0, 1, 2, 3, \dots.$ We can arrive at this by checking the possible eigenvalues of  $\hat{L}^2$. And $m$ is an integer with $-l \le m \le l$; it must be an integer because $\psi_{lm} \propto e^{im\phi}$ has to be single-valued under $\phi \to \phi + 2\pi$. Our $\psi_{lm}$ eigenfunctions, with suitable normalization, are called the spherical harmonics $Y_{lm}(\theta, \phi)$. The properly normalized spherical harmonics for $m \ge  0$ are
+
+$$Y_{lm}(\theta, \phi) \equiv  \sqrt{\frac{2l + 1}{4\pi}\frac{(l - m)!}{(l + m)!}}\,(-1)^m e^{im\phi} P_l^m(\cos\theta).$$
+
+For $m < 0$, we use
+
+$$Y_{lm}(\theta, \phi) = (-1)^m \big[Y_{l,-m}(\theta, \phi)\big]^*.$$
+
+Here $P_l^m(\cos\theta)$ are the associated Legendre functions, $P_l^m(x) = (1 - x^2)^{m/2}\frac{d^m}{dx^m}P_l(x)$ for $m \ge 0$ (some books put the sign $(-1)^m$ inside $P_l^m$ instead of in $Y_{lm}$; it must not be counted twice), and they capture the wave function's dependence on the angle $\theta$. Requiring these functions to stay finite at $\theta = 0$ and $\theta = \pi$ is what forces $l$ to be a non-negative integer with $\vert{}m\vert{} \le l$. The eigenstates $\psi_{lm}$ with a fixed value of $l$ and all allowed values of $m$ form an $l$ multiplet, also called a multiplet of angular momentum $l$. All states in a multiplet have angular momenta of the same magnitude, which is as expected since $l$ fixes the eigenvalue $\hbar^2 l(l + 1)$ of the squared angular momentum operator, i.e. it decides the magnitude $\hbar\sqrt{l(l + 1)}$ of the angular momentum. What distinguishes them is $m$, which fixes the eigenvalue $\hbar m$ of $\hat{L}_z$: how much of that angular momentum points along the $z$ axis.
+
+Note also that $Y_{l0}$ is, up to normalization, the Legendre polynomial $P_l(\cos\theta)$:
+
+$$Y_{l0}(\theta) = \sqrt{\frac{2l + 1}{4\pi}}\,P_l(\cos\theta).$$
+
+This follows directly from the definition of $Y_{lm}$, recalling that $P_l(x) = P_l^0(x)$.
+
+Being eigenstates of Hermitian operators ($\hat{L}^2$ and $\hat{L}_z$) with different eigenvalues, spherical harmonics with different $l$ or $m$ are automatically orthogonal, and the normalization above makes them orthonormal:
+
+$$\langle Y_{l'm'}, Y_{lm} \rangle = \int d\Omega\,Y_{l'm'}^*(\theta, \phi)Y_{lm}(\theta, \phi) = \delta_{ll'}\delta_{mm'},$$
+
+where $d\Omega = \sin\theta\,d\theta\,d\phi$ is the element of solid angle.
+
+Note that because $V(r)$ is spherically symmetric, $\hat{H}$ commutes with $\hat{\mathbf{L}}^2$ and with all three components $\hat{L}_x, \hat{L}_y, \hat{L}_z$. However, $\hat{L}_x, \hat{L}_y, \hat{L}_z$ do not commute with each other, so you can only choose one component to diagonalize alongside $\hat{H}$ and $\hat{\mathbf{L}}^2$ (this is the complete set of commuting observables $\{H, L^2, L_z\}$ we saw in [Example: The Hydrogen Atom](#example-the-hydrogen-atom)). Spherical coordinates $(r, \theta, \phi)$ single out the $z$-axis as the polar axis, making $\hat{L}_z = -i\hbar\frac{\partial}{\partial\phi}$ simple, so by convention we choose $\hat{L}_z$. Requiring $\hat{L}_z\psi = m\hbar\psi$ is what forces the $\phi$-dependence to be $e^{im\phi}$.
+
+For a fixed $E$ and $l$, all $2l + 1$ states ($m = -l, \dots, +l$) share the same energy $E$ and are degenerate, so any linear combination of different $m$'s is _still_ an exact energy eigenstate of $\hat{H}$ and $\hat{\mathbf{L}}^2$:
+
+$$\psi(r, \theta, \phi) = R_{El}(r)\sum_{m=-l}^{l} c_m Y_{lm}(\theta, \phi)$$
+
+For example, in chemistry, people combine $m = +1$ and $m = -1$ ($e^{i\phi}$ and $e^{-i\phi}$) to form the real orbitals $p_x \propto \sin\theta\cos\phi$ and $p_y \propto \sin\theta\sin\phi$. Those are completely valid energy eigenstates of a central potential. Their $\phi$-dependence is $\cos\phi$ or $\sin\phi$ instead of $e^{im\phi}$ simply because they are not eigenstates of $\hat{L}_z$.
+
+![Triangular grid of six polar cross-sections of spherical harmonic probability densities in the vertical xz-plane beside an equatorial xy-plane cut comparing complex m = plus or minus 1 states with real px and py orbitals.](figures/quantum1_spherical_harmonics.png)
+
+*Figure 11. Angular probability densities $\vert{}Y_{lm}(\theta, \phi)\vert{}^2$ of the normalized spherical harmonics and the real $l = 1$ orbitals $p_x$ and $p_y$. (a) Polar cuts in the vertical $xz$-plane ($z$ up, radial distance from the origin equal to $\vert{}Y_{lm}\vert{}^2$) for $l = 0, 1, 2$ and $m = 0, \dots, l$, each scaled to its peak with the dashed circle marking $\vert{}Y_{00}\vert{}^2 = 1/(4\pi) \approx 0.080$; because $\vert{}Y_{lm}\vert{}^2$ has no $\phi$ dependence and satisfies $\vert{}Y_{l,-m}\vert{} = \vert{}Y_{lm}\vert{}$, the full three-dimensional shape is obtained by spinning each curve about the $z$ axis. (b) Equatorial cut ($\theta = \pi/2$, $xy$-plane) comparing the azimuthally uniform ring $\vert{}Y_{1,\pm 1}\vert{}^2 = 3/(8\pi) \approx 0.12$ (dashed amber circle) with the real superpositions $\vert{}p_x\vert{}^2 = \frac{3}{4\pi}\cos^2\phi$ and $\vert{}p_y\vert{}^2 = \frac{3}{4\pi}\sin^2\phi$, whose figure-of-eight lobes reach $3/(4\pi) \approx 0.24$ along $x$ and $y$.*
+
+### The Radial Equation
+
+Now let's get back to finding the Schrödinger equation for a particle moving in a central potential. We can use what we have learned about angular dependence to find an equation for the radial dependence of the wave function, which we believe is given by:
+
+$$\psi_{Elm}(r, \theta, \phi) = R_{El}(r)Y_{lm}(\theta, \phi).$$
+
+Inserting this into the Schrödinger equation, using $\hat{L}^2 Y_{lm} = \hbar^2 l(l + 1) Y_{lm}$, and defining $u_{El}(r) \equiv r R_{El}(r)$, the differential equation becomes
+
+$$-\frac{\hbar^2}{2m}\frac{d^2 u_{El}}{dr^2} + \left(V(r) + \frac{\hbar^2 l(l + 1)}{2mr^2}\right)u_{El} = E u_{El}.$$
+
+This is called the radial equation. It looks like the familiar time-independent Schrödinger equation in one dimension, but with an effective potential
+
+$$V_{\text{eff}}(r) = V(r) + \frac{\hbar^2 l(l + 1)}{2mr^2}$$
+
+that features the original potential $V(r)$ supplemented by a centrifugal term, a repulsive potential proportional to $l(l + 1)$. Because of this term, the radial equation is a little different for each value of $l$. As expected, the quantum number $m$ does not appear in the radial equation because the energy depends on the magnitude of the angular momentum, not on its orientation.
+
+Note that all radial solutions must vanish at $r = 0$: $\lim_{r \to  0} u_{El}(r) = 0.$ This requirement does not arise from normalization: as you can see from $\int_0^\infty dr\,\vert{}u_{El}\vert{}^2 = 1$, a finite $u_{El}$ at $r = 0$ would cause no trouble. To see the necessity of the above condition and to refine it a bit further, let us consider first the case $l = 0$.
+
+Imagine a solution $u_{E,0}(r)$ with $l = 0$ that approaches a constant as $r \to  0$:
+
+$$\lim_{r \to  0} u_{E,0}(r) = c \neq  0.$$
+
+The full solution $\psi(\mathbf{x})$ near the origin would then take the form
+
+$$\psi(r) \simeq  \frac{c}{r}Y_{00} = \frac{c'}{r},$$
+
+since $Y_{00}$ is simply a constant. The problem with this wave function is that it simply does not solve the Schrödinger equation! You may remember from electromagnetism that the Laplacian of $1/r$ is a delta function at the origin so that, as a result,
+
+$$\nabla^2\psi(\mathbf{x}) = -4\pi c'\delta(\mathbf{x}).$$
+
+Since the Laplacian is part of the Hamiltonian, this delta function must be canceled by some other contribution, but there is none. This confirms that the radial wave function $u_{E,0}$ cannot approach a constant at the origin. It must vanish.
+
+We can learn about the behavior of the radial solution at the origin under the reasonable assumption that the centrifugal barrier dominates the potential as $r \to  0$. This holds for the Coulomb potential: its $1/r$ is dwarfed by the $1/r^2$ of the barrier, and so is the constant $E$. Near the origin we therefore keep only the kinetic term and the centrifugal term, and these two can balance each other: differentiating a power of $r$ twice lowers its exponent by $2$ (that is, divides by $r^2$), so $\frac{d^2 u}{dr^2}$ also scales like $u/r^2$.
+
+$$-\frac{\hbar^2}{2m}\frac{d^2 u_{El}}{dr^2} + \frac{\hbar^2 l(l + 1)}{2mr^2}u_{El} = 0, \qquad  \text{as } r \to  0.$$
+
+Canceling out constants, we get
+
+$$\frac{d^2 u_{El}}{dr^2} = \frac{l(l + 1)}{r^2}u_{El}.$$
+
+The solutions can be taken to be of the form $u_{El} = r^s$ with $s$ a constant to be determined. We then find a quadratic equation with two solutions:
+
+$$s(s - 1) = l(l + 1) \implies s = l + 1, \quad s = -l.$$
+
+This leads to two possible behaviors near $r = 0$:
+
+$$u_{El} \sim r^{l+1}, \qquad u_{El} \sim  \frac{1}{r^l}.$$
+
+For $l = 0$, the second behavior was shown to be inconsistent with the Schrödinger equation at $r = 0$. For $l > 0$, the second behavior is not consistent with normalization. Therefore, we have established that
+
+$$u_{El}(r) \sim r^{l+1} \qquad  \text{as } r \to  0.$$
+
+Note that $u_{El}$ vanishes at $r = 0$ for all $l \ge  0$. The radial dependence of the wave function is obtained by dividing $u_{El}$ by $r$:
+
+$$R_{El}(r) \sim r^l.$$
+
+This allows for a constant nonzero wave function at the origin only when $l = 0$.
+
+## Hydrogen Atom
+
+The hydrogen atom is a two-body problem involving an electron and a proton. This is a classic example, of much physical interest, that demonstrates the power of quantum theory. It is also the basis for all of atomic physics. For now, we will ignore the effects of the electron spin. To first approximation, the electron spin simply doubles the number of energy eigenstates of the hydrogen atom: any state we find here exists with the electron spin "up" and with the electron spin "down."
+
+This two-body quantum mechanical problem of the hydrogen atom can be recast as one in which we have center-of-mass (CM) degrees of freedom that behave like a free particle and relative-motion degrees of freedom for which the dynamics is controlled by a central potential.
+
+The momentum and position of the electron and proton satisfy the canonical commutation relations:
+
+$$[\hat{x}_{p,i}, \hat{p}_{p,j}] = i\hbar\delta_{ij}, \qquad [\hat{x}_{e,i}, \hat{p}_{e,j}] = i\hbar\delta_{ij}.$$
+
+The wave function for the system is a function of the positions of both particles: $\psi(\mathbf{x}_p, \mathbf{x}_e).$
+
+It is important to emphasize that we do not have two wave functions, one for the electron and one for the proton. Any quantum system, however many particles it describes, has a single wave function satisfying the Schrödinger equation. That wave function depends on the positions of each of the particles. A solution of the form $\psi(\mathbf{x}_p, \mathbf{x}_e) = \psi_p(\mathbf{x}_p)\psi_e(\mathbf{x}_e)$ would be woefully inadequate to describe the system, as it would miss the interplay between the two particles. The Hamiltonian couples the degrees of freedom of the two particles via the potential. The Hamiltonian of the system is given by
+
+$$\hat{H} = \frac{\hat{\mathbf{p}}_p^2}{2m_p} + \frac{\hat{\mathbf{p}}_e^2}{2m_e} + V(\vert{}\hat{\mathbf{x}}_e - \hat{\mathbf{x}}_p\vert{}).$$
+
+In order to simplify the problem, we will introduce two new pairs of independent canonical variables. The first pair is associated with the CM motion. We introduce the total momentum operator $\hat{\mathbf{P}}$ and the CM position operator $\hat{\mathbf{X}}$ as follows:
+
+$$\hat{\mathbf{P}} = \hat{\mathbf{p}}_p + \hat{\mathbf{p}}_e, \qquad  \hat{\mathbf{X}} = \frac{m_e\hat{\mathbf{x}}_e + m_p\hat{\mathbf{x}}_p}{m_e + m_p}.$$
+
+The operator $\hat{\mathbf{X}}$ is given by the familiar expression for the center of mass of the system, but with the positions replaced by position operators.
+
+For the second pair of canonical variables, we will define relative position and momentum operators. The relative position is the obvious one, the vector from the proton to the electron, $\hat{\mathbf{x}} = \hat{\mathbf{x}}_e - \hat{\mathbf{x}}_p$. We must now construct a relative momentum operator $\hat{\mathbf{p}}$ that is canonically conjugate to $\hat{\mathbf{x}}$. It must be built from the momentum operators of the two particles, so we write
+
+$$\hat{\mathbf{p}} = \alpha\hat{\mathbf{p}}_e - \beta\hat{\mathbf{p}}_p,$$
+
+with the $\alpha$ and $\beta$ coefficients to be determined. To be canonically conjugate, the relative operators must satisfy
+
+$$[\hat{x}_i, \hat{p}_j] = i\hbar\delta_{ij} \implies  \alpha + \beta = 1.$$
+
+The relative momentum must also commute with the CM position, $[\hat{X}_i, \hat{p}_j] = i\hbar\delta_{ij}(m_e\alpha - m_p\beta)/M = 0$, so $m_e\alpha = m_p\beta$. Together with $\alpha + \beta = 1$, this gives
+
+$$\alpha = \frac{m_p}{m_e + m_p}, \qquad  \beta = \frac{m_e}{m_e + m_p}.$$
+
+We define the total mass $M$ and the reduced mass $\mu$ as $M = m_e + m_p$ and $\mu = \frac{m_e m_p}{m_e + m_p}.$
+
+The reduced mass of a pair of particles with very different masses is approximately equal to the mass of the lower-mass particle. Using these definitions, we have
+
+$$\alpha = \frac{\mu}{m_e}, \qquad  \beta = \frac{\mu}{m_p}.$$
+
+The relative variables are therefore
+
+$$\hat{\mathbf{p}} = \mu\left(\frac{\hat{\mathbf{p}}_e}{m_e} - \frac{\hat{\mathbf{p}}_p}{m_p}\right) = \frac{m_p}{M}\hat{\mathbf{p}}_e - \frac{m_e}{M}\hat{\mathbf{p}}_p, \qquad  \hat{\mathbf{x}} = \hat{\mathbf{x}}_e - \hat{\mathbf{x}}_p.$$
+
+The relative momentum $\hat{\mathbf{p}}$ can be written in terms of velocities as follows: $\hat{\mathbf{p}} = \mu(\hat{\mathbf{v}}_e - \hat{\mathbf{v}}_p)$. The relative momentum vanishes if the motion is only CM motion, in which case $\mathbf{x}$ is constant, and the velocities of the two particles are the same.
+
+We can now rewrite the Hamiltonian in terms of the new variables. Solving for the electron and proton momentum operators in terms of $\hat{\mathbf{P}}$ and $\hat{\mathbf{p}}$, we find
+
+$$\hat{\mathbf{p}}_p = \frac{m_p}{M}\hat{\mathbf{P}} - \hat{\mathbf{p}}, \qquad  \hat{\mathbf{p}}_e = \frac{m_e}{M}\hat{\mathbf{P}} + \hat{\mathbf{p}}.$$
+
+We can then rewrite the kinetic terms of the Hamiltonian in the form where the CM degrees of freedom and the relative degrees of freedom give independent contributions to the kinetic energy:
+
+$$\hat{H} = \frac{\hat{\mathbf{P}}^2}{2M} + \frac{\hat{\mathbf{p}}^2}{2\mu} + V(\vert{}\hat{\mathbf{x}}\vert{}).$$
+
+Since the Hamiltonian does not couple CM and relative degrees of freedom, we can solve the time-independent Schrödinger equation by using separation of variables:
+
+$$\psi(\mathbf{X}, \mathbf{x}) = \psi_{\text{CM}}(\mathbf{X})\psi_{\text{rel}}(\mathbf{x}).$$
+
+General solutions are obtained by superposition of these factorized solutions. Plugging the ansatz into the time-independent Schrödinger equation $\hat{H}\psi = E\psi$ and dividing by the total wave function $\psi_{\text{CM}}(\mathbf{X})\psi_{\text{rel}}(\mathbf{x})$, this becomes
+
+$$\frac{1}{\psi_{\text{CM}}(\mathbf{X})}\left[\frac{\hat{\mathbf{P}}^2}{2M}\psi_{\text{CM}}(\mathbf{X})\right] + \frac{1}{\psi_{\text{rel}}(\mathbf{x})}\left[\frac{\hat{\mathbf{p}}^2}{2\mu} + V(\vert{}\mathbf{x}\vert{})\right]\psi_{\text{rel}}(\mathbf{x}) = E.$$
+
+The first term on the left-hand side is a function of $\mathbf{X}$ only, and the second term on the left-hand side is a function of $\mathbf{x}$ only. Their sum is equal to the constant $E$, and since $\mathbf{x}$ and $\mathbf{X}$ are independent variables, each term must individually be constant. We thus set the first term equal to the constant $E_{\text{CM}}$ and the second term equal to the constant $E_{\text{rel}}$, resulting in the following equations:
+
+$$\begin{aligned}\frac{\hat{\mathbf{P}}^2}{2M}\psi_{\text{CM}}(\mathbf{X}) &= E_{\text{CM}}\psi_{\text{CM}}(\mathbf{X})\\\left[\frac{\hat{\mathbf{p}}^2}{2\mu} + V(\vert{}\mathbf{x}\vert{})\right]\psi_{\text{rel}}(\mathbf{x}) &= E_{\text{rel}}\psi_{\text{rel}}(\mathbf{x})\\
+E &= E_{\text{CM}} + E_{\text{rel}}.\end{aligned}$$
+
+We get two Schrödinger equations. The first equation tells us that the center of mass moves as a free particle of mass $M$. As a result, the CM energy is not quantized, and we get plane wave solutions. The second equation is for the relative motion, and as we wanted to show, it describes motion in a central potential. The third equation tells us that the total energy is the sum of the CM energy and the energy from the relative motion. Of course, there is still just one wave function $\psi = \psi_{\text{CM}}\psi_{\text{rel}}$.
+
+The work we have done applies to any system of two particles with a potential that is a function of the distance between the particles. The Hamiltonian need only take the general form above, with arbitrary values of the masses and with arbitrary $V$.
+
+### Hydrogen Atom Potential
+In terms of the relative coordinate $\mathbf{x} = \mathbf{x}_e - \mathbf{x}_p$, the potential energy for the hydrogen atom is written as $V(r) = -\frac{e^2}{r}$ (in Gaussian units; in SI units, replace $e^2$ by $e^2/4\pi\varepsilon_0$). Since the potential energy vanishes when the charges are infinitely separated and is negative otherwise, bound states will be states of negative energy.
+
+We will also identify important physical constants and scales:
+
+**The fine structure constant $\alpha$:** $\alpha = \frac{e^2}{\hbar c} \simeq  \frac{1}{137}.$
+
+This constant encodes the value of $e^2$. Its small value reflects the weakness of the electrostatic interaction.
+
+**The Bohr radius $a_0$:** This is the characteristic length scale in the hydrogen atom. It can be calculated by equating kinetic and potential energies expressed in terms of $a_0$ and ignoring all numerical constants:
+
+$$\frac{\hbar^2}{m_e a_0^2} = \frac{e^2}{a_0} \implies a_0 = \frac{\hbar^2}{m_e e^2}.$$
+
+Here the mass should be the reduced mass of the proton-electron pair, which in this case can be taken rather accurately to be the mass $m_e$ of the electron.
+
+**The energy scale $\text{Ry}$ of the hydrogen atom, called the Rydberg:** Since the potential $V(r)$ has units of energy, we get energy from the ratio $e^2/a_0$. The definition of the Rydberg includes an extra factor of one-half:
+
+$$\text{Ry} \equiv  \frac{e^2}{2a_0} = e^2\left(\frac{me^2}{2\hbar^2}\right) = \left(\frac{e^4}{\hbar^2 c^2}\right)\frac{1}{2}mc^2 = \alpha^2  \frac{1}{2}mc^2.$$
+
+The speed of light helps the numerical evaluation even though it cancels out. It also helps conceptually: we see above that the energy scale $\text{Ry}$, up to a factor of one-half, is the rest energy of the electron suppressed by two powers of the fine structure constant. We evaluate $\text{Ry}$ as follows:
+
+$$\text{Ry} = \frac{1}{(137)^2} \times  \frac{1}{2}(511\,000\,\text{eV}) \simeq  13.6\,\text{eV}.$$
+
+### Bound State Spectrum
+
+Our task is now to solve the Schrödinger equation for the hydrogen atom and find the spectrum of bound states. From our analysis of the two-body problem, we now have to solve the equation relevant to the relative motion:
+
+$$\left(\frac{\hat{\mathbf{p}}^2}{2\mu} + V(\vert{}\mathbf{x}\vert{})\right)\psi_{\text{rel}}(\mathbf{x}) = E_{\text{rel}}\psi_{\text{rel}}(\mathbf{x}).$$
+
+We showed in [The Radial Equation](#the-radial-equation) that this Schrödinger equation has solutions of the form
+
+$$\psi(\mathbf{x}) = \frac{u_{El}(r)}{r}Y_{lm}(\theta, \phi),$$
+
+where $E$ is the energy, and $l \ge  0$ is the angular momentum. Moreover, the radial function $u_{El}$ satisfies the radial equation. In our analysis, we will use a general potential where if the nucleus has $Z$ protons, the nuclear charge is $Ze$, and the potential becomes
+
+$$V(r) = -\frac{Ze^2}{r}.$$
+
+For hydrogen we simply take $Z = 1$. With this potential, bound states with angular momentum $l$ correspond to $E < 0$ solutions of the equation
+
+$$\left(-\frac{\hbar^2}{2m}\frac{d^2}{dr^2} + \frac{\hbar^2 l(l + 1)}{2mr^2} - \frac{Ze^2}{r}\right)u_{El} = E u_{El}.$$
+
+These states are bound states, and thus normalizable, because for any $E < 0$ there is a classically forbidden region that extends beyond some value of $r$. For a fixed $l$, the possible values $E$ of the energy are to be determined, along with the eigenstates $u_{El}$. Positive energy solutions represent electrons that are not bound to the proton. These are interesting eigenstates, but we will not consider them here.
+
+![Plot of the hydrogen radial effective potential for orbital quantum numbers l = 0, 1, 2 showing the repulsive centrifugal barrier, the first three bound energy levels, and the classically allowed and forbidden regions for n = 2, l = 1.](figures/quantum1_hydrogen_effective_potential.png)
+
+*Figure 12. Radial effective potential $V_{\text{eff}}(r)/\text{Ry} = -2a_0/r + l(l + 1)(a_0/r)^2$ of the hydrogen atom ($Z = 1$) for $l = 0, 1, 2$, alongside the bound-state energy levels $E_n = -\text{Ry}/n^2$ for $n = 1, 2, 3$. For $l \ge 1$, the repulsive centrifugal barrier $+l(l + 1)(a_0/r)^2$ dominates near the origin, creating a potential pocket with minimum $-0.50\,\text{Ry}$ at $r = 2\,a_0$ for $l = 1$ and $-0.17\,\text{Ry}$ at $r = 6\,a_0$ for $l = 2$. For the highlighted $n = 2, l = 1$ state ($E_2 = -0.25\,\text{Ry}$), classical motion is confined between the turning points $r/a_0 = 4 \pm 2\sqrt{2}$ ($1.17$ and $6.83$, red dots, teal shading), while the outer classically forbidden region ($r/a_0 > 6.83$, amber shading) extends to $r \to \infty$, as happens beyond an outer turning point for every bound energy $E < 0$.*
+
+As usual, we like to work with a unit-free coordinate $x$, defined by $r \equiv \frac{a_0}{2Z}x$.
+
+This implies that $\frac{d}{dr} = \frac{2Z}{a_0}\frac{d}{dx}$, so that the Schrödinger equation then becomes
+
+$$\left(\frac{2\hbar^2 Z^2}{m a_0^2}\left(-\frac{d^2}{dx^2} + \frac{l(l + 1)}{x^2}\right) - \frac{2Z^2 e^2}{a_0}\frac{1}{x}\right)u_{El} = E u_{El}.$$
+
+Note that
+
+$$\frac{2\hbar^2 Z^2}{m a_0^2} = \frac{2\hbar^2 Z^2}{m a_0}\frac{me^2}{\hbar^2} = \frac{2Z^2 e^2}{a_0} = 4Z^2\text{Ry}.$$
+
+The differential equation therefore reduces to
+
+$$\left(-\frac{d^2}{dx^2} + \frac{l(l + 1)}{x^2} - \frac{1}{x}\right)u_{El} = \frac{E}{4Z^2\text{Ry}}u_{El}.$$
+
+We now define the unit-free parameter $\kappa$ that encodes the energy:
+
+$$\kappa^2 = -\frac{E}{4Z^2\text{Ry}} > 0.$$
+
+The differential equation is then
+
+$$\left(-\frac{d^2}{dx^2} + \frac{l(l + 1)}{x^2} - \frac{1}{x}\right)u_{El} = -\kappa^2 u_{El}.$$
+
+Since $\kappa$ is unit-free, we can pass from the unit-free coordinate $x$ to a unit-free coordinate $\rho$:
+
+$$\rho  \equiv  \kappa x = \frac{2\kappa Z}{a_0}r.$$
+
+To solve it, we factor out the behavior we already know. Near the origin $u_{El} \sim r^{l+1}$, as we saw in [The Radial Equation](#the-radial-equation), and at large $\rho$ the equation, which in terms of $\rho$ reads $-\frac{d^2 u}{d\rho^2} + \frac{l(l + 1)}{\rho^2}u - \frac{1}{\kappa\rho}u = -u$, reduces to $\frac{d^2 u}{d\rho^2} = u$, whose normalizable solution is $e^{-\rho}$. So we write $u_{El} = \rho^{l+1}W_{El}(\rho)e^{-\rho}$, where $W_{El}$ is a yet to be determined function. The differential equation becomes
+
+$$\rho\frac{d^2 W_{El}}{d\rho^2} + 2(l + 1 - \rho)\frac{dW_{El}}{d\rho} + \left[\frac{1}{\kappa} - 2(l + 1)\right]W_{El} = 0.$$
+
+If we assume $W_{El}$ is a series expansion:
+
+$$W_{El} = \sum_{m=0}^\infty c_m \rho^m.$$
+
+we can see that only two terms in the expansion contribute to the coefficient of $\rho^k$:
+
+$$W_{El} = \cdots + c_k \rho^k + c_{k+1} \rho^{k+1} + \cdots.$$
+
+The full coefficient of $\rho^k$ must vanish and we get
+
+$$c_{k+1} k(k + 1) + 2(l + 1)(k + 1)c_{k+1} - 2k c_k + \left[\frac{1}{\kappa} - 2(l + 1)\right]c_k = 0.$$
+
+This gives
+
+$$\frac{c_{k+1}}{c_k} = \frac{2(k + l + 1) - \frac{1}{\kappa}}{(k + 1)(k + 2l + 2)}.$$
+
+To see that the series must terminate, suppose it does not. For large $k$ the ratio above approaches $2/k$, so up to a constant factor the coefficients behave like
+
+$$c_k = \frac{2^k}{k!}c_0,$$
+
+Therefore, the sum
+
+$$W_{El} = \sum_{k=0}^\infty c_k \rho^k \simeq c_0  \sum_{k=0}^\infty  \frac{2^k \rho^k}{k!} = c_0 e^{2\rho}.$$
+
+This behavior makes $u_{El} = \rho^{l+1}W_{El}e^{-\rho} \sim \rho^{l+1}e^{\rho}$ nonnormalizable, showing that the series expansion of $W$ must terminate.
+
+Now suppose $W_{El}$ is a polynomial that terminates at degree $N \ge 0$. Then $c_{N+1} = 0$ while $c_N \neq 0$, so the numerator of the ratio must vanish at $k = N$:
+
+$$\frac{1}{2\kappa} = N + l + 1.$$
+
+Quantization has happened! The energy-encoding parameter $\kappa$ is now related to integers! Note that $l$ can take values $l = 0, 1, 2, \dots$ as befits an angular momentum quantum number. Moreover, $N$ can take values $N = 0, 1, 2, \dots$ since a polynomial of degree zero exists, being equal to a constant. Define the principal quantum number $n$ as follows:
+
+$$n \equiv N + l + 1 = \frac{1}{2\kappa}, \qquad  \text{with } l \ge  0,\; N \ge  0,\; \text{and } n \ge  1$$
+
+The polynomial $W_{El}$ so determined is called $W_{nl}$, trading the energy label for the quantum number $n$, which also determines the energy, as it fixes $\kappa$. The polynomial $W_{nl}$ is of degree $N = n - l - 1$. It is a polynomial with a nonvanishing constant term and, in fact, nonvanishing coefficients all the way to $\rho^N$. The associated radial solution is called $u_{nl}$ and is defined, up to normalization, as
+
+$$u_{nl}(\rho) = \rho^{l+1} W_{nl}(\rho) e^{-\rho}.$$
+
+If $n$ and $l$ are known, $N$ is determined; $n$ and $l$ are independent quantum numbers. Remarkably, the energies depend only on $n$, since $\kappa$ depends only on $n$. There is no $l$ dependence of the energies. Using the energy dependence on $\kappa$,
+
+$$E = -4Z^2\text{Ry}\,\kappa^2,$$
+
+and $\kappa = \frac{1}{2n}$, we get the well-known energy dependence on the principal quantum number:
+
+$$E_n = -Z^2\text{Ry}\,\frac{1}{n^2} = -\frac{Z^2 e^2}{2a_0}\frac{1}{n^2}, \qquad n \ge  1.$$
+
+We write $E_n$ for the energy of the states with principal quantum number $n$. These are the energy levels of the hydrogen atom! Since at any fixed value of $n \ge  2$ there are various possible $l$ values, the spectrum is highly degenerate. Moreover, each value of $l$ amounts to $2l + 1$ degenerate states, given the possible values of $m$. A state in the hydrogen atom spectrum is uniquely specified by three hydrogen quantum numbers, $(n, l, m)$, the labels of the complete set of commuting observables $\{H, L^2, L_z\}$ we saw in [Example: The Hydrogen Atom](#example-the-hydrogen-atom).
+
+$n$ fixes the energy eigenvalue, $\hbar^2 l(l + 1)$ is the eigenvalue of the square of angular momentum, and $\hbar m$ is the eigenvalue of the $z$ component of angular momentum.
+
+It is interesting to know the degeneracy of the energy level with principal quantum number $n$. Recall that for each $n$, $l$ can take values from $0, \dots, n - 1$, and for each value of $l$, $m$ takes values from $-l$ to $l$. Thus for the energy level $n$, there are $n^2$ degenerate (or $2n^2$-fold degenerate if we include the electron spin) states. The sum of consecutive odd integers is indeed a perfect square. Note that for a given $l$ (that is, for a fixed radial equation) the value of $N$ starts at zero and increases with $n$. The number $N$ is the number of nodes of the radial solution at $0 < r < \infty$.
+
+The eigenstates are labeled by the quantum numbers $(n, l, m)$, and the wave functions are
+
+$$\psi_{nlm}(r, \theta, \phi) = N'\frac{u_{nl}(r)}{r}Y_{lm}(\theta, \phi) = N\rho^l W_{nl}(\rho)e^{-\rho}Y_{lm}(\theta, \phi),$$
+
+Absorbing all constants into a normalization constant that we call $\mathcal{N}$, we have
+
+$$\psi_{nlm}(r, \theta, \phi) = \mathcal{N}\left(\frac{r}{a_0}\right)^l \left(\text{polynomial in } \frac{r}{a_0} \text{ of degree } N = n - (l + 1)\right) e^{-\frac{Zr}{na_0}} Y_{lm}(\theta, \phi).$$
+
+For the ground state of hydrogen, we have $Z = 1$ and $(n, l, m) = (1, 0, 0)$. Having zero angular momentum, the associated wave function has no angular dependence. Moreover, $N = 0$ so the polynomial in $r/a_0$ is just a constant. As a result, $\psi_{100} \sim e^{-r/a_0}$. The normalized wave function is
+
+$$\psi_{100}(r, \theta, \phi) = \frac{1}{\sqrt{\pi a_0^3}}e^{-r/a_0}.$$
+
+The associated $u_{10}$ for this solution, in the notation $\psi = \frac{u_{El}}{r}Y_{lm}$, is then
+
+$$u_{10}(r) = 2a_0^{-3/2} r e^{-r/a_0}.$$
+
+Note that, in the ground state, because there is no $\theta$ or $\phi$ anywhere in $\psi_{100}$, the probability density $\vert{}\psi_{100}(\mathbf{r})\vert{}^2$ depends only on the separation distance $r$ between the electron and proton.
+
+At any fixed distance $r$ from the proton, the electron is equally likely to be found in every direction. There is no preferred plane of orbit, no axis, and no lobes: the probability cloud is a perfectly round fuzzy sphere (the $1s$ orbital).
+
+In the old Bohr model, we picture the ground-state electron orbiting the proton in a neat circle like a planet. The $l = 0$ solution tells us that picture is completely wrong. With $l = 0$, both $\mathbf{L}^2 = 0$ and $L_z = 0$. The electron is not orbiting around the proton at all: it has zero "sideways" (tangential) motion.
+
+Even with zero angular momentum, the electron still has $13.6\text{ eV}$ of average kinetic energy. All of its motion is purely radial (inward and outward relative to the proton), balanced between the inward Coulomb pull and the outward quantum confinement pressure from the uncertainty principle.
+
+Just as we saw from $R_{El}(r) \sim r^l$ in [The Radial Equation](#the-radial-equation), setting $l = 0$ removes the $\frac{\hbar^2 l(l+1)}{2\mu r^2}$ barrier completely. As a result, $\psi_{100}(r)$ does not vanish at the origin. In fact, the probability density $\vert{}\psi_{100}(r)\vert{}^2 = \frac{1}{\pi a_0^3}e^{-2r/a_0}$ reaches its maximum right at $r = 0$, meaning the electron and proton can literally overlap at zero separation. The most likely separation is nonetheless $a_0$: the probability of finding the electron between $r$ and $r + dr$ is $4\pi r^2\vert{}\psi_{100}\vert{}^2\,dr$, and the factor $r^2$, from the area of the shell, pulls the peak out to $r = a_0$.
+
+![Three stacked plots of hydrogen radial probability densities for n = 1, 2, 3 with interior radial nodes marked, beside a ground-state comparison of the three-dimensional volume density and the radial shell density.](figures/quantum1_hydrogen_radial.png)
+
+*Figure 13. Hydrogen radial probability densities ($Z = 1$) as functions of $r/a_0$. (a) Normalized radial densities $a_0\,u_{nl}(r)^2$ for $n = 1, 2, 3$ (1s; 2s, 2p; 3s, 3p, 3d), showing $N = n - l - 1$ interior radial nodes (open circles: $r = 2.00\,a_0$ for 2s; $r \approx 1.90\,a_0$ and $7.10\,a_0$ for 3s; $r = 6.00\,a_0$ for 3p) and the flatter $r^{2(l + 1)}$ onset near the origin as $l$ increases. (b) In the 1s ground state, the three-dimensional density $\pi a_0^3\vert{}\psi_{100}(r)\vert{}^2 = e^{-2r/a_0}$ is largest right at the proton ($r = 0$), whereas multiplying by the spherical-shell factor $4\pi r^2$ pulls the radial probability density $a_0 \cdot 4\pi r^2\vert{}\psi_{100}(r)\vert{}^2 = 4(r/a_0)^2 e^{-2r/a_0}$ out to a peak of $0.54$ at $r = 1.0\,a_0$ and a mean radius $\langle r\rangle = 1.5\,a_0$.*
+
+We have obtained the spectrum of the hydrogen atom by solving the Schrödinger equation. Experimentally, much about the spectrum was known well before the discovery of quantum mechanics in 1925. In fact, clues from the spectrum were key to the development of Bohr's model of the atom in 1913.
+
+Given principal quantum numbers $n$ and $n'$ with $n > n' \ge  1$, the transition from the less bound level $n$ to the more bound level $n'$ is accompanied by the emission of a photon that, by energy conservation, carries the energy difference between the two levels. The energy $E$ of a photon determines its wavelength $\lambda$ via $E = hc/\lambda$, and therefore we have
+
+$$\frac{hc}{\lambda} = \text{Ry}\left(\frac{1}{n'^2} - \frac{1}{n^2}\right).$$
+
+![To-scale hydrogen energy level diagram from n = 1 to n = 5 showing orbital s, p, d, f subshells and n-squared degeneracies on the left and Lyman-alpha and Balmer emission transitions with photon wavelengths on the right.](figures/quantum1_hydrogen_levels.png)
+
+*Figure 14. To-scale bound-state energy spectrum of hydrogen, $E_n = -\text{Ry}/n^2$ with $\text{Ry} = 13.6\,\text{eV}$, for $n = 1, \dots, 5$ up to the ionization threshold $E = 0$. Left: allowed orbital subshells in the columns $l = 0, 1, 2, 3$ (s, p, d, f) and total orbital degeneracy $n^2$ without spin at each level ($n = 5$ also includes $l = 4$, giving $25$ states in all). Right: emission transitions between principal levels $n \to n'$, with photon wavelengths computed from $hc/\lambda = \text{Ry}(1/n'^2 - 1/n^2)$ using $hc = 1239.84\,\text{eV}\,\text{nm}$ to give $122\,\text{nm}$ for Lyman $\alpha$ ($2 \to 1$) and $656\,\text{nm}$ and $486\,\text{nm}$ for the first two Balmer lines ($3 \to 2$ and $4 \to 2$).*
 
 ## Useful Formulas
 From R Shankar's Book, Ch 01
