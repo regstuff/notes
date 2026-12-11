@@ -594,8 +594,6 @@ Write $\vert{}\psi(t)\rangle$ as a linear combination of the eigenstates of $H$,
 
 $$\vert{}\psi(t)\rangle = \sum_j \alpha_j(t)\vert{}E_j\rangle$$
 
-**Aside:** In the Schrödinger picture, the state (here, the amplitudes $\alpha_j(t)$) carries the time dependence while the operators, such as $H$, are fixed. The Heisenberg picture reverses this: the state is fixed and the operators evolve.
-
 Substituting the superposition into the Schrödinger equation yields:
 
 $$i\hbar\frac{d}{dt}\left(\sum_j \alpha_j(t)\vert{}E_j\rangle\right) = H\left(\sum_j \alpha_j(t)\vert{}E_j\rangle\right)$$
@@ -629,7 +627,7 @@ $$\vert{}\psi(t)\rangle = \sum_j \alpha_j(0)e^{-iE_jt/\hbar}\vert{}E_j\rangle$$
 
 ### Time Evolution of Expectation Values
 
-The expectation value $\langle\psi\vert{}L\vert{}\psi\rangle$, denoted as $\langle L \rangle$, can be evaluated dynamically to determine how the center of a measurement's probability distribution evolves over time. In the derivation below, the operator $L$ is assumed to be time-independent, consistent with the Schrödinger picture.
+The expectation value $\langle\psi\vert{}L\vert{}\psi\rangle$, denoted as $\langle L \rangle$, can be evaluated dynamically to determine how the center of a measurement's probability distribution evolves over time. In the derivation below, the operator $L$ is assumed to be time-independent, consistent with the Schrödinger picture, in which the state carries the time dependence and operators are fixed (see [Heisenberg Picture](#heisenberg-picture) below).
 
 Applying the product rule to the inner product yields:
 
@@ -677,6 +675,101 @@ $$U_R U_t\vert{}\psi\rangle = U_t U_R\vert{}\psi\rangle$$
 Because this must hold for all states $\vert{}\psi\rangle$, the two operators must commute: $[U_R, U_t] = 0$.
 
 Since the Hamiltonian is the infinitesimal generator of time evolution, and if we define a Hermitian observable $L$ as the infinitesimal generator of the symmetry ($U_R = e^{-i\lambda L/\hbar}$), then both $[L, H] = 0$ and $[U_R, H] = 0$.
+
+### Heisenberg Picture
+We will now look at an alternate way to solve for a quantum mechanical system, called the Heisenberg picture. This is in contrast to what we have used till now, called the Schrödinger picture. In the Schrödinger picture, the state carries the time dependence (for example, the amplitudes $\alpha_j(t)$ in [The Hamiltonian](#the-hamiltonian)) while the operators, such as $H$, are fixed. The Heisenberg picture reverses this: the state is fixed and the operators evolve.
+
+As we saw in [Unitary Operators as Time Evolution Operators](#unitary-operators-as-time-evolution-operators), time evolution in quantum mechanics is driven by a unitary operator. For a time-independent $\hat{H}$ it is $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$, which multiplies each energy eigenstate by the phase $e^{-iE_jt/\hbar}$ found in [The Hamiltonian](#the-hamiltonian), so it acts just like a continuous rotation in Hilbert space. The Schrödinger and Heisenberg pictures are the active and passive versions of that rotation, analogous to the active and passive transformations of a coordinate basis change in linear algebra.
+
+Every measurable prediction in quantum mechanics comes down to expectation values (or transition amplitudes). Start with the expectation value of an observable $\hat{A}$ at time $t$ and simply move the parentheses:
+
+$$\langle \hat{A} \rangle(t) = \underbrace{\big(\langle \psi(0)\vert{}\hat{U}^\dagger(t)\big)}_{\langle \psi_S(t)\vert{}}\,\hat{A}\,\underbrace{\big(\hat{U}(t)\vert{}\psi(0)\rangle\big)}_{\vert{}\psi_S(t)\rangle} \;=\; \langle \psi(0)\vert{}\,\underbrace{\big(\hat{U}^\dagger(t)\,\hat{A}\,\hat{U}(t)\big)}_{\hat{A}_H(t)}\,\vert{}\psi(0)\rangle$$
+
+Group $\hat{U}(t)$ with the state (Schrödinger = active): the operators and their eigenbases (the coordinate axes) stay fixed, while the state vector rotates forward in time: $\vert{}\psi_S(t)\rangle = \hat{U}(t)\vert{}\psi(0)\rangle$.
+
+Group $\hat{U}(t)$ with the operator (Heisenberg = passive): the state vector stays completely frozen at $\vert{}\psi_H\rangle = \vert{}\psi(0)\rangle$, while the operator rotates via $\hat{A}_H(t) = \hat{U}^\dagger(t)\hat{A}\hat{U}(t)$.
+
+In the Schrödinger picture, the operators $\hat{x}$ and $\hat{p}$ are frozen ($\frac{d\hat{x}_S}{dt} = 0$), so there is no equation of motion to write for them. All the dynamics live inside the state $\vert{}\psi_S(t)\rangle$, so you solve the Schrödinger equation for the state.
+
+In the Heisenberg picture, the state $\vert{}\psi_H\rangle = \vert{}\psi(0)\rangle$ is frozen ($\frac{d}{dt}\vert{}\psi_H\rangle = 0$), so you never solve the Schrödinger equation for the state. All the dynamics live inside the operators $\hat{x}_H(t)$ and $\hat{p}_H(t)$, so you solve the Heisenberg equations of motion for the operators. You never do this in the Schrödinger picture because you can only write a differential equation for the object that is actually changing in time.
+
+Crucially, the Heisenberg equation is not a separate law derived in a different way: it is the Schrödinger equation in disguise.
+
+Now let's derive how operators in the two pictures are related, and then their equations of motion. Start with an operator acting on a state in the Schrödinger picture: $\hat{A}_S \vert{}x_S\rangle = \vert{}y_S\rangle$. Apply $\hat{U}^\dagger$ to the left of both sides to transform the states into the Heisenberg picture:
+
+$$\hat{U}^\dagger \hat{A}_S \vert{}x_S\rangle = \hat{U}^\dagger \vert{}y_S\rangle$$
+
+Insert the identity $\mathbf{1} = \hat{U}\hat{U}^\dagger$ between $\hat{A}_S$ and $\vert{}x_S\rangle$:
+
+$$\hat{U}^\dagger \hat{A}_S \big(\hat{U}\hat{U}^\dagger\big)\vert{}x_S\rangle = \hat{U}^\dagger \vert{}y_S\rangle$$
+
+Regroup the parentheses:
+
+$$\underbrace{\big(\hat{U}^\dagger \hat{A}_S \hat{U}\big)}_{\hat{A}_H(t)} \underbrace{\big(\hat{U}^\dagger \vert{}x_S\rangle\big)}_{\vert{}x_H\rangle} = \underbrace{\hat{U}^\dagger \vert{}y_S\rangle}_{\vert{}y_H\rangle}$$
+
+Since this holds for every state $\vert{}x_S\rangle$, reading off the operator in front of $\vert{}x_H\rangle$ gives the exact relation:
+
+$$\hat{A}_H(t) = \hat{U}^\dagger(t)\,\hat{A}_S\,\hat{U}(t)$$
+
+Most quantum textbooks derive the same formula by demanding that all physical predictions (expectation values and transition amplitudes) be identical in both pictures:
+
+$$\langle \phi_H \vert{} \hat{A}_H(t) \vert{} \psi_H \rangle = \langle \phi_S(t) \vert{} \hat{A}_S \vert{} \psi_S(t) \rangle$$
+
+Substitute $\vert{}\psi_S(t)\rangle = \hat{U}(t)\vert{}\psi_H\rangle$ and its Hermitian conjugate $\langle \phi_S(t)\vert{} = \langle \phi_H\vert{}\hat{U}^\dagger(t)$ into the right-hand side:
+
+$$\langle \phi_H \vert{} \hat{A}_H(t) \vert{} \psi_H \rangle = \langle \phi_H \vert{} \big(\hat{U}^\dagger(t)\,\hat{A}_S\,\hat{U}(t)\big) \vert{} \psi_H \rangle$$
+
+Because this equality must hold for every pair of states $\vert{}\phi_H\rangle$ and $\vert{}\psi_H\rangle$, the operators sandwiched in the middle must be identical:
+
+$$\hat{A}_H(t) = \hat{U}^\dagger(t)\,\hat{A}_S\,\hat{U}(t)$$
+
+Note that if you wrote $\hat{U}\hat{A}_S\hat{U}^\dagger$, you would be evolving the operator in the opposite time direction, matching $t \to -t$ instead of $+t$.
+
+Now recall, from [Relating Unitary and Hermitian Operators](#relating-unitary-and-hermitian-operators), that a unitary operator is an exponentiated Hermitian operator with appropriate multiplicative constants; the time-evolution operator is the exponential of the Hamiltonian, $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$. Taking the derivative gives $i\hbar\frac{d\hat{U}}{dt} = \hat{H}\hat{U}$, the Schrödinger equation for $\hat{U}(t)$.
+
+Differentiating $\hat{A}_H(t) = \hat{U}^\dagger(t)\hat{A}_S\hat{U}(t)$ (allowing $\hat{A}_S$ to depend explicitly on $t$) and plugging in the Schrödinger equation for $\hat{U}(t)$ and its adjoint $-i\hbar\frac{d\hat{U}^\dagger}{dt} = \hat{U}^\dagger\hat{H}$:
+
+$$\begin{aligned} i\hbar\frac{d\hat{A}_H}{dt} &= \left(i\hbar\frac{d\hat{U}^\dagger}{dt}\right)\hat{A}_S\hat{U} + \hat{U}^\dagger\hat{A}_S\left(i\hbar\frac{d\hat{U}}{dt}\right) + i\hbar\,\hat{U}^\dagger\frac{\partial\hat{A}_S}{\partial t}\hat{U} \\ &= -\hat{U}^\dagger\hat{H}_S\hat{A}_S\hat{U} + \hat{U}^\dagger\hat{A}_S\hat{H}_S\hat{U} + i\hbar\,\hat{U}^\dagger\frac{\partial\hat{A}_S}{\partial t}\hat{U} \\ &= \hat{U}^\dagger\big[\hat{A}_S, \hat{H}_S\big]\hat{U} + i\hbar\,\hat{U}^\dagger\frac{\partial\hat{A}_S}{\partial t}\hat{U} = \big[\hat{A}_H(t),\, \hat{H}_H(t)\big] + i\hbar\left(\frac{\partial \hat{A}_S}{\partial t}\right)_H \end{aligned}$$
+
+In the last step we inserted $\hat{U}\hat{U}^\dagger = \mathbf{1}$ between $\hat{A}_S$ and $\hat{H}_S$, so that $\hat{U}^\dagger[\hat{A}_S, \hat{H}_S]\hat{U} = [\hat{A}_H, \hat{H}_H]$, and wrote $\left(\frac{\partial \hat{A}_S}{\partial t}\right)_H \equiv \hat{U}^\dagger\frac{\partial\hat{A}_S}{\partial t}\hat{U}$. The explicit time dependence comes from $\hat{A}_S$ itself, and in the Heisenberg picture it is carried along by $\hat{U}$ like any other operator. Dividing by $i\hbar$ gives the Heisenberg equation of motion:
+
+$$\frac{d\hat{A}_H}{dt} = \underbrace{\frac{1}{i\hbar}[\hat{A}_H, \hat{H}_H]}_{\text{dynamical evolution (from } \hat{U}(t)\text{)}} + \underbrace{\left(\frac{\partial \hat{A}_S}{\partial t}\right)_H}_{\text{explicit time dependence (from } \hat{A}_S(t)\text{)}}$$
+
+Taking its expectation value in the frozen state $\vert{}\psi_H\rangle$ gives the general Ehrenfest theorem:
+
+$$i\hbar\frac{d}{dt}\langle \hat{Q} \rangle = \big\langle [\hat{Q}, \hat{H}] \big\rangle + i\hbar\left\langle \frac{\partial \hat{Q}}{\partial t} \right\rangle$$
+
+For a time-independent operator $\hat{Q}$, this reduces to Ehrenfest's theorem as we saw it in [Time Evolution of Expectation Values](#time-evolution-of-expectation-values):
+
+$$i\hbar\frac{d}{dt}\langle \hat{Q} \rangle = \big\langle [\hat{Q}, \hat{H}] \big\rangle$$
+
+Ordinary observables have no external knobs ($\frac{\partial \hat{Q}_S}{\partial t} = 0$), which is why textbooks usually treat Schrödinger-picture operators as time-independent by default and only add the $\frac{\partial \hat{Q}}{\partial t}$ term back in when dealing with driven systems or time-dependent potentials.
+
+A very important distinction to note here is that in the Ehrenfest theorem in the Schrödinger picture, we do not equate the time derivative of the operator $\hat{Q}_S$ to the commutator; we equate the time derivative of its expectation value $\langle \hat{Q} \rangle$ (a number) to the expectation value of the commutator.
+
+#### When to Use Which Picture?
+
+| Feature | Schrödinger Picture (Active) | Heisenberg Picture (Passive) |
+| --- | --- | --- |
+| **State vector** | Rotates forward: $\vert{}\psi_S(t)\rangle = \hat{U}(t)\vert{}\psi(0)\rangle$ | Frozen: $\vert{}\psi_H\rangle = \vert{}\psi(0)\rangle$ |
+| **Observable operator** | Fixed: $\hat{A}_S = \hat{A}(0)$ | Rotates: $\hat{A}_H(t) = \hat{U}^\dagger(t)\hat{A}_S\hat{U}(t)$ |
+| **Coordinate axes (eigenstates of $\hat{A}$)** | Fixed: $\vert{}a\rangle$ | Rotate backwards: $\vert{}a(t)\rangle_H = \hat{U}^\dagger(t)\vert{}a\rangle$ |
+| **Equation of motion** | $i\hbar\frac{d}{dt}\vert{}\psi_S(t)\rangle = \hat{H}\vert{}\psi_S(t)\rangle$ | $i\hbar\frac{d}{dt}\hat{A}_H(t) = [\hat{A}_H(t), \hat{H}]$ (if $\frac{\partial \hat{A}}{\partial t} = 0$) |
+
+Because they are mathematically identical, choosing one over the other is purely about which problem is easier to solve:
+
+**Why we use the Heisenberg picture:** As you will see for the Heisenberg picture of the harmonic oscillator (or a free particle, where $\hat{x}_H(t) = \hat{x}(0) + \frac{\hat{p}(0)}{m}t$). You never had to find a single Hermite polynomial, integrate a single wave function, or even know what $\vert{}\psi(0)\rangle$ is! By solving for $\hat{x}_H(t)$ and $\hat{p}_H(t)$ once, you have solved the time evolution for every possible initial state simultaneously, and the equations look identical to Hamilton's equations in classical mechanics.
+
+**Why we use the Schrödinger picture:** The Heisenberg equations of motion are only easy to solve when the commutators close nicely (like free particles, harmonic oscillators, or spins in magnetic fields). For a complicated potential, like a finite square well, a tunneling barrier, or the hydrogen atom ($V \propto -1/r$), the operator equation $\frac{d\hat{p}_H}{dt} = -V'(\hat{x}_H)$ is a nasty nonlinear operator equation that is almost impossible to solve directly. In those cases, solving the linear differential equation for $\psi(x, t)$ in the Schrödinger picture is vastly easier.
+
+There is even a hybrid "half-active, half-passive" version called the interaction picture, used heavily in perturbation theory, where you put the easy, solvable part of $\hat{H}$ into rotating the operators and let only the complicated interaction part rotate the state vector.
+
+#### Time Evolution Subtleties
+It is important to remember that in the Schrödinger picture, for a closed, isolated system, all standard observables ($\hat{x}$, $\hat{p}$, $\hat{\mathbf{L}}$, $\hat{H}$) are completely time-independent, because 100% of the system's dynamical time evolution is carried by the state $\vert{}\psi_S(t)\rangle$. So the operator should by default always be time independent. The only exception is explicit time dependence: an outside experimentalist (or a moving reference frame) explicitly changes the formula of the operator as time passes.
+
+It helps to separate two completely different reasons an operator might depend on $t$: dynamical (internal) time dependence and explicit (external) time dependence. Dynamical dependence comes from the system evolving under its own Hamiltonian via $\hat{U}(t)$. In the Schrödinger picture, operators have zero dynamical time dependence; all of $\hat{U}(t)$ sits on $\vert{}\psi_S(t)\rangle$. In the Heisenberg picture, operators carry all of this dynamical time dependence via $\hat{U}^\dagger(t)\hat{A}\hat{U}(t)$.
+
+Explicit (external) time dependence ($\frac{\partial \hat{A}_S}{\partial t} \neq 0$) comes from the parameter $t$ literally appearing inside the definition of the operator itself. This stays attached to the operator in both pictures. Even in the Schrödinger picture, an operator depends on $t$ whenever you turn an external knob in the lab or change what you are measuring over time. You could, for example, have a time-dependent Hamiltonian $\hat{H}_S(t)$. Suppose you shine an oscillating laser on an atom, or ramp a magnetic field up and down. The potential $V(\hat{x}, t)$ changes externally with time (for example, $V(\hat{x}, t) = -q\hat{x}E_0\cos(\omega t)$), so $\hat{H}_S(t) = \frac{\hat{p}^2}{2m} + V(\hat{x}, t)$ explicitly depends on $t$. Or you could have a time-dependent observable $\hat{Q}_S(t)$. Suppose you measure spin with a Stern–Gerlach magnet that you physically rotate at angular velocity $\omega$, so your operator is $\hat{S}_S(t) = \hat{S}_x\cos(\omega t) + \hat{S}_y\sin(\omega t)$. Or you define a moving-frame observable like $\hat{Q}_S(t) = \hat{x} - \frac{\hat{p}}{m}t$.
 
 ## Compatible Observables
 ### Uncertainty Principle
@@ -2061,6 +2154,99 @@ This is a completely valid, normalizable solution to the time-dependent Schrödi
 *Figure 10. Coherent back-and-forth sloshing of the equal superposition $\Psi(u, t) = \frac{1}{\sqrt{2}}\big(\phi_0(u)e^{-iE_0 t/\hbar} + \phi_1(u)e^{-iE_1 t/\hbar}\big)$ in $u = x/L_0$. Each energy eigenstate alone has a probability density that does not change in time; only the superposition moves, driven by the interference cross-term $\phi_0(u)\phi_1(u)\cos(\omega t)$. (a) Snapshots of $\vert{}\Psi(u, t)\vert{}^2$ at $\omega t = 0, \pi/2, \pi, 3\pi/2$, where the probability lump slides from its rightmost position ($\langle u\rangle \approx +0.71$) through the center ($\langle u\rangle = 0$) to its leftmost position ($\langle u\rangle \approx -0.71$) and back. (b) Mean position $\langle u\rangle(t) = \cos(\omega t)/\sqrt{2}$ over two periods (red dots mark the four snapshots), oscillating with amplitude $1/\sqrt{2} \approx 0.71$ at the classical frequency $\omega = (E_1 - E_0)/\hbar$.*
 
 Also note that unlike the infinite square well ($E_n \propto n^2$) or the [linear potential](#particle-in-a-linear-potential) ($E_n \propto n^{2/3}$ at large $n$), the harmonic oscillator has strictly uniform energy spacing $\hbar\omega$. This equal spacing is the direct signature of the ladder operator ($\hat{a}^\dagger, \hat{a}$) structure (see [Ladder Operators](#ladder-operators) below) and is why every mode of a quantum field (such as the electromagnetic field) is modeled as a harmonic oscillator: climbing up one rung by $\hbar\omega$ literally corresponds to creating one photon of frequency $\omega$.
+
+### The Heisenberg Picture
+#### Harmonic Oscillator Redux
+Our main goal here is to obtain the explicit form of the Heisenberg operators $\hat{x}_H(t)$ and $\hat{p}_H(t)$ for the simple harmonic oscillator. For this, we will have to solve their Heisenberg equations of motion. We only need the oscillator Hamiltonian and the commutator $[\hat{x}, \hat{p}] = i\hbar$, which we derive in [The Uncertainty Principle](#the-uncertainty-principle); the oscillator itself is studied in [Harmonic Oscillator](#harmonic-oscillator) below.
+
+The Schrödinger Hamiltonian $\hat{H}_S$ for the oscillator takes the form
+
+$$\hat{H}_S = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2.$$
+
+The associated Heisenberg Hamiltonian $\hat{H}_H(t)$ is obtained by replacing $\hat{x}$ and $\hat{p}$ above by their Heisenberg counterparts:
+
+$$\hat{H}_H(t) = \frac{\hat{p}_H^2(t)}{2m} + \frac{1}{2}m\omega^2\hat{x}_H^2(t).$$
+
+The Heisenberg equation of motion for $\hat{x}_H(t)$ is
+
+$$\begin{aligned} \frac{d}{dt}\hat{x}_H(t) &= \frac{1}{i\hbar}\big[\hat{x}_H(t), \hat{H}_H(t)\big] = \frac{1}{i\hbar}\left[\hat{x}_H(t), \frac{\hat{p}_H^2(t)}{2m}\right] \\ &= \frac{1}{i\hbar}\frac{2\hat{p}_H(t)}{2m}\big[\hat{x}_H(t), \hat{p}_H(t)\big] = \frac{1}{i\hbar}\frac{\hat{p}_H(t)}{m}\,i\hbar = \frac{\hat{p}_H(t)}{m}, \end{aligned}$$
+
+so that our first equation is
+
+$$\frac{d}{dt}\hat{x}_H(t) = \frac{\hat{p}_H(t)}{m}.$$
+
+For the momentum operator, we get
+
+$$\begin{aligned} \frac{d}{dt}\hat{p}_H(t) &= \frac{1}{i\hbar}\big[\hat{p}_H(t), \hat{H}_H(t)\big] = \frac{1}{i\hbar}\left[\hat{p}_H(t), \frac{1}{2}m\omega^2\hat{x}_H^2(t)\right] \\ &= \frac{1}{i\hbar}\frac{1}{2}m\omega^2 \cdot 2(-i\hbar)\hat{x}_H(t) = -m\omega^2\hat{x}_H(t), \end{aligned}$$
+
+so our second equation is
+
+$$\frac{d}{dt}\hat{p}_H(t) = -m\omega^2\hat{x}_H(t).$$
+
+Taking another time derivative of our first equation and using the second one, we get
+
+$$\frac{d^2}{dt^2}\hat{x}_H(t) = -\omega^2\hat{x}_H(t).$$
+
+The solution of this differential equation takes the form
+
+$$\hat{x}_H(t) = \hat{A}\cos\omega t + \hat{B}\sin\omega t,$$
+
+where $\hat{A}$ and $\hat{B}$ are time-independent operators to be determined by initial conditions. Using our first equation of motion, we can calculate the associated momentum operator:
+
+$$\hat{p}_H(t) = m\frac{d}{dt}\hat{x}_H(t) = -m\omega\hat{A}\sin\omega t + m\omega\hat{B}\cos\omega t.$$
+
+At zero time the Heisenberg operators must equal the Schrödinger ones, so
+
+$$\hat{x}_H(0) = \hat{A} = \hat{x}, \qquad \hat{p}_H(0) = m\omega\hat{B} = \hat{p}.$$
+
+We thus find that
+
+$$\hat{A} = \hat{x}, \qquad \hat{B} = \frac{1}{m\omega}\hat{p}.$$
+
+Finally, substituting these back into the solutions for $\hat{x}_H(t)$ and $\hat{p}_H(t)$, we have the full solution for the simple harmonic oscillator Heisenberg operators:
+
+$$\begin{aligned} \hat{x}_H(t) &= \hat{x}\cos\omega t + \frac{1}{m\omega}\hat{p}\sin\omega t, \\ \hat{p}_H(t) &= \hat{p}\cos\omega t - m\omega\hat{x}\sin\omega t. \end{aligned}$$
+
+Let us confirm that the Heisenberg Hamiltonian is time independent and in fact equal to the Schrödinger Hamiltonian. This must hold because the Schrödinger Hamiltonian is time independent. Starting with the expression for $\hat{H}_H(t)$ and using our solutions for $\hat{x}_H(t)$ and $\hat{p}_H(t)$, we show that
+
+$$\begin{aligned} \hat{H}_H(t) &= \frac{\hat{p}_H^2(t)}{2m} + \frac{1}{2}m\omega^2\hat{x}_H^2(t) \\ &= \frac{1}{2m}\big(\hat{p}\cos\omega t - m\omega\hat{x}\sin\omega t\big)^2 + \frac{1}{2}m\omega^2\left(\hat{x}\cos\omega t + \frac{1}{m\omega}\hat{p}\sin\omega t\right)^2 \\ &= \frac{\cos^2\omega t}{2m}\hat{p}^2 + \frac{m^2\omega^2\sin^2\omega t}{2m}\hat{x}^2 - \frac{\omega}{2}\sin\omega t\cos\omega t\,(\hat{p}\hat{x} + \hat{x}\hat{p}) \\ &\quad + \frac{\sin^2\omega t}{2m}\hat{p}^2 + \frac{m\omega^2\cos^2\omega t}{2}\hat{x}^2 + \frac{\omega}{2}\cos\omega t\sin\omega t\,(\hat{x}\hat{p} + \hat{p}\hat{x}) \\ &= \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2, \end{aligned}$$
+
+confirming that $\hat{H}_H(t) = \hat{H}_S$.
+
+Note that checking $[\hat{x}_H(t), \hat{p}_H(t)]$ using the explicit solutions gives $i\hbar(\cos^2\omega t + \sin^2\omega t) = i\hbar$, confirming that unitary evolution preserves the canonical commutator at all equal times. At different times, however, position does not commute with itself:
+
+$$\big[\hat{x}_H(0), \hat{x}_H(t)\big] = \frac{i\hbar}{m\omega}\sin\omega t.$$
+
+Physically, measuring position at $t = 0$ disturbs a later position measurement at time $t$, except at half-periods $\omega t = n\pi$, where $\hat{x}_H(t) = (-1)^n\hat{x}$ commutes with $\hat{x}_H(0)$ again.
+
+#### Ladder Operators Redux
+Let us determine the Heisenberg operators corresponding to the simple harmonic oscillator creation and annihilation operators $\hat{a}^\dagger$ and $\hat{a}$, which we meet in [Ladder Operators](#ladder-operators) below. We need $\hat{N} = \hat{a}^\dagger\hat{a}$ and $[\hat{N}, \hat{a}] = -\hat{a}$ from there. For simplicity, the Heisenberg operator associated with $\hat{a}$ will be denoted by $\hat{a}(t)$. Since the harmonic oscillator Hamiltonian is time independent, $\hat{U} = e^{-i\hat{H}t/\hbar}$ and we have
+
+$$\hat{a}(t) \equiv e^{i\hat{H}t/\hbar}\hat{a}e^{-i\hat{H}t/\hbar} = e^{i\omega t\hat{N}}\hat{a}e^{-i\omega t\hat{N}},$$
+
+where we wrote $\hat{H} = \hbar\omega\left(\hat{N} + \frac{1}{2}\right)$ and noted that the additive constant has no effect on the result. A simple way to evaluate $\hat{a}(t)$ goes through a differential equation. We take the time derivative of the above to find
+
+$$\frac{d}{dt}\hat{a}(t) = i\omega\,e^{i\omega t\hat{N}}\big[\hat{N}, \hat{a}\big]e^{-i\omega t\hat{N}} = -i\omega\,e^{i\omega t\hat{N}}\hat{a}e^{-i\omega t\hat{N}}.$$
+
+We recognize on the final right-hand side the operator $\hat{a}(t)$, so we have obtained the differential equation
+
+$$\frac{d}{dt}\hat{a}(t) = -i\omega\,\hat{a}(t).$$
+
+Since $\hat{a}(t = 0) = \hat{a}$, the solution is
+
+$$\hat{a}(t) = e^{-i\omega t}\hat{a}.$$
+
+Together with the adjoint of this formula, we have:
+
+$$\begin{aligned} \hat{a}(t) &= e^{-i\omega t}\hat{a}, \\ \hat{a}^\dagger(t) &= e^{i\omega t}\hat{a}^\dagger. \end{aligned}$$
+
+Clearly, $\big[\hat{a}(t), \hat{a}^\dagger(t)\big] = 1$, as expected.
+
+You can also evaluate $e^{i\omega t\hat{N}}\hat{a}e^{-i\omega t\hat{N}}$ without taking a derivative by using the identity $e^{\hat{A}}\hat{B}e^{-\hat{A}} = \hat{B} + [\hat{A}, \hat{B}] + \frac{1}{2!}[\hat{A}, [\hat{A}, \hat{B}]] + \cdots$. Since $[i\omega t\hat{N}, \hat{a}] = -i\omega t\,\hat{a}$, each nested commutator simply pulls down another factor of $(-i\omega t)$, summing straight to $\sum_{k=0}^\infty \frac{(-i\omega t)^k}{k!}\hat{a} = e^{-i\omega t}\hat{a}$. The expansion is called the Hadamard (BCH) lemma.
+
+Note that multiplying the two solutions immediately shows $\hat{N}(t) = \hat{a}^\dagger(t)\hat{a}(t) = e^{i\omega t}e^{-i\omega t}\hat{a}^\dagger\hat{a} = \hat{N}$, confirming that the number of energy quanta is conserved in time. Furthermore, acting on a coherent state $\vert{}\alpha\rangle$ (defined by $\hat{a}\vert{}\alpha\rangle = \alpha\vert{}\alpha\rangle$) gives $\hat{a}(t)\vert{}\alpha\rangle = \big(\alpha e^{-i\omega t}\big)\vert{}\alpha\rangle$, showing that the complex amplitude $\alpha$ simply rotates clockwise around a circle in phase space at angular frequency $\omega$.
+
+The Heisenberg equation of motion gives the same result directly: since $[\hat{a}(t), \hat{H}] = \hbar\omega\hat{a}(t)$, we get $\frac{d\hat{a}(t)}{dt} = \frac{1}{i\hbar}[\hat{a}(t), \hat{H}] = -i\omega\hat{a}(t)$, a simple first-order equation. This gives an even faster route to the oscillator. Plugging $\hat{a}(t)$ and $\hat{a}^\dagger(t)$ into $\hat{x}_H(t) = \sqrt{\frac{\hbar}{2m\omega}}\big(\hat{a}(t) + \hat{a}^\dagger(t)\big)$ and $\hat{p}_H(t) = i\sqrt{\frac{m\hbar\omega}{2}}\big(\hat{a}^\dagger(t) - \hat{a}(t)\big)$, and using Euler's formula $e^{\pm i\omega t} = \cos\omega t \pm i\sin\omega t$, reproduces $\hat{x}_H(t) = \hat{x}\cos\omega t + \frac{\hat{p}}{m\omega}\sin\omega t$ and $\hat{p}_H(t) = \hat{p}\cos\omega t - m\omega\hat{x}\sin\omega t$ without ever solving a second-order equation.
 
 ### Ladder Operators
 The Hamiltonian of the harmonic oscillator is the sum of two squares, which means we can split it algebraically into two complex factors which conveniently reduce to two first order differential equations. Of course, due to non-commutativity, there is a bit of a twist, which connects back to the ground state energy. Let us look at this now.
