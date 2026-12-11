@@ -3013,7 +3013,7 @@ Z = Zwiebach, S = Shankar, B = Ballentine, L = Littlejohn's numbered lecture not
 
 Skip Zwiebach Chapter 23 and skim the familiar QIT material in Chapter 18.
 
-## What Should Be Deferred Until Later?
+**## **What Should Be Deferred Until Later?**
 
 | Material                                                                  | Learn when studying                                          |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
